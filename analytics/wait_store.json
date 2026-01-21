@@ -1,0 +1,22 @@
+{
+  "SOLUSDT|5m|SMA_MACD": {
+    "symbol": "SOLUSDT",
+    "timeframe": "5m",
+    "strategy": "SMA_MACD",
+    "regime": "MarketRegime.RANGING",
+    "confidence": 0.6,
+    "price": null,
+    "reason": "confidence_shortfall",
+    "created_at": "2026-01-21T06:11:22.670798"
+  },
+  "BTCUSDT|5m|SMA_MACD": {
+    "symbol": "BTCUSDT",
+    "timeframe": "5m",
+    "strategy": "SMA_MACD",
+    "regime": "MarketRegime.RANGING",
+    "confidence": 0.6,
+    "price": null,
+    "reason": "confidence_shortfall",
+    "created_at": "2026-01-20T17:11:50.462256"
+  }
+}

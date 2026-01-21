@@ -1,0 +1,14 @@
+{
+  "data": {
+    "RSI_RANGE|RANGING": {
+      "count": 23,
+      "avg_pnl": 2295.052608695652,
+      "bias": 1.0
+    },
+    "FORCED_TEST|FORCED": {
+      "count": 96,
+      "avg_pnl": 1314.6032291666677,
+      "bias": 1.0
+    }
+  }
+}

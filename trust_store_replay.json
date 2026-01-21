@@ -1,0 +1,27 @@
+{
+  "mode": "REPLAY",
+  "data": {
+    "SMA_MACD|None": {
+      "count": 5,
+      "wins": 5,
+      "losses": 0,
+      "avg_pnl": 3628.6459999999997,
+      "trust": 1.0
+    },
+    "RSI_RANGE|RANGING": {
+      "count": 23,
+      "wins": 17,
+      "losses": 6,
+      "avg_pnl": 2295.052608695652,
+      "trust": 0.817
+    },
+    "FORCED_TEST|FORCED": {
+      "count": 96,
+      "wins": 96,
+      "losses": 0,
+      "avg_pnl": 1314.6032291666677,
+      "trust": 1.0
+    }
+  },
+  "meta": {}
+}

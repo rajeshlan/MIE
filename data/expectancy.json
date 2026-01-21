@@ -1,0 +1,16 @@
+{
+  "FORCED_TEST::FORCED": {
+    "trades": 75,
+    "win_rate": 1.0,
+    "avg_win": 1313.5759,
+    "avg_loss": 0.0,
+    "expectancy": 1313.5759
+  },
+  "RSI_RANGE::RANGING": {
+    "trades": 33,
+    "win_rate": 0.7273,
+    "avg_win": 1100.2567,
+    "avg_loss": 2029.3978,
+    "expectancy": 246.7145
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "store": {
+    "FORCED_TEST": {
+      "FORCED": {
+        "trust": 0.89,
+        "expectancy": 1316.1951,
+        "trades": 69,
+        "updated_at": "2026-01-16T18:54:19.700731"
+      }
+    }
+  },
+  "shadow_stats": {
+    "consecutive_wins": 0
+  },
+  "in_recovery": false,
+  "in_cooldown": false,
+  "cooldown_scans_left": 0,
+  "recovery_scans": 0,
+  "recovery_score": 0.0,
+  "blacklist_levels": {},
+  "probation": {},
+  "cooloffs": {}
+}

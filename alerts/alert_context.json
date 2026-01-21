@@ -1,0 +1,56 @@
+{
+  "SOLUSDT|5m|SMA_MACD|BUY": {
+    "timestamp": "2026-01-16T17:16:29.874155",
+    "entry": 141.65,
+    "rr": 2.0,
+    "confidence": 0.9
+  },
+  "BTCUSDT|5m|SMA_MACD|BUY": {
+    "timestamp": "2026-01-19T13:27:23.529606",
+    "entry": 92910.4,
+    "rr": 2.0,
+    "confidence": 0.9
+  },
+  "ETHUSDT|5m|SMA_MACD|BUY": {
+    "timestamp": "2026-01-19T13:27:24.357315",
+    "entry": 3213.9,
+    "rr": 2.0,
+    "confidence": 0.9
+  },
+  "SOLUSDT|5m|RSI_RANGE|SELL": {
+    "timestamp": "2026-01-21T09:50:33.613742",
+    "entry": 127.51,
+    "rr": 2.0,
+    "confidence": 0.6
+  },
+  "ETHUSDT|5m|RSI_RANGE|SELL": {
+    "timestamp": "2026-01-16T06:41:24.115932",
+    "entry": 3311.72,
+    "rr": 2.0,
+    "confidence": 0.6
+  },
+  "ETHUSDT|5m|RSI_RANGE|BUY": {
+    "timestamp": "2026-01-20T13:19:22.246259",
+    "entry": 3093.99,
+    "rr": 2.0,
+    "confidence": 0.6
+  },
+  "BTCUSDT|5m|RSI_RANGE|BUY": {
+    "timestamp": "2026-01-21T07:46:31.799378",
+    "entry": 89163.3,
+    "rr": 2.0,
+    "confidence": 0.6
+  },
+  "SOLUSDT|5m|RSI_RANGE|BUY": {
+    "timestamp": "2026-01-21T07:46:32.724462",
+    "entry": 127.69,
+    "rr": 2.0,
+    "confidence": 0.6
+  },
+  "BTCUSDT|5m|RSI_RANGE|SELL": {
+    "timestamp": "2026-01-21T09:50:32.739694",
+    "entry": 89297.2,
+    "rr": 2.0,
+    "confidence": 0.6
+  }
+}
