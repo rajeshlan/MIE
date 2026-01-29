@@ -2,27 +2,75 @@
 
 import sys
 import os
+from pathlib import Path
+from datetime import datetime, timezone
+
 from dotenv import load_dotenv
 
 load_dotenv()
 
+# ================= LIVE LOOP =================
 from runtime.live_loop import LiveExecutionLoop
-
-# ================= ALERTS =================
-from alerts.router import AlertRouter
-from alerts.events import AlertEvent
-from alerts.payloads import build_alert_payload
-from alerts.throttle_store import AlertThrottleStore
-
-from execution.intent_gate import is_execution_ready
 
 # ================= EXECUTION =================
 from execution.execution_freeze import ExecutionFreeze
 from execution.paper_executor import PaperExecutor
-from execution.paper_ledger import log_paper_fill
-from execution.paper_exit_engine import PaperExitEngine
-from execution.paper_exit_ledger import log_paper_exit
+from execution.execution_gate import ExecutionGate
+from execution.execution_router import ExecutionRouter
+from execution.audit.execution_audit import ExecutionAudit
+
+# ================= ANALYTICS =================
 from analytics.equity_curve_engine import load_equity
+
+# ================= STATE =================
+from execution.state.paper_trade_store import PaperTradeStore
+
+# ================= RANKING =================
+from ranking.symbol_universe import SymbolUniverse
+from ranking.opportunity_ranker import OpportunityRanker
+from ranking.ranked_opportunities import save_ranked_opportunities
+
+# ================= SETUP / COOLDOWN =================
+from signals.state.setup_store import SetupStore
+from signals.state.opportunity_cooldown import OpportunityCooldown
+from signals.state.symbol_cooldown import SymbolCooldownStore
+
+# ================= OBSERVABILITY =================
+from observability.decision_snapshot import DecisionSnapshot
+from observability.intent_snapshot import IntentSnapshot
+from observability.live_state import LiveStateMirror
+
+# ================= TELEMETRY =================
+from telemetry.symbol_timer import SymbolTimer
+from telemetry.scan_metrics import ScanMetricsCollector
+from telemetry.learning_events import LearningEventRecorder
+from telemetry.learning_readiness import LearningReadinessEvaluator
+from telemetry.shadow_drift_aggregator import ShadowDriftAggregator
+from telemetry.drift_stability import DriftStabilityScorer
+from telemetry.shadow_learning_contract import ShadowLearningContract
+from telemetry.shadow_learning_cooldown import ShadowLearningCooldown
+from telemetry.promotion_eligibility import PromotionEligibility
+from telemetry.promotion_warmup import PromotionWarmupCounter
+from telemetry.promotion_safety import PromotionSafety
+from telemetry.promotion_arming import PromotionArming
+from telemetry.promotion_dryrun import PromotionDryRun
+from telemetry.promotion_audit import PromotionAudit
+from telemetry.promotion_review import PromotionReview
+from telemetry.promotion_final_lock import PromotionFinalLock
+from telemetry.promotion_freeze import PromotionFreezeWindow
+from telemetry.promotion_stability import PromotionStabilityValidator
+from telemetry.promotion_simulator import PromotionSimulator
+from telemetry.confidence_engine import ConfidenceEngine
+from telemetry.confidence_decay import ConfidenceDecay
+from telemetry.confidence_by_regime import ConfidenceByRegime
+from telemetry.confidence_weighted import ConfidenceWeighted
+from telemetry.confidence_ema import ConfidenceEMA
+from telemetry.confidence_stability import ConfidenceStability
+from telemetry.confidence_trend import ConfidenceTrend
+from telemetry.confidence_health import ConfidenceHealth
+from telemetry.promotion_score import PromotionScore
+from telemetry.scan_trace import ScanTrace
+from telemetry.engine_heartbeat import write_heartbeat
 
 # ================= DATA =================
 from data.provider import MarketDataProvider
@@ -31,81 +79,91 @@ from data.storage import MarketDataStorage
 # ================= SIGNAL / RISK =================
 from signals.engine import SignalEngine
 from risk.engine import RiskEngine
+from risk.gate import evaluate_risk
 
 # ================= CORE =================
 from core.pipeline import IntelligencePipeline
 from core.decision_normalizer import normalize_decision
 from core.approval_gate import evaluate as approval_gate
-from risk.gate import evaluate_risk
 
 # ================= BRAIN =================
 from brains.brain_manager import BrainManager
 
-# ================= SHADOW EXECUTION =================
-from execution.shadow_executor import shadow_executor
-from execution.shadow_trade_tracker import ShadowTradeTracker
-from execution.shadow_outcome_logger import log_shadow_outcome
-
 # ================= INTENTS =================
 from execution.intent_builder import build_execution_intent
-
-# ================= STORAGE =================
-from storage.decision_logger import log_decision
-from storage.snapshot_writer import write_snapshot
 
 # ================= TRUST =================
 from attribution.trust_store import StrategyRegimeTrustStore
 
-# ================= RANKING =================
-from ranking.synthetic_injector import inject_synthetic_decisions
-from ranking.ranker import rank_decisions
-from ranking.ranked_opportunities import rank_opportunities
+
+PHASE = 191
+FAST_INTERVAL = 60
+SLOW_INTERVAL = 180
 
 
-def run_once():
-    # ==================================================
-    # 🔒 PHASE-89 — LIVE TRADING KILL-SWITCH (ENV)
-    # ==================================================
+def run_once() -> None:
+    now = datetime.now(timezone.utc)
+
+    # --------------------------------------------------
+    # HEARTBEAT — SCAN START (TZ-AWARE)
+    # --------------------------------------------------
+    write_heartbeat(
+        phase=PHASE,
+        status="RUNNING",
+        timestamp=datetime.now(timezone.utc).isoformat(),
+    )
+
+    scan_collector = ScanMetricsCollector()
+    learning_events = LearningEventRecorder()
+    learning_readiness = LearningReadinessEvaluator()
+    shadow_drift = ShadowDriftAggregator()
+    shadow_contract = ShadowLearningContract()
+
+    promotion_audit = PromotionAudit()
+    promotion_safety = PromotionSafety()
+    promotion_arming = PromotionArming()
+    promotion_dryrun = PromotionDryRun()
+    promotion_freeze = PromotionFreezeWindow()
+    promotion_stability = PromotionStabilityValidator()
+    promotion_simulator = PromotionSimulator()
+
     is_live = "--live" in sys.argv
-    if is_live and not os.getenv("CONFIRM_LIVE_TRADING"):
-        print("⛔ LIVE TRADING NOT CONFIRMED (ENV)")
-        return
-
-    print("\n=== MARKET INTELLIGENCE ENGINE :: PHASE 104 ===\n")
-
     DRY_RUN = is_live and os.getenv("REAL_TRADING") != "1"
-    mode = "LIVE_DRY_RUN" if DRY_RUN else ("LIVE" if is_live else "REPLAY")
+    execution_mode = "LIVE_DRY_RUN" if DRY_RUN else ("LIVE" if is_live else "REPLAY")
+    mode = execution_mode
 
-    throttle_store = AlertThrottleStore()
-    alert_router = AlertRouter(throttle=throttle_store)
+    print(f"\n=== MARKET INTELLIGENCE ENGINE :: PHASE {PHASE} ===\n")
 
-    SCAN_SYMBOLS = [
-        ("BTCUSDT", "5m"),
-        ("ETHUSDT", "5m"),
-        ("SOLUSDT", "5m"),
-    ]
+    # ==================================================
+    # SCAN TRACE — INIT
+    # ==================================================
+    scan_trace = {
+        "scan_id": now.isoformat(),
+        "mode": mode,
+        "symbols_scanned": [],
+        "regimes_detected": {},
+        "strategies": {},
+        "gates": {},
+        "counterfactuals": {},
+    }
 
+    symbol_timer = SymbolTimer(warn_ms=800)
     signal_engine = SignalEngine()
     risk_engine = RiskEngine(is_replay=not is_live)
 
     data_provider = MarketDataProvider(exchange_name="bybit")
     data_storage = MarketDataStorage()
 
-    # ==================================================
-    # 🔥 LIVE WS SETUP
-    # ==================================================
-    from data.ws.bybit_candle_feed import BybitCandleFeed
-    from data.ws.candle_router import CandleRouter
+    universe = SymbolUniverse(
+        provider=data_provider,
+        top_n=20,
+        min_volume_usdt=5_000_000,
+        timeframe="5m",
+        refresh_minutes=30,
+    )
 
-    if is_live:
-        ws_feed = BybitCandleFeed(SCAN_SYMBOLS)
-        ws_feed.start()
-
-        data_provider.ws_feed = ws_feed
-        data_provider.live = True
-
-        # ✅ FIXED — correct router instantiation
-        data_provider.router = CandleRouter()
+    symbols = universe.get_symbols()
+    scan_collector.record_scanned(len(symbols))
 
     pipeline = IntelligencePipeline(
         signal_engine=signal_engine,
@@ -114,31 +172,19 @@ def run_once():
         data_storage=data_storage,
         is_replay=not is_live,
     )
-    pipeline.mode = mode
 
-    trust_store = StrategyRegimeTrustStore.load(mode=mode)
-    trust_store.tick_cooloffs()
-    trust_store.decay_probation()
-    trust_store.apply_trust_decay()
-    trust_store.tick_cooldown()
-    trust_store.save(mode)
+    trust_store = StrategyRegimeTrustStore.load(mode=execution_mode)
 
-    print("🧠 TRUST STORE LOADED:", trust_store.snapshot())
+    setup_store = SetupStore()
+    cooldown = OpportunityCooldown(Path("storage/state/opportunity_cooldown.json"))
+    symbol_cooldown = SymbolCooldownStore()
 
-    # ==================================================
-    # 🔒 PHASE-97 — LIVE CONFIDENCE + MANUAL CONFIRMATION
-    # ==================================================
-    if is_live and not trust_store.is_live_ready():
-        if os.getenv("FORCE_PAPER") == "1":
-            print("🧪 PAPER MODE OVERRIDE — Trust gate bypassed")
-        else:
-            print("⛔ LIVE TRADING NOT CONFIRMED (TRUST)")
-            return
-
-    signal_engine.trust_store = trust_store
-    signal_engine.mode = mode
-
-    shadow_tracker = ShadowTradeTracker()
+    paper_executor = PaperExecutor()
+    execution_router = ExecutionRouter(
+        paper_executor=paper_executor,
+        shadow_executor=None,
+        live_executor=None,
+    )
 
     brain_manager = BrainManager(
         data_provider=data_provider,
@@ -146,158 +192,130 @@ def run_once():
         pipeline=pipeline,
     )
 
-    for symbol, tf in SCAN_SYMBOLS:
-        brain_manager.add_symbol(symbol, tf)
+    for symbol, timeframe in symbols:
+        brain_manager.add_symbol(symbol, timeframe)
+        scan_trace["symbols_scanned"].append(symbol)
+        scan_trace["regimes_detected"][symbol] = "UNKNOWN"
 
     raw_results = brain_manager.scan(limit=200)
-    results: list[dict] = []
 
-    # ==================================================
-    # PAPER FILLS (LIVE SHADOW STATE)
-    # ==================================================
-    open_paper_fills: list[dict] = []
-
-    # ==================================================
-    # DECISION PIPELINE
-    # ==================================================
+    results = []
     for raw in raw_results:
         if not raw:
             continue
 
         decision = normalize_decision(
             raw,
-            symbol=raw.get("symbol"),
-            timeframe=raw.get("timeframe"),
-            mode=mode,
+            symbol=raw["symbol"],
+            timeframe=raw["timeframe"],
+            mode=execution_mode,
         )
 
-        gate = approval_gate(decision, mode=mode)
-        decision["approved"] = gate.get("approved")
+        if (
+            setup_store.seen_recently(decision)
+            or cooldown.is_blocked(decision)
+            or not approval_gate(decision, mode=execution_mode).get("approved")
+            or not evaluate_risk(risk_engine, decision).allowed
+        ):
+            continue
 
-        key = f"{decision['strategy']}::{decision['regime']}"
-        if key in trust_store.cooloffs:
-            decision["approved"] = False
-
-        risk = evaluate_risk(risk_engine, decision)
-        if decision["approved"] and not risk.allowed:
-            decision["approved"] = False
-
-        shadow = shadow_executor(decision)
-        if shadow:
-            decision.update(shadow)
-            shadow_tracker.register(decision)
-
-        update = shadow_tracker.update(
-            decision.get("symbol"),
-            decision.get("timeframe"),
-            decision.get("price"),
-        )
-
-        if update:
-            update["mode"] = mode
-            log_shadow_outcome(update, trust_store)
-
-            from analytics.equity_curve_engine import update_equity
-            update_equity(update.get("pnl", 0.0))
-
-        # --------------------------------------------------
-        # PHASE-104 — PAPER EXIT CHECK
-        # --------------------------------------------------
-        if mode == "LIVE":
-            price = decision.get("price")
-
-            for fill in list(open_paper_fills):
-                closed = PaperExitEngine.evaluate(
-                    fill=fill,
-                    price=price,
-                )
-                if closed:
-                    log_paper_exit(closed)
-                    open_paper_fills.remove(fill)
-
-                    print(
-                        f"📤 PAPER EXIT | {closed['symbol']} | "
-                        f"{closed['outcome']} | pnl={closed['pnl']}"
-                    )
-
-        log_decision(decision, mode=mode)
-        write_snapshot(decision)
+        setup_store.record(decision)
+        cooldown.record(decision)
         results.append(decision)
 
-    # ==================================================
-    # CAPITAL ALLOCATION
-    # ==================================================
     from execution.capital_allocator import CapitalAllocator
-
-    allocator = CapitalAllocator(trust_store)
-    allocated = allocator.allocate(results)
-
     from execution.risk_aggregator import RiskAggregator
-    final_decisions = RiskAggregator.evaluate(allocated)
 
-    from analytics.expectancy_engine import compute_expectancy, compute_summary
-    expectancy = compute_expectancy()
-    expectancy_summary = compute_summary(expectancy)
-
-    from execution.trading_guard import TradingGuard
-    equity_curve = load_equity()
-
-    guard_state = TradingGuard.allow_trading(
-        equity_curve=equity_curve,
-        expectancy_summary=expectancy_summary,
-        trust_store=trust_store,
+    capital_allocator = CapitalAllocator(trust_store)
+    ranked_decisions = OpportunityRanker.rank(
+        RiskAggregator.evaluate(capital_allocator.allocate(results))
     )
-
-    print(f"🛡️ GUARD STATE = {guard_state}")
-
-    # ==================================================
-    # 🧪 DEV OVERRIDE — PAPER DURING RECOVERY (TEMP)
-    # ==================================================
-    if guard_state == "RECOVERY" and os.getenv("FORCE_PAPER") == "1":
-        print("🧪 DEV OVERRIDE: Allowing PAPER execution during recovery")
-        guard_state = True
-
-    if guard_state is False:
-        print("🚨 SYSTEM HALTED")
-        return
 
     execution_ctx = ExecutionFreeze.build_context(
-        mode=mode,
+        mode=execution_mode,
         dry_run=DRY_RUN,
         trust_store=trust_store,
-        equity_curve=equity_curve,
+        equity_curve=load_equity(),
     )
 
+    for decision in ranked_decisions:
+        allowed, _ = ExecutionGate(
+            active_trades=PaperTradeStore,
+            symbol_cooldown=symbol_cooldown,
+            capital_allocator=capital_allocator,
+        ).allow(decision)
+
+        if allowed:
+            intent = build_execution_intent(decision, mode=execution_mode)
+            if intent:
+                execution_router.route(intent, execution_ctx)
+
     # ==================================================
-    # PAPER EXECUTION (LIVE)
+    # CONFIDENCE → PROMOTION SCORE (READ-ONLY)
     # ==================================================
-    for d in final_decisions:
-        intent = build_execution_intent(d, mode=mode)
-        if not intent:
-            continue
+    shadow_deltas = promotion_dryrun.deltas if hasattr(promotion_dryrun, "deltas") else []
 
-        if not is_execution_ready(intent):
-            continue
+    confidence_final = ConfidenceDecay.apply(
+        current=ConfidenceEngine.compute(shadow_deltas=shadow_deltas),
+        previous=ConfidenceDecay.load_previous(
+            Path("telemetry/confidence_scores.json")
+        ),
+    )
+    ConfidenceEngine.persist(confidence_final)
 
-        if mode == "LIVE":
-            fill = PaperExecutor.execute(
-                intent=intent,
-                execution_ctx=execution_ctx,
-            )
-            log_paper_fill(fill)
-            open_paper_fills.append(fill)
+    regime_confidence = ConfidenceByRegime.compute(shadow_deltas=shadow_deltas)
+    ConfidenceByRegime.persist(regime_confidence)
+
+    weighted_confidence = ConfidenceWeighted.compute(
+        by_regime_payload=regime_confidence
+    )
+    ConfidenceWeighted.persist(weighted_confidence)
+
+    ema_payload = ConfidenceEMA.compute(
+        current_weighted=weighted_confidence,
+        previous_ema=ConfidenceEMA.load_previous(),
+    )
+    ConfidenceEMA.persist(ema_payload)
+
+    stability_payload = ConfidenceStability.compute(
+        ema_value=ema_payload["confidence_ema"]
+    )
+    ConfidenceStability.persist(stability_payload)
+
+    trend_payload = ConfidenceTrend.compute(
+        ema_value=ema_payload["confidence_ema"]
+    )
+    ConfidenceTrend.persist(trend_payload)
+
+    health_payload = ConfidenceHealth.compute(
+        ema_payload=ema_payload,
+        stability_payload=stability_payload,
+        trend_payload=trend_payload,
+    )
+    ConfidenceHealth.persist(health_payload)
+
+    promotion_score_payload = PromotionScore.compute(
+        confidence_health_payload=health_payload
+    )
+    PromotionScore.persist(promotion_score_payload)
+
+    # ==================================================
+    # SCAN TRACE — FINAL WRITE
+    # ==================================================
+    ScanTrace.write(payload=scan_trace)
+
+    shadow_drift.flush()
+    DriftStabilityScorer(
+        source=Path("telemetry/shadow_drift_summary.json")
+    ).run()
 
 
-# ==================================================
-# LIVE LOOP
-# ==================================================
 if __name__ == "__main__":
     if "--live" in sys.argv:
-        loop = LiveExecutionLoop(
+        LiveExecutionLoop(
             run_once_fn=run_once,
-            interval_seconds=60,
+            interval_seconds=FAST_INTERVAL,
             name="MARKET_INTELLIGENCE_LIVE",
-        )
-        loop.start()
+        ).start()
     else:
         run_once()

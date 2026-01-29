@@ -1,3 +1,5 @@
+#dashboard/panels/opportunities.py
+
 import json
 from pathlib import Path
 import streamlit as st

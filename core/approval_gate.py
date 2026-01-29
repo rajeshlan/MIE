@@ -24,6 +24,12 @@ def evaluate(decision: Dict, *, mode: str) -> Dict:
     grade = decision.get("setup_grade")
     reason = decision.get("reason", "")
 
+    # ==================================================
+    # PHASE-135 — REVIVAL-AWARE APPROVAL
+    # ==================================================
+    if decision.get("revival_mode") and confidence is not None:
+        confidence *= 0.85  # soft relaxation, NOT bypass
+
     # ---------------------------
     # 🧪 REPLAY OVERRIDE
     # ---------------------------

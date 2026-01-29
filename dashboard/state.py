@@ -18,6 +18,51 @@ if PROJECT_ROOT not in sys.path:
 # --------------------------------------------------
 from core.snapshot_store import get_snapshots
 from core.scan_store import load_latest_scan
+from dashboard.loaders.telemetry_loader import compute_heartbeat_age
+
+# --------------------------------------------------
+# ❤️ ENGINE STATUS RESOLUTION
+# --------------------------------------------------
+ENGINE_OK_THRESHOLD = 90
+ENGINE_STALE_THRESHOLD = 300
+
+
+def resolve_engine_status(heartbeat: dict | None) -> dict:
+    if not heartbeat:
+        return {
+            "state": "DEAD",
+            "message": "No heartbeat detected",
+            "age": None,
+        }
+
+    age = compute_heartbeat_age(heartbeat.get("timestamp"))
+
+    if age is None:
+        return {
+            "state": "DEAD",
+            "message": "Invalid heartbeat timestamp",
+            "age": None,
+        }
+
+    if age <= ENGINE_OK_THRESHOLD:
+        return {
+            "state": "RUNNING",
+            "message": "Engine running",
+            "age": age,
+        }
+
+    if age <= ENGINE_STALE_THRESHOLD:
+        return {
+            "state": "STALE",
+            "message": "Engine delayed / idle",
+            "age": age,
+        }
+
+    return {
+        "state": "DEAD",
+        "message": "Engine not responding",
+        "age": age,
+    }
 
 
 def load_decisions():

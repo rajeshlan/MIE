@@ -1,9 +1,5 @@
-# runtime/live_loop.py
-
 import time
 import signal
-import sys
-from datetime import datetime
 
 
 class LiveExecutionLoop:
@@ -11,44 +7,58 @@ class LiveExecutionLoop:
     Controlled live execution loop for the Market Intelligence Engine.
     """
 
-    def __init__(
-        self,
-        run_once_fn,
-        interval_seconds: int = 60,
-        name: str = "LIVE_LOOP",
-    ):
+    # ============================================
+    # GLOBAL SCAN INTERVAL (ADAPTIVE)
+    # ============================================
+    interval_seconds = 60  # default
+    adaptive_interval = None
+
+    def __init__(self, run_once_fn, interval_seconds=60, name="LIVE_LOOP"):
         self.run_once_fn = run_once_fn
-        self.interval = interval_seconds
         self.name = name
+        LiveExecutionLoop.interval_seconds = interval_seconds
         self._running = True
 
         signal.signal(signal.SIGINT, self._shutdown)
         signal.signal(signal.SIGTERM, self._shutdown)
 
-    def _shutdown(self, signum, frame):
-        print(f"\n🛑 {self.name} | Shutdown signal received")
-        self._running = False
-
+    # ============================================
+    # 🔁 MAIN LOOP
+    # ============================================
     def start(self):
-        print(f"\n🚀 {self.name} started | interval={self.interval}s\n")
+        print(f"🚀 {self.name} started | interval={self.interval_seconds}s")
 
         while self._running:
-            try:
-                started = datetime.utcnow()
+            start = time.time()
 
-                print(f"⏱️ Scan started @ {started.isoformat()}")
+            print(f"\n⏱️ Scan started @ {time.strftime('%Y-%m-%dT%H:%M:%S')}")
+            self.run_once_fn()
 
-                self.run_once_fn()
+            elapsed = time.time() - start
 
-                elapsed = (datetime.utcnow() - started).total_seconds()
-                sleep_for = max(0, self.interval - elapsed)
+            sleep_seconds = (
+                LiveExecutionLoop.adaptive_interval
+                if LiveExecutionLoop.adaptive_interval is not None
+                else LiveExecutionLoop.interval_seconds
+            )
 
-                print(f"✅ Scan finished | sleep={sleep_for:.1f}s\n")
-                time.sleep(sleep_for)
+            sleep_seconds = max(0, sleep_seconds - elapsed)
+            print(f"✅ Scan finished | sleep={round(sleep_seconds, 1)}s")
 
-            except Exception as e:
-                print("🔥 LIVE LOOP ERROR (non-fatal):", repr(e))
-                time.sleep(self.interval)
+            time.sleep(sleep_seconds)
 
         print(f"\n🧠 {self.name} stopped gracefully")
-        sys.exit(0)
+
+    # ============================================
+    # 🧠 ADAPTIVE INTERVAL CONTROL (CLASS METHOD)
+    # ============================================
+    @classmethod
+    def set_interval(cls, seconds: int):
+        cls.adaptive_interval = seconds
+
+    # ============================================
+    # SHUTDOWN
+    # ============================================
+    def _shutdown(self, *_):
+        print(f"\n🛑 {self.name} | Shutdown signal received")
+        self._running = False

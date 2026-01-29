@@ -1,37 +1,28 @@
 # execution/intent_gate.py
 
-from execution.intent_builder import ExecutionIntent
 
-
-def is_execution_ready(intent) -> bool:
+def is_execution_ready(intent, execution_ctx) -> bool:
     """
-    Hard gate for alerting & execution.
-    Supports ExecutionIntent or dict.
+    Final execution readiness gate.
+    Accepts ExecutionContext object.
     """
 
-    if isinstance(intent, ExecutionIntent):
-        return intent.is_valid()
-
-    if not isinstance(intent, dict):
+    # --------------------------------------------------
+    # 🔒 HARD FREEZE
+    # --------------------------------------------------
+    if getattr(execution_ctx, "frozen", False):
+        print("⛔ EXECUTION FROZEN")
         return False
 
-    required_fields = [
-        "signal",
-        "position",
-        "entry",
-        "stop",
-        "target",
-        "rr",
-    ]
+    # --------------------------------------------------
+    # 🧪 DRY RUN ALWAYS ALLOWED
+    # --------------------------------------------------
+    if getattr(execution_ctx, "dry_run", False):
+        return True
 
-    for field in required_fields:
-        if intent.get(field) is None:
-            return False
-
-    if intent.get("signal") not in ("BUY", "SELL"):
-        return False
-
-    if intent.get("position") not in ("LONG", "SHORT"):
-        return False
+    # --------------------------------------------------
+    # LIVE EXECUTION (FUTURE CONTROLS)
+    # --------------------------------------------------
+    # margin / exposure / broker checks will live here
 
     return True

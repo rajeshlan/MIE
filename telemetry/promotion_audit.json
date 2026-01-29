@@ -1,0 +1,1051 @@
+[
+  {
+    "timestamp": "2026-01-27T09:03:59.274222",
+    "eligible": false,
+    "reason": "System in cooldown"
+  },
+  {
+    "timestamp": "2026-01-27T09:52:21.781948",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T10:08:32.631963",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T10:08:32.632481",
+    "eligible": false,
+    "reason": "Insufficient closed trades",
+    "closed_trades": 0,
+    "shadow_samples": 0,
+    "in_recovery": false,
+    "in_cooldown": false,
+    "starvation": false,
+    "snapshot": {
+      "phase": 158,
+      "mode": "REPLAY",
+      "active_trades": 0,
+      "trust_recovery": false,
+      "trust_cooldown": false,
+      "learning_allowed": false,
+      "learning_reason": "Insufficient trade history",
+      "contract_scope": "NONE",
+      "contract_max_delta": 0.0
+    }
+  },
+  {
+    "timestamp": "2026-01-27T10:18:55.047916",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T10:18:55.048830",
+    "eligible": false,
+    "reason": "Insufficient closed trades",
+    "closed_trades": 0,
+    "shadow_samples": 0,
+    "in_recovery": false,
+    "in_cooldown": false,
+    "starvation": false,
+    "snapshot": {
+      "phase": 158,
+      "mode": "REPLAY",
+      "active_trades": 0,
+      "trust_recovery": false,
+      "trust_cooldown": false,
+      "learning_allowed": false,
+      "learning_reason": "Insufficient trade history",
+      "contract_scope": "NONE",
+      "contract_max_delta": 0.0
+    }
+  },
+  {
+    "timestamp": "2026-01-27T10:24:13.040842",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T10:24:13.041672",
+    "eligible": false,
+    "reason": "Insufficient closed trades",
+    "closed_trades": 0,
+    "shadow_samples": 0,
+    "in_recovery": false,
+    "in_cooldown": false,
+    "starvation": false,
+    "snapshot": {
+      "phase": 163,
+      "mode": "REPLAY",
+      "active_trades": 0,
+      "trust_recovery": false,
+      "trust_cooldown": false,
+      "learning_allowed": false,
+      "learning_reason": "Insufficient trade history",
+      "contract_scope": "NONE",
+      "contract_max_delta": 0.0
+    }
+  },
+  {
+    "timestamp": "2026-01-27T10:28:13.895246",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T10:32:56.629354",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T10:37:54.038394",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T10:37:54.039749",
+    "eligible": false,
+    "reason": "Insufficient closed trades",
+    "closed_trades": 0,
+    "shadow_samples": 0,
+    "in_recovery": false,
+    "in_cooldown": false,
+    "starvation": false,
+    "snapshot": {
+      "phase": 163,
+      "mode": "REPLAY",
+      "active_trades": 0,
+      "trust_recovery": false,
+      "trust_cooldown": false,
+      "learning_allowed": false,
+      "learning_reason": "Insufficient trade history",
+      "contract_scope": "NONE",
+      "contract_max_delta": 0.0
+    }
+  },
+  {
+    "timestamp": "2026-01-27T10:45:30.512135",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T10:53:03.159212",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T11:07:31.100524",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T11:15:17.411853",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T11:21:36.787002",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T11:37:46.508588",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T11:47:51.198903",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T11:56:25.286375",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T12:04:57.616922",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T13:42:15.902683",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T13:47:16.068151",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T13:48:29.171934",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T13:54:47.119592",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T13:58:22.035076",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T14:21:12.010750",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T14:23:08.096310",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T14:33:22.180055",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T14:41:03.668247",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T14:41:48.441811",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T14:54:35.233839",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:02:39.783947",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:14:09.879776",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:14:20.282184",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:14:30.925737",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:17:40.424440",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:18:39.643378",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:19:39.518195",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:20:39.634518",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:21:39.513448",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:22:40.031984",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:23:39.529810",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:24:39.452710",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:25:39.494875",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:26:39.925886",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:27:40.111007",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:28:39.988955",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:29:40.699289",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:30:39.454854",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:31:39.577236",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:32:39.776875",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:33:40.006667",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:34:39.464771",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:35:41.111294",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:36:39.699069",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:37:40.936990",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:38:39.489392",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:39:39.799210",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:40:39.703646",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:41:40.148316",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:42:39.460546",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:43:39.703408",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:44:42.805212",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:45:41.299706",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:46:42.273766",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:47:40.080192",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:48:40.285601",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:49:40.033482",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:50:39.861882",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:51:39.840015",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:52:40.015904",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:53:39.974860",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:54:39.523397",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:55:39.799114",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:56:40.512721",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:57:40.359712",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:58:39.727494",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T15:59:39.997544",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:00:39.476645",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:01:40.818177",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:02:39.477762",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:03:39.513551",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:04:39.641288",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:05:40.030606",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:06:39.505791",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:07:39.590731",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:08:39.539780",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:09:40.278070",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:10:39.671247",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:11:39.571673",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:12:39.471930",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:13:40.842196",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:14:39.495640",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:15:39.521585",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:16:39.488199",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:17:40.567421",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:18:39.463087",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:19:39.543596",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:20:39.472427",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:21:39.160428",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:22:38.415053",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:23:38.502929",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:24:38.427756",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:25:38.762922",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:26:38.485437",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:27:38.572452",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:28:38.389239",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:29:38.729983",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:30:38.386218",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:31:38.380620",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:32:38.625135",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:33:38.567567",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:34:38.313355",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:35:38.940914",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:36:38.457722",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:37:38.693660",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:38:38.531611",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:39:38.650696",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:40:38.662944",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:41:38.531785",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:42:38.420682",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:43:38.501023",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:44:38.383934",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:45:38.794104",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:46:38.395491",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:47:38.425244",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:48:38.377070",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:49:39.155334",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:50:38.553355",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:51:38.516211",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:52:38.443756",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:53:39.885876",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:54:38.366787",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:55:38.416875",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:56:38.374301",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:57:38.757653",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:58:38.455718",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T16:59:38.517561",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:00:38.401068",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:01:39.258982",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:02:38.455137",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:03:38.788829",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:04:38.633552",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:05:38.660607",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:06:38.413727",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:07:38.450725",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:08:38.395948",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:09:39.781068",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:10:38.454900",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:11:46.002960",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:25:10.003985",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:26:09.896882",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:27:10.113081",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:28:09.992616",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:29:09.973413",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:30:09.905936",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:31:10.056705",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:32:10.059353",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:33:10.077731",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:34:10.095858",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:35:10.012264",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:36:09.919755",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:37:10.054027",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:38:10.731616",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:39:11.057586",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:40:09.907123",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:41:09.963140",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:42:10.439903",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:43:10.176807",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:44:09.913690",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:45:10.332784",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:46:09.902011",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:47:09.952070",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:48:09.918975",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:49:09.968832",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:50:09.950969",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:51:10.384195",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:52:09.961718",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:53:10.039759",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:54:09.911904",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:55:09.977526",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:56:09.911489",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:57:09.984938",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:58:09.965878",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T17:59:09.944072",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T18:00:09.902755",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T18:01:09.977874",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T18:02:09.898947",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T18:03:09.988094",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T18:04:09.902110",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T18:05:10.174842",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T18:06:09.926936",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T18:07:09.957171",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T18:08:11.121929",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T18:09:09.971359",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-01-27T18:10:09.929495",
+    "eligible": false,
+    "reason": "Insufficient closed trades"
+  }
+]

@@ -1,0 +1,387 @@
+[
+  {
+    "timestamp": "2026-01-26T06:33:30.147554",
+    "distribution": {
+      "SMA_MACD|RANGING|None": 2
+    }
+  },
+  {
+    "timestamp": "2026-01-26T06:47:44.884907",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T07:23:48.767131",
+    "distribution": {
+      "SMA_MACD|RANGING|None": 1
+    }
+  },
+  {
+    "timestamp": "2026-01-26T07:23:53.291281",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T07:41:14.026331",
+    "distribution": {
+      "SMA_MACD|RANGING|None": 1
+    }
+  },
+  {
+    "timestamp": "2026-01-26T07:51:56.142297",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T07:58:28.471808",
+    "distribution": {
+      "SMA_MACD|RANGING|None": 2
+    }
+  },
+  {
+    "timestamp": "2026-01-26T08:18:10.310656",
+    "distribution": {
+      "SMA_MACD|RANGING|None": 2
+    }
+  },
+  {
+    "timestamp": "2026-01-26T08:27:08.998018",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T08:39:22.350230",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T08:46:18.491148",
+    "distribution": {
+      "SMA_MACD|TRENDING|None": 1,
+      "SMA_MACD|RANGING|None": 1
+    }
+  },
+  {
+    "timestamp": "2026-01-26T08:49:50.207556",
+    "distribution": {
+      "SMA_MACD|RANGING|None": 1
+    }
+  },
+  {
+    "timestamp": "2026-01-26T08:49:56.943154",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T08:52:38.290836",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T08:56:31.100345",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T08:59:07.028819",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T09:03:26.699703",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T09:03:51.101791",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T09:09:00.542911",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T09:09:51.203374",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T09:10:19.155955",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T09:12:51.250974",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T09:15:51.131427",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T09:18:51.158054",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T09:21:51.097196",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T09:24:50.939854",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T09:27:51.022884",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T09:30:51.259028",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T09:33:50.943160",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T09:36:51.201314",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T09:39:50.919374",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T09:41:21.213239",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T09:49:41.697196",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T09:49:59.761657",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T09:50:04.515292",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T09:53:04.682340",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T09:56:05.008791",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T09:59:04.699048",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T10:02:04.533164",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T10:05:04.610423",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T10:08:04.617278",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T10:11:04.501162",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T10:14:04.537050",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T10:17:04.603397",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T10:20:04.549808",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T10:23:04.840178",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T10:26:04.569541",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T10:29:04.990239",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T10:32:04.733985",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T10:35:04.769798",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T10:38:04.849815",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T10:41:05.144146",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T10:44:04.542955",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T10:47:04.517688",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T10:50:04.589723",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T10:53:04.621178",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T10:56:04.570390",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T10:59:04.672217",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T11:02:04.588181",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T11:05:04.529005",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T11:08:04.854042",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T11:11:04.600716",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T11:14:04.555980",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T11:17:04.578358",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T11:20:04.538778",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T11:23:04.616036",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T11:26:04.524571",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T11:29:04.608647",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T11:32:04.567388",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T11:35:05.356085",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T11:38:04.693351",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T11:41:04.586753",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T11:44:04.645574",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T11:47:04.562062",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T11:50:04.547014",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T11:53:04.635413",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T11:56:04.592603",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T11:59:04.620714",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T12:02:04.676902",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T12:05:04.541409",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T12:08:04.594454",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T12:11:04.667540",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T12:14:04.521875",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T12:17:04.617735",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T12:20:04.662447",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T12:23:04.570923",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T12:26:04.794299",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T12:29:04.541096",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T12:32:04.723970",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T13:07:00.285820",
+    "distribution": {
+      "SMA_MACD|RANGING|None": 1
+    }
+  },
+  {
+    "timestamp": "2026-01-26T13:12:49.560973",
+    "distribution": {}
+  },
+  {
+    "timestamp": "2026-01-26T13:19:59.222263",
+    "distribution": {}
+  }
+]

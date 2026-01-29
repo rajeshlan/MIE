@@ -1,0 +1,15 @@
+{
+  "confidence_health": 0.7,
+  "components": {
+    "ema_normalized": 0.5,
+    "stability": 1.0,
+    "trend_direction": "FLAT",
+    "trend_score": 0.5
+  },
+  "weights": {
+    "ema": 0.4,
+    "stability": 0.4,
+    "trend": 0.2
+  },
+  "timestamp": "2026-01-29T17:42:16.651559+00:00"
+}

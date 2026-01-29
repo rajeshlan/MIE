@@ -34,7 +34,7 @@ class TrustStore:
         # --------------------------------------------------
         # PHASE-96 — BLACKLIST STATE (DECAYABLE)
         # --------------------------------------------------
-        self.blacklist_levels = {}  # key -> level (int)
+        self.blacklist_levels = {}
 
         # --------------------------------------------------
         # PHASE-91+ — RECOVERY CONFIDENCE STATE
@@ -58,9 +58,7 @@ class TrustStore:
             inst.in_recovery = raw.get("in_recovery", False)
             inst.in_cooldown = raw.get("in_cooldown", False)
             inst.cooldown_scans_left = raw.get("cooldown_scans_left", 0)
-            inst.shadow_stats = raw.get(
-                "shadow_stats", {"consecutive_wins": 0}
-            )
+            inst.shadow_stats = raw.get("shadow_stats", {"consecutive_wins": 0})
             inst.blacklist_levels = raw.get("blacklist_levels", {})
             inst.recovery_scans = raw.get("recovery_scans", 0)
             inst.recovery_score = raw.get("recovery_score", 0.0)
@@ -128,7 +126,7 @@ class TrustStore:
         return round(self.recovery_score, 3)
 
     # ==================================================
-    # LIVE READINESS GATE (REQUIRED)
+    # LIVE READINESS GATE
     # ==================================================
     def is_live_ready(self):
         return (

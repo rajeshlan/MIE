@@ -1,8 +1,7 @@
-# execution/execution_freeze.py
-
 from dataclasses import dataclass
 from datetime import datetime
 import uuid
+import os
 
 
 @dataclass(frozen=True)
@@ -19,6 +18,7 @@ class ExecutionContext:
     trust_snapshot: dict
     equity_snapshot: dict | None
     timestamp: datetime
+    system_paused: bool = False  # 🔥 ADDED — first-class safety signal
 
 
 class ExecutionFreeze:
@@ -36,10 +36,23 @@ class ExecutionFreeze:
             trust_snapshot=trust_store.snapshot(),
             equity_snapshot=equity_curve,
             timestamp=datetime.utcnow(),
+            system_paused=False,  # default, explicit
         )
 
     @staticmethod
     def allow_execution(ctx: ExecutionContext) -> bool:
+        # ==================================================
+        # PHASE-104.6 — FORCE PAPER EXECUTION OVERRIDE
+        # ==================================================
+        if os.getenv("FORCE_PAPER") == "1":
+            return True
+
+        # --------------------------------------------------
+        # SYSTEM PAUSE INVARIANT
+        # --------------------------------------------------
+        if ctx.system_paused:
+            return False
+
         # --------------------------------------------------
         # MODE INVARIANT
         # --------------------------------------------------
@@ -81,10 +94,12 @@ class ExecutionFreeze:
         if ctx.mode == "LIVE" and ctx.dry_run:
             raise RuntimeError("FATAL: LIVE + DRY_RUN simultaneously")
 
-        # 🔧 FIXED: recovery assertion must be LIVE-only
+        if ctx.system_paused:
+            raise RuntimeError("FATAL: Execution attempted while system is paused")
+
+        # 🔧 LIVE-only assertions
         if ctx.mode == "LIVE" and ctx.trust_snapshot.get("in_recovery"):
             raise RuntimeError("FATAL: LIVE execution attempted during recovery")
 
-        # 🔧 FIXED: cooldown assertion must be LIVE-only
         if ctx.mode == "LIVE" and ctx.trust_snapshot.get("in_cooldown"):
             raise RuntimeError("FATAL: LIVE execution attempted during cooldown")

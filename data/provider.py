@@ -174,3 +174,51 @@ class MarketDataProvider:
             return df
 
         return self.fetch_ohlcv(symbol, timeframe, limit)
+
+    # ==================================================
+    # PHASE-110.3 — MARKET METADATA (PAPER SAFE)
+    # ==================================================
+    def fetch_markets(self):
+        """
+        Returns market metadata for symbol universe selection.
+        Paper-safe default implementation.
+
+        NOTE:
+        - No live REST calls
+        - No auth
+        - Can be upgraded later to real Bybit REST
+        """
+
+        # ---- TEMP PAPER-SAFE STUB ----
+        return [
+            {
+                "symbol": "BTCUSDT",
+                "type": "swap",
+                "active": True,
+                "volume_usdt": 25_000_000_000,
+            },
+            {
+                "symbol": "ETHUSDT",
+                "type": "swap",
+                "active": True,
+                "volume_usdt": 18_000_000_000,
+            },
+            {
+                "symbol": "SOLUSDT",
+                "type": "swap",
+                "active": True,
+                "volume_usdt": 6_500_000_000,
+            },
+            {
+                "symbol": "BNBUSDT",
+                "type": "swap",
+                "active": True,
+                "volume_usdt": 4_000_000_000,
+            },
+            {
+                "symbol": "XRPUSDT",
+                "type": "swap",
+                "active": True,
+                "volume_usdt": 7_200_000_000,
+            },
+        ]

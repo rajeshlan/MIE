@@ -1,0 +1,26 @@
+{
+  "scan_id": "2026-01-28T10:01:43.898537",
+  "mode": "LIVE_DRY_RUN",
+  "symbols_scanned": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "XRPUSDT",
+    "SOLUSDT",
+    "BNBUSDT"
+  ],
+  "regimes_detected": {
+    "BTCUSDT": "UNKNOWN",
+    "ETHUSDT": "UNKNOWN",
+    "XRPUSDT": "UNKNOWN",
+    "SOLUSDT": "UNKNOWN",
+    "BNBUSDT": "UNKNOWN"
+  },
+  "strategies": {},
+  "gates": {
+    "learning": {
+      "status": "BLOCK",
+      "reason": "Insufficient trade history"
+    }
+  },
+  "counterfactuals": {}
+}

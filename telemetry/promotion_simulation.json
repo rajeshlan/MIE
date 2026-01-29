@@ -1,0 +1,1595 @@
+[
+  {
+    "timestamp": "2026-01-27T12:04:57.618388",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T13:42:15.904193",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T13:47:16.069639",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T13:48:29.173362",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T13:54:47.120977",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T13:58:22.036440",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T14:21:12.012117",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T14:23:08.097827",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T14:33:22.181476",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T14:41:03.669714",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T14:41:48.443203",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T14:54:35.235458",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:02:39.785411",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:14:09.881321",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:14:20.283652",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:14:30.927272",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:17:40.426032",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:18:39.644842",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:19:39.519516",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:20:39.635969",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:21:39.514862",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:22:40.033444",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:23:39.531185",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:24:39.454031",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:25:39.496207",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:26:39.927226",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:27:40.112486",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:28:39.990295",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:29:40.700638",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:30:39.456468",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:31:39.578743",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:32:39.778304",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:33:40.008035",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:34:39.466143",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:35:41.112668",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:36:39.700453",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:37:40.938375",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:38:39.490775",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:39:39.800727",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:40:39.705041",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:41:40.149732",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:42:39.461941",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:43:39.704815",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:44:42.806673",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:45:41.301116",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:46:42.275183",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:47:40.081605",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:48:40.287029",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:49:40.034900",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:50:39.863426",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:51:39.841450",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:52:40.017337",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:53:39.976351",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:54:39.525022",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:55:39.800686",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:56:40.514240",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:57:40.361240",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:58:39.728968",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T15:59:39.999041",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:00:39.478127",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:01:40.819671",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:02:39.479307",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:03:39.515094",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:04:39.643227",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:05:40.032121",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:06:39.507292",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:07:39.592278",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:08:39.541471",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:09:40.279930",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:10:39.672977",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:11:39.573185",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:12:39.473529",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:13:40.843724",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:14:39.497161",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:15:39.523252",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:16:39.489730",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:17:40.568983",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:18:39.464625",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:19:39.545136",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:20:39.474056",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:21:39.162020",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:22:38.416729",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:23:38.504479",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:24:38.429315",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:25:38.764563",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:26:38.487016",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:27:38.574100",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:28:38.390803",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:29:38.731848",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:30:38.388007",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:31:38.382395",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:32:38.626766",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:33:38.569230",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:34:38.314938",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:35:38.942672",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:36:38.459336",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:37:38.695287",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:38:38.533266",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:39:38.652507",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:40:38.664620",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:41:38.533583",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:42:38.422311",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:43:38.502652",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:44:38.385882",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:45:38.795818",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:46:38.397331",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:47:38.426930",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:48:38.378741",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:49:39.157037",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:50:38.555003",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:51:38.517985",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:52:38.445544",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:53:39.887538",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:54:38.368466",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:55:38.418569",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:56:38.375981",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:57:38.759351",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:58:38.457481",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T16:59:38.519300",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:00:38.402772",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:01:39.260669",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:02:38.456944",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:03:38.790571",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:04:38.635260",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:05:38.662319",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:06:38.415457",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:07:38.452436",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:08:38.397672",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:09:39.782950",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:10:38.456613",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:11:46.004916",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:25:10.005866",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:26:09.898721",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:27:10.115762",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:28:09.994445",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:29:09.975257",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:30:09.907832",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:31:10.058650",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:32:10.074813",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:33:10.081852",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:34:10.098625",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:35:10.014557",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:36:09.921797",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:37:10.056107",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:38:10.733660",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:39:11.073075",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:40:09.909377",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:41:09.965647",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:42:10.442130",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:43:10.178979",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:44:09.918278",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:45:10.335057",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:46:09.903959",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:47:09.953960",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:48:09.920888",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:49:09.970856",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:50:09.952860",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:51:10.386190",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:52:09.963856",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:53:10.041713",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:54:09.913852",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:55:09.979423",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:56:09.913393",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:57:09.986842",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:58:09.967819",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T17:59:09.945990",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T18:00:09.904671",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T18:01:09.980255",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T18:02:09.900866",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T18:03:09.990019",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T18:04:09.904200",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T18:05:10.176755",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T18:06:09.928896",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T18:07:09.959153",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T18:08:11.125733",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T18:09:09.973375",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-01-27T18:10:09.931484",
+    "allowed": false,
+    "reason": "Promotion blocked before simulation",
+    "scope": "NONE",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  }
+]

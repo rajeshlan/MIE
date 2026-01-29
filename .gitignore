@@ -1,4 +1,110 @@
-<<<<<<< HEAD
+# ==================================================
+# PYTHON
+# ==================================================
+__pycache__/
+*.py[cod]
+*$py.class
 
-=======
->>>>>>> 6159346 (update: engine improvements)
+# Virtual environments
+.venv/
+venv/
+
+
+
+# Python build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ==================================================
+# ENV / SECRETS (CRITICAL)
+# ==================================================
+
+
+
+
+
+# API keys / credentials
+
+# ==================================================
+# DATA / STATE (DO NOT COMMIT)
+# ==================================================
+
+
+
+# Replay / live artifacts
+*_replay.json
+*_live.json
+paper_*.json
+shadow_*.json
+
+# Trust / equity / risk state
+trust_store_*.json
+equity_curve_*.json
+risk_state_*.json
+capital_state_*.json
+
+# ==================================================
+# LOGS / OUTPUT
+# ==================================================
+
+
+
+# Debug dumps
+debug/
+dumps/
+
+
+# ==================================================
+# CACHE / TEMP
+# ==================================================
+.cache/
+.pytest_cache/
+.mypy_cache/
+ruff_cache/
+coverage/
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# ==================================================
+# OS / EDITOR
+# ==================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# VS Code
+.vscode/
+!.vscode/settings.json
+
+# PyCharm / IntelliJ
+.idea/
+
+# ==================================================
+# STREAMLIT / DASHBOARD
+# ==================================================
+
+# ==================================================
+# TEST / EXPERIMENTAL
+# ==================================================
+tmp/
+temp/
+scratch/
+experiments/
+
+# ==================================================
+# EXECUTION SAFETY
+# ==================================================
+live_trades.json
+executed_orders.json
+exchange_fills.json
+
+# ==================================================
+# TELEGRAM / NOTIFICATIONS
+# ==================================================
+
+data/*.json
+data/*.jsonl

@@ -7,7 +7,14 @@ def render_signals(decisions: list[dict]) -> None:
     st.subheader("📡 Signals")
 
     if not decisions:
-        st.info("No signals available yet.")
+        st.info(
+            "📭 No signals generated yet.\n\n"
+            "Signals only appear when ALL gates pass:\n"
+            "• Regime validity\n"
+            "• Risk approval\n"
+            "• Cooldowns cleared\n\n"
+            "Silence = protection."
+        )
         return
 
     approved = [
@@ -16,7 +23,10 @@ def render_signals(decisions: list[dict]) -> None:
     ]
 
     if not approved:
-        st.warning("No approved signals found.")
+        st.info(
+            "No approved signals.\n\n"
+            "Signals are being evaluated, but none passed all gates yet."
+        )
         return
 
     approved.sort(

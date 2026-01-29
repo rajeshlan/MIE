@@ -1,0 +1,2536 @@
+[
+  {
+    "timestamp": "2026-01-26T16:58:09.794993",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T04:08:26.987170",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T04:34:07.789748",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T04:42:04.480751",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T04:45:30.329083",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T04:56:30.556161",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T05:56:08.121020",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T06:04:31.922707",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T06:13:16.248316",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T06:22:44.030801",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T06:23:12.864419",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T06:24:35.850499",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T07:18:51.497615",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T07:39:24.431677",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T08:02:15.894271",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T08:08:41.306037",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T08:17:47.510350",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T08:18:32.575516",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T08:29:53.460316",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T08:54:38.739658",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T09:03:59.273585",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T09:46:55.900017",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T09:52:21.781315",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T10:08:32.631280",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T10:18:55.046985",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T10:24:13.040129",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T10:28:13.894383",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T10:32:56.628541",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T10:37:54.037595",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T10:45:30.511254",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T10:53:03.158471",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T11:07:31.099785",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T11:15:17.411127",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T11:21:36.786144",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T11:37:46.507799",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T11:47:51.198162",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T11:56:25.285711",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T12:04:57.616232",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T13:42:15.901992",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T13:47:16.067394",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T13:48:29.171249",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T13:54:47.118872",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T13:58:22.034375",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T14:21:12.010041",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T14:23:08.095601",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T14:33:22.179405",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T14:41:03.667251",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T14:41:48.441051",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T14:54:35.233071",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:02:39.783138",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:14:09.879025",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:14:20.281358",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:14:30.924922",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:17:40.423633",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:18:39.642612",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:19:39.517211",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:20:39.633551",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:21:39.512679",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:22:40.031227",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:23:39.528980",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:24:39.451967",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:25:39.494123",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:26:39.925114",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:27:40.110214",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:28:39.988182",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:29:40.698505",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:30:39.453839",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:31:39.576412",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:32:39.776099",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:33:40.005893",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:34:39.463971",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:35:41.110468",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:36:39.698278",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:37:40.936196",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:38:39.488595",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:39:39.798356",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:40:39.702838",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:41:40.147467",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:42:39.459734",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:43:39.702560",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:44:42.804334",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:45:41.298860",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:46:42.272923",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:47:40.079357",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:48:40.284778",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:49:40.032642",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:50:39.860981",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:51:39.839181",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:52:40.015037",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:53:39.973966",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:54:39.522440",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:55:39.798245",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:56:40.511877",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:57:40.358835",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:58:39.726635",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T15:59:39.996648",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:00:39.475756",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:01:40.817278",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:02:39.476817",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:03:39.512617",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:04:39.640406",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:05:40.029708",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:06:39.504889",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:07:39.589716",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:08:39.538775",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:09:40.277124",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:10:39.670281",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:11:39.570772",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:12:39.471031",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:13:40.841255",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:14:39.494732",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:15:39.520661",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:16:39.487302",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:17:40.566497",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:18:39.462165",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:19:39.542658",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:20:39.471457",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:21:39.159446",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:22:38.414044",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:23:38.501998",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:24:38.426803",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:25:38.761866",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:26:38.484475",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:27:38.571442",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:28:38.388291",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:29:38.729022",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:30:38.385226",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:31:38.379523",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:32:38.624140",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:33:38.566556",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:34:38.312381",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:35:38.939910",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:36:38.456704",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:37:38.692661",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:38:38.530439",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:39:38.649641",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:40:38.661943",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:41:38.530670",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:42:38.419621",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:43:38.499972",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:44:38.382926",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:45:38.793081",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:46:38.394441",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:47:38.424094",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:48:38.376069",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:49:39.154288",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:50:38.552268",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:51:38.515173",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:52:38.442614",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:53:39.884854",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:54:38.365699",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:55:38.415831",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:56:38.373288",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:57:38.756617",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:58:38.454668",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T16:59:38.516365",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:00:38.400030",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:01:39.257940",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:02:38.454044",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:03:38.787794",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:04:38.632498",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:05:38.659560",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:06:38.412698",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:07:38.449661",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:08:38.394918",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:09:39.780004",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:10:38.453859",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:11:46.001924",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:25:10.002876",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:26:09.895698",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:27:10.111471",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:28:09.991521",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:29:09.972310",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:30:09.904889",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:31:10.055540",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:32:10.036279",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:33:10.075205",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:34:10.094324",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:35:10.010982",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:36:09.918394",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:37:10.052851",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:38:10.730369",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:39:11.033200",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:40:09.905872",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:41:09.961799",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:42:10.438422",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:43:10.175350",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:44:09.911586",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:45:10.331357",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:46:09.900850",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:47:09.950933",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:48:09.917803",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:49:09.967653",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:50:09.949825",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:51:10.383019",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:52:09.960565",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:53:10.038288",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:54:09.910718",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:55:09.976234",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:56:09.910334",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:57:09.983770",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:58:09.964687",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T17:59:09.942895",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T18:00:09.901593",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T18:01:09.976672",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T18:02:09.897751",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T18:03:09.986900",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T18:04:09.900937",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T18:05:10.173645",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T18:06:09.925741",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T18:07:09.955966",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T18:08:11.119718",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T18:09:09.970188",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T18:10:09.927977",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T18:12:00.412497",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T18:13:29.020532",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T18:14:28.753209",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T18:15:28.745706",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T18:16:28.719700",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T18:17:28.731685",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-27T18:18:28.684886",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T07:13:44.257117",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T07:14:40.275768",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T07:15:40.083146",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T07:16:39.954557",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T07:17:39.838281",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T07:18:09.122903",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T07:18:39.246106",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T07:19:39.406375",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T07:40:51.571935",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T07:41:51.470045",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T07:42:51.678484",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T07:43:52.288734",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T07:44:51.544228",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T07:45:51.474627",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T07:46:51.701337",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T07:52:51.908999",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T07:53:51.635256",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T07:54:51.686062",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T07:55:51.777694",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T07:56:51.678639",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T07:57:22.024617",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T07:58:22.099905",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T07:59:22.016567",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:00:22.067836",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:01:22.121100",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:02:22.443063",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:03:21.983539",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:04:22.523930",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:05:22.322457",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:06:22.126246",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:07:21.992835",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:08:22.144925",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:09:22.274706",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:10:22.214810",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:11:22.101361",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:12:22.122698",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:13:22.101606",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:14:22.160985",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:15:22.098721",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:16:22.675476",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:17:21.995382",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:18:22.161847",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:19:22.203703",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:20:23.316021",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:21:22.313555",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:22:22.259060",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:23:22.662711",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:24:22.247897",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:25:22.118321",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:26:22.354102",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:27:22.201192",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:28:22.414686",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:29:21.938434",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:30:23.215681",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:37:45.917585",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:38:45.945088",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:39:45.875144",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:40:44.596946",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:41:44.635504",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:42:44.682656",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:43:45.764341",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:44:44.683949",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:45:45.330572",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:46:45.142820",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:47:45.171715",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:48:44.871932",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:49:44.581281",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:50:45.095185",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:51:48.242097",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:52:44.738250",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:53:46.044477",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:54:44.659294",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:55:50.863407",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:56:45.539998",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:57:45.388399",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:58:45.859182",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T08:59:45.001612",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:00:45.812928",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:01:45.006300",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:02:45.485871",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:03:45.005436",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:04:44.871365",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:05:46.476064",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:06:45.842975",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:07:44.603702",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:08:45.529818",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:09:46.765745",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:10:46.426953",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:11:46.324750",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:12:45.701129",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:13:45.093525",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:14:44.719273",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:15:45.906078",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:16:46.772556",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:17:44.581817",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:18:45.546141",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:19:44.582896",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:20:45.536820",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:21:44.622875",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:22:44.673301",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:23:44.572527",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:24:44.800571",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:25:44.685596",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:26:44.658893",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:27:50.574368",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:28:44.767092",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:29:44.594704",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:30:44.697836",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:31:46.973342",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:32:46.739878",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:33:45.617595",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:34:46.175578",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:35:47.277121",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:36:46.420914",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:37:46.100799",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:38:46.251424",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:39:45.725884",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:40:45.532646",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:41:44.600451",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:42:44.903136",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:43:49.568176",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:44:45.176652",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:45:44.685559",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:46:44.679407",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:47:44.676415",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:48:45.166411",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:49:44.892979",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:50:44.674230",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:51:44.953655",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:52:45.463707",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:53:45.052664",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:54:44.864365",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:55:44.596340",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:56:45.730172",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:57:47.837737",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:58:45.266561",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T09:59:46.780604",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T10:00:45.046839",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T10:01:45.185764",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T10:02:47.907160",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  },
+  {
+    "timestamp": "2026-01-28T10:03:45.977249",
+    "allowed": false,
+    "reason": "Insufficient trade history",
+    "trade_count": 0,
+    "win_rate": null
+  }
+]

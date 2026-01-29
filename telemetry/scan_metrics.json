@@ -1,0 +1,738 @@
+[
+  {
+    "timestamp": "2026-01-26T06:33:30.146374",
+    "scanned": 5,
+    "detected": 3,
+    "approved": 2,
+    "allocated": 2,
+    "duration_ms": 785.27
+  },
+  {
+    "timestamp": "2026-01-26T06:47:44.884601",
+    "scanned": 5,
+    "detected": 3,
+    "approved": 2,
+    "allocated": 0,
+    "duration_ms": 831.75
+  },
+  {
+    "timestamp": "2026-01-26T07:23:48.766808",
+    "scanned": 5,
+    "detected": 2,
+    "approved": 2,
+    "allocated": 1,
+    "duration_ms": 1319.35
+  },
+  {
+    "timestamp": "2026-01-26T07:23:53.290961",
+    "scanned": 5,
+    "detected": 1,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 575.36
+  },
+  {
+    "timestamp": "2026-01-26T07:41:14.025973",
+    "scanned": 5,
+    "detected": 1,
+    "approved": 1,
+    "allocated": 1,
+    "duration_ms": 782.93
+  },
+  {
+    "timestamp": "2026-01-26T07:51:56.141949",
+    "scanned": 5,
+    "detected": 0,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 854.83
+  },
+  {
+    "timestamp": "2026-01-26T07:58:28.471464",
+    "scanned": 5,
+    "detected": 2,
+    "approved": 2,
+    "allocated": 2,
+    "duration_ms": 946.72
+  },
+  {
+    "timestamp": "2026-01-26T08:18:10.310217",
+    "scanned": 5,
+    "detected": 3,
+    "approved": 3,
+    "allocated": 3,
+    "duration_ms": 948.74
+  },
+  {
+    "timestamp": "2026-01-26T08:27:08.997655",
+    "scanned": 5,
+    "detected": 1,
+    "approved": 1,
+    "allocated": 0,
+    "duration_ms": 1289.08
+  },
+  {
+    "timestamp": "2026-01-26T08:39:22.349874",
+    "scanned": 5,
+    "detected": 0,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 1025.36
+  },
+  {
+    "timestamp": "2026-01-26T08:46:18.490779",
+    "scanned": 5,
+    "detected": 2,
+    "approved": 2,
+    "allocated": 2,
+    "duration_ms": 834.68
+  },
+  {
+    "timestamp": "2026-01-26T08:49:50.207184",
+    "scanned": 5,
+    "detected": 3,
+    "approved": 1,
+    "allocated": 1,
+    "duration_ms": 1027.95
+  },
+  {
+    "timestamp": "2026-01-26T08:49:56.942780",
+    "scanned": 5,
+    "detected": 2,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 1047.97
+  },
+  {
+    "timestamp": "2026-01-26T08:52:38.290384",
+    "scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 2010.5
+  },
+  {
+    "timestamp": "2026-01-26T08:56:31.099963",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 1058.82
+  },
+  {
+    "timestamp": "2026-01-26T08:59:07.028447",
+    "scanned": 5,
+    "detected": 1,
+    "approved": 1,
+    "allocated": 0,
+    "duration_ms": 1100.81
+  },
+  {
+    "timestamp": "2026-01-26T09:03:26.698933",
+    "scanned": 5,
+    "detected": 1,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 1142.88
+  },
+  {
+    "timestamp": "2026-01-26T09:03:51.101216",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 929.59
+  },
+  {
+    "timestamp": "2026-01-26T09:09:00.542512",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 1245.01
+  },
+  {
+    "timestamp": "2026-01-26T09:09:51.202982",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 1031.01
+  },
+  {
+    "timestamp": "2026-01-26T09:10:19.155562",
+    "scanned": 5,
+    "detected": 2,
+    "approved": 2,
+    "allocated": 0,
+    "duration_ms": 1240.0
+  },
+  {
+    "timestamp": "2026-01-26T09:12:51.250502",
+    "scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 1077.85
+  },
+  {
+    "timestamp": "2026-01-26T09:15:51.131002",
+    "scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 958.17
+  },
+  {
+    "timestamp": "2026-01-26T09:18:51.157642",
+    "scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 984.05
+  },
+  {
+    "timestamp": "2026-01-26T09:21:51.096741",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 923.02
+  },
+  {
+    "timestamp": "2026-01-26T09:24:50.939292",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 764.71
+  },
+  {
+    "timestamp": "2026-01-26T09:27:51.022473",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 847.94
+  },
+  {
+    "timestamp": "2026-01-26T09:30:51.258389",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 1083.71
+  },
+  {
+    "timestamp": "2026-01-26T09:33:50.942734",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 767.86
+  },
+  {
+    "timestamp": "2026-01-26T09:36:51.200889",
+    "scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 1025.9
+  },
+  {
+    "timestamp": "2026-01-26T09:39:50.918920",
+    "scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 744.73
+  },
+  {
+    "timestamp": "2026-01-26T09:41:21.212800",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 4,
+    "allocated": 0,
+    "duration_ms": 1540.98
+  },
+  {
+    "timestamp": "2026-01-26T09:49:41.696735",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 782.11
+  },
+  {
+    "timestamp": "2026-01-26T09:49:59.761196",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 687.01
+  },
+  {
+    "timestamp": "2026-01-26T09:50:04.514738",
+    "scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 740.37
+  },
+  {
+    "timestamp": "2026-01-26T09:53:04.681884",
+    "scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 907.15
+  },
+  {
+    "timestamp": "2026-01-26T09:56:05.008343",
+    "scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 1233.1
+  },
+  {
+    "timestamp": "2026-01-26T09:59:04.698594",
+    "scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 922.48
+  },
+  {
+    "timestamp": "2026-01-26T10:02:04.532697",
+    "scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 756.5
+  },
+  {
+    "timestamp": "2026-01-26T10:05:04.609962",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 833.36
+  },
+  {
+    "timestamp": "2026-01-26T10:08:04.616814",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 839.79
+  },
+  {
+    "timestamp": "2026-01-26T10:11:04.500691",
+    "scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 723.51
+  },
+  {
+    "timestamp": "2026-01-26T10:14:04.536574",
+    "scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 758.31
+  },
+  {
+    "timestamp": "2026-01-26T10:17:04.602918",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 823.57
+  },
+  {
+    "timestamp": "2026-01-26T10:20:04.549322",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 769.73
+  },
+  {
+    "timestamp": "2026-01-26T10:23:04.839678",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 1059.93
+  },
+  {
+    "timestamp": "2026-01-26T10:26:04.568900",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 789.06
+  },
+  {
+    "timestamp": "2026-01-26T10:29:04.989720",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 1209.37
+  },
+  {
+    "timestamp": "2026-01-26T10:32:04.733238",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 951.92
+  },
+  {
+    "timestamp": "2026-01-26T10:35:04.769260",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 987.0
+  },
+  {
+    "timestamp": "2026-01-26T10:38:04.849325",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 1066.89
+  },
+  {
+    "timestamp": "2026-01-26T10:41:05.143608",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 1360.29
+  },
+  {
+    "timestamp": "2026-01-26T10:44:04.542445",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 758.99
+  },
+  {
+    "timestamp": "2026-01-26T10:47:04.517171",
+    "scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 733.63
+  },
+  {
+    "timestamp": "2026-01-26T10:50:04.589197",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 805.42
+  },
+  {
+    "timestamp": "2026-01-26T10:53:04.620524",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 836.64
+  },
+  {
+    "timestamp": "2026-01-26T10:56:04.569864",
+    "scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 785.98
+  },
+  {
+    "timestamp": "2026-01-26T10:59:04.671648",
+    "scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 887.46
+  },
+  {
+    "timestamp": "2026-01-26T11:02:04.587566",
+    "scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 803.35
+  },
+  {
+    "timestamp": "2026-01-26T11:05:04.528420",
+    "scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 744.16
+  },
+  {
+    "timestamp": "2026-01-26T11:08:04.853496",
+    "scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 1069.09
+  },
+  {
+    "timestamp": "2026-01-26T11:11:04.600180",
+    "scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 815.65
+  },
+  {
+    "timestamp": "2026-01-26T11:14:04.555436",
+    "scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 770.79
+  },
+  {
+    "timestamp": "2026-01-26T11:17:04.577811",
+    "scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 792.04
+  },
+  {
+    "timestamp": "2026-01-26T11:20:04.538219",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 752.26
+  },
+  {
+    "timestamp": "2026-01-26T11:23:04.615423",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 829.33
+  },
+  {
+    "timestamp": "2026-01-26T11:26:04.524002",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 737.03
+  },
+  {
+    "timestamp": "2026-01-26T11:29:04.608071",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 820.55
+  },
+  {
+    "timestamp": "2026-01-26T11:32:04.566820",
+    "scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 778.81
+  },
+  {
+    "timestamp": "2026-01-26T11:35:05.355509",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 1567.36
+  },
+  {
+    "timestamp": "2026-01-26T11:38:04.692771",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 904.52
+  },
+  {
+    "timestamp": "2026-01-26T11:41:04.586175",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 796.85
+  },
+  {
+    "timestamp": "2026-01-26T11:44:04.644982",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 855.54
+  },
+  {
+    "timestamp": "2026-01-26T11:47:04.561483",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 771.06
+  },
+  {
+    "timestamp": "2026-01-26T11:50:04.546417",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 755.93
+  },
+  {
+    "timestamp": "2026-01-26T11:53:04.634821",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 843.68
+  },
+  {
+    "timestamp": "2026-01-26T11:56:04.592015",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 800.81
+  },
+  {
+    "timestamp": "2026-01-26T11:59:04.620091",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 828.76
+  },
+  {
+    "timestamp": "2026-01-26T12:02:04.676298",
+    "scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 884.9
+  },
+  {
+    "timestamp": "2026-01-26T12:05:04.540803",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 749.25
+  },
+  {
+    "timestamp": "2026-01-26T12:08:04.593837",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 801.49
+  },
+  {
+    "timestamp": "2026-01-26T12:11:04.666924",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 874.45
+  },
+  {
+    "timestamp": "2026-01-26T12:14:04.521248",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 728.74
+  },
+  {
+    "timestamp": "2026-01-26T12:17:04.617112",
+    "scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 824.26
+  },
+  {
+    "timestamp": "2026-01-26T12:20:04.661819",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 868.87
+  },
+  {
+    "timestamp": "2026-01-26T12:23:04.570295",
+    "scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 777.05
+  },
+  {
+    "timestamp": "2026-01-26T12:26:04.793648",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 1000.23
+  },
+  {
+    "timestamp": "2026-01-26T12:29:04.540458",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 746.93
+  },
+  {
+    "timestamp": "2026-01-26T12:32:04.723339",
+    "scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 929.72
+  },
+  {
+    "timestamp": "2026-01-26T13:07:00.285061",
+    "scanned": 5,
+    "detected": 1,
+    "approved": 1,
+    "allocated": 1,
+    "duration_ms": 1199.91
+  },
+  {
+    "timestamp": "2026-01-26T13:12:49.560329",
+    "scanned": 5,
+    "detected": 1,
+    "approved": 0,
+    "allocated": 0,
+    "duration_ms": 853.72
+  },
+  {
+    "timestamp": "2026-01-26T13:19:59.221499",
+    "scanned": 5,
+    "detected": 1,
+    "approved": 1,
+    "allocated": 0,
+    "duration_ms": 890.06
+  }
+]

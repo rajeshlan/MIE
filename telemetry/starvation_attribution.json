@@ -1,0 +1,1089 @@
+[
+  {
+    "timestamp": "2026-01-26T08:27:08.999082",
+    "regimes": {
+      "RANGING": 1
+    },
+    "strategies": {
+      "RSI_RANGE": 1
+    },
+    "total_symbols": 1
+  },
+  {
+    "timestamp": "2026-01-26T08:39:22.351068",
+    "symbols_scanned": 5,
+    "detected": 0,
+    "approved": 0,
+    "regimes": {},
+    "strategies": {},
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T08:46:18.492921",
+    "symbols_scanned": 5,
+    "detected": 2,
+    "approved": 2,
+    "regimes": {
+      "TRENDING": 1,
+      "RANGING": 1
+    },
+    "strategies": {
+      "SMA_MACD": 2
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T08:49:56.944178",
+    "symbols_scanned": 5,
+    "detected": 2,
+    "approved": 0,
+    "regimes": {
+      "TRENDING": 1,
+      "RANGING": 1
+    },
+    "strategies": {
+      "SMA_MACD": 2
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T08:52:38.291931",
+    "symbols_scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1,
+      "None": 4
+    },
+    "strategies": {
+      "SMA_MACD": 1,
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T08:56:31.101403",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T08:59:07.029831",
+    "symbols_scanned": 5,
+    "detected": 1,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1
+    },
+    "strategies": {
+      "RSI_RANGE": 1
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T09:03:26.701174",
+    "symbols_scanned": 5,
+    "detected": 1,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1
+    },
+    "strategies": {
+      "SMA_MACD": 1
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T09:03:51.103083",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T09:09:00.544072",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T09:09:51.204451",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T09:10:19.157032",
+    "symbols_scanned": 5,
+    "detected": 2,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 2
+    },
+    "strategies": {
+      "RSI_RANGE": 2
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T09:12:51.252214",
+    "symbols_scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1,
+      "None": 4
+    },
+    "strategies": {
+      "RSI_RANGE": 1,
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T09:15:51.132604",
+    "symbols_scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1,
+      "None": 4
+    },
+    "strategies": {
+      "RSI_RANGE": 1,
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T09:18:51.159171",
+    "symbols_scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1,
+      "None": 4
+    },
+    "strategies": {
+      "RSI_RANGE": 1,
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T09:21:51.098388",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T09:24:50.941185",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T09:27:51.023978",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T09:30:51.260267",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T09:33:50.944291",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T09:36:51.202489",
+    "symbols_scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1,
+      "None": 4
+    },
+    "strategies": {
+      "RSI_RANGE": 1,
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T09:39:50.920574",
+    "symbols_scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1,
+      "None": 4
+    },
+    "strategies": {
+      "RSI_RANGE": 1,
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T09:50:04.516533",
+    "symbols_scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1,
+      "None": 4
+    },
+    "strategies": {
+      "RSI_RANGE": 1,
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T09:53:04.683468",
+    "symbols_scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1,
+      "None": 4
+    },
+    "strategies": {
+      "RSI_RANGE": 1,
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T09:56:05.009905",
+    "symbols_scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1,
+      "None": 4
+    },
+    "strategies": {
+      "RSI_RANGE": 1,
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T09:59:04.700234",
+    "symbols_scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1,
+      "None": 4
+    },
+    "strategies": {
+      "RSI_RANGE": 1,
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T10:02:04.534343",
+    "symbols_scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1,
+      "None": 4
+    },
+    "strategies": {
+      "RSI_RANGE": 1,
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T10:05:04.611577",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T10:08:04.618488",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T10:11:04.502336",
+    "symbols_scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1,
+      "None": 4
+    },
+    "strategies": {
+      "SMA_MACD": 1,
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T10:14:04.538228",
+    "symbols_scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1,
+      "None": 4
+    },
+    "strategies": {
+      "SMA_MACD": 1,
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T10:17:04.604625",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T10:20:04.551008",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T10:23:04.841423",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T10:26:04.571284",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T10:29:04.991582",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T10:32:04.735752",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T10:35:04.771072",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T10:38:04.851085",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T10:41:05.145548",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T10:44:04.544230",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T10:47:04.518993",
+    "symbols_scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1,
+      "None": 4
+    },
+    "strategies": {
+      "RSI_RANGE": 1,
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T10:50:04.590977",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T10:53:04.622463",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T10:56:04.571691",
+    "symbols_scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1,
+      "None": 4
+    },
+    "strategies": {
+      "RSI_RANGE": 1,
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T10:59:04.673529",
+    "symbols_scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1,
+      "None": 4
+    },
+    "strategies": {
+      "RSI_RANGE": 1,
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T11:02:04.589497",
+    "symbols_scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1,
+      "None": 4
+    },
+    "strategies": {
+      "RSI_RANGE": 1,
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T11:05:04.530307",
+    "symbols_scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1,
+      "None": 4
+    },
+    "strategies": {
+      "RSI_RANGE": 1,
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T11:08:04.855312",
+    "symbols_scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1,
+      "None": 4
+    },
+    "strategies": {
+      "RSI_RANGE": 1,
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T11:11:04.602028",
+    "symbols_scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1,
+      "None": 4
+    },
+    "strategies": {
+      "RSI_RANGE": 1,
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T11:14:04.557323",
+    "symbols_scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1,
+      "None": 4
+    },
+    "strategies": {
+      "RSI_RANGE": 1,
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T11:17:04.579660",
+    "symbols_scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1,
+      "None": 4
+    },
+    "strategies": {
+      "RSI_RANGE": 1,
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T11:20:04.540091",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T11:23:04.617446",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T11:26:04.525927",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T11:29:04.609974",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T11:32:04.568843",
+    "symbols_scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1,
+      "None": 4
+    },
+    "strategies": {
+      "SMA_MACD": 1,
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T11:35:05.357406",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T11:38:04.694686",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T11:41:04.588128",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T11:44:04.646914",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T11:47:04.563397",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T11:50:04.548399",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T11:53:04.636769",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T11:56:04.594018",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T11:59:04.622140",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T12:02:04.678289",
+    "symbols_scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1,
+      "None": 4
+    },
+    "strategies": {
+      "SMA_MACD": 1,
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T12:05:04.542831",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T12:08:04.595823",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T12:11:04.668950",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T12:14:04.523310",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T12:17:04.619155",
+    "symbols_scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1,
+      "None": 4
+    },
+    "strategies": {
+      "SMA_MACD": 1,
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T12:20:04.663884",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T12:23:04.573391",
+    "symbols_scanned": 5,
+    "detected": 5,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1,
+      "None": 4
+    },
+    "strategies": {
+      "SMA_MACD": 1,
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T12:26:04.795813",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T12:29:04.542544",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T12:32:04.725365",
+    "symbols_scanned": 5,
+    "detected": 4,
+    "approved": 0,
+    "regimes": {
+      "None": 4
+    },
+    "strategies": {
+      "None": 4
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T13:07:00.287921",
+    "symbols_scanned": 5,
+    "detected": 1,
+    "approved": 1,
+    "regimes": {
+      "RANGING": 1
+    },
+    "strategies": {
+      "SMA_MACD": 1
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T13:12:49.562341",
+    "symbols_scanned": 5,
+    "detected": 1,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1
+    },
+    "strategies": {
+      "SMA_MACD": 1
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  },
+  {
+    "timestamp": "2026-01-26T13:19:59.223742",
+    "symbols_scanned": 5,
+    "detected": 1,
+    "approved": 0,
+    "regimes": {
+      "RANGING": 1
+    },
+    "strategies": {
+      "RSI_RANGE": 1
+    },
+    "reason": "NO_APPROVED_SIGNALS"
+  }
+]

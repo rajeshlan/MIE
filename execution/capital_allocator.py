@@ -1,5 +1,3 @@
-# execution/capital_allocator.py
-
 from execution.regime_blacklist import RegimeBlacklist
 
 # --------------------------------------------------
@@ -100,26 +98,23 @@ class CapitalAllocator:
                 continue
 
             # ==================================================
-            # CONFIDENCE + TRUST
+            # TRUST (HISTORY-AWARE ONLY)
             # ==================================================
-            confidence = self.trust_store.get_confidence(strategy, regime)
-            trust = self.trust_store.get_effective_trust(strategy, regime) or 0.0
+            trust = self.trust_store.get_trust(strategy, regime)
+            if trust is None:
+                trust = 0.3  # conservative default
 
             tm = trust_multiplier(trust)
             if tm == 0.0:
                 continue
 
             # ==================================================
-            # BASE ALLOCATION
+            # BASE ALLOCATION (PURE TRUST-BASED)
             # ==================================================
-            allocation = 0.02 * tm * confidence
+            base_capital = 0.02
+            allocation = base_capital * trust
+            allocation *= tm
             allocation *= global_mult
-
-            # ==================================================
-            # SIGNAL CONFIDENCE
-            # ==================================================
-            signal_conf = d.get("confidence", 1.0)
-            allocation *= signal_conf
 
             # ==================================================
             # PROBATION / BLACKLIST SCALING
@@ -165,3 +160,9 @@ class CapitalAllocator:
                 a["allocation"] = round(a["allocation"] * scale, 6)
 
         return allocations
+
+    # --------------------------------------------------
+    # ALLOCATION CHECK HELPER
+    # --------------------------------------------------
+    def can_allocate(self, decision: dict) -> bool:
+        return decision.get("allocated_capital", 0) > 0

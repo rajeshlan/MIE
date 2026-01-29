@@ -2,7 +2,9 @@
 
 import streamlit as st
 import pandas as pd
+
 from state import load_symbol_scan
+from dashboard.loaders.engine_status import get_engine_status
 
 
 def render_summary():
@@ -14,6 +16,26 @@ def render_summary():
 
     st.subheader("🧠 Multi-Symbol Scan")
 
+    # ======================================
+    # REAL ENGINE STATUS (NO HARDCODED TEXT)
+    # ======================================
+    status = get_engine_status()
+
+    if status["alive"]:
+        st.success(
+            f"🟢 Engine RUNNING | Phase {status['phase']} | "
+            f"Last heartbeat {int(status['age'])}s ago"
+        )
+    else:
+        st.error(
+            f"🔴 Engine STOPPED — {status['reason']}"
+        )
+
+    st.divider()
+
+    # ======================================
+    # LOAD SCAN DATA
+    # ======================================
     data = load_symbol_scan()
 
     if not data:
@@ -27,20 +49,46 @@ def render_summary():
         return
 
     # --------------------------------------------------
-    # ✅ PHASE-34 FIX
-    # Show only meaningful decisions
+    # PHASE-34 — SHOW ONLY MEANINGFUL DECISIONS
     # --------------------------------------------------
     df = df[df["verdict"].isin(["APPROVE", "BLOCK"])]
 
-    if df.empty:
-        st.info("No actionable or blocked decisions yet.")
-        return
+    # ===============================
+    # SYMBOL COMPLETENESS (SCAN-BASED)
+    # ===============================
+    seen_symbols = set()
+    if not df.empty and "symbol" in df.columns:
+        seen_symbols = set(df["symbol"].unique())
 
-    # Sort by confidence (highest first)
+    # Symbols that appeared in scan data but produced no actionable rows
+    all_symbols = set(d.get("symbol") for d in data if d.get("symbol"))
+
+    missing = []
+    for sym in all_symbols - seen_symbols:
+        missing.append(
+            {
+                "symbol": sym,
+                "verdict": "IDLE",
+                "confidence": None,
+                "setup_grade": None,
+                "regime": None,
+                "reason": "No actionable signal",
+            }
+        )
+
+    if missing:
+        df = pd.concat([df, pd.DataFrame(missing)], ignore_index=True)
+
+    # ======================================
+    # SORT & DISPLAY
+    # ======================================
     df = df.sort_values("confidence", ascending=False)
 
-    # Ensure clean display values
-    df["confidence"] = df["confidence"].round(3)
+    # 🔧 SAFE NUMERIC COERCION (EXACT FIX)
+    df["confidence"] = pd.to_numeric(
+        df["confidence"], errors="coerce"
+    ).round(3)
+
     df["reason"] = df["reason"].fillna("—")
 
     st.dataframe(
@@ -54,5 +102,5 @@ def render_summary():
                 "reason",
             ]
         ],
-        use_container_width=True,
+        width="stretch",
     )

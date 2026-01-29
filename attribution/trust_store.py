@@ -263,50 +263,38 @@ class StrategyRegimeTrustStore:
                     data["trust"] = round(new_trust, 4)
 
     # ==================================================
-    # ACCESSORS / SNAPSHOT
+    # PHASE-97 — LIVE READINESS CHECK
+    # ==================================================
+    def is_live_ready(self) -> bool:
+        if self.in_recovery:
+            return False
+        if self.in_cooldown:
+            return False
+        confidence = self.get_recovery_confidence()
+        if confidence < 0.90:
+            return False
+        return True
+
+    # ==================================================
+    # TRUST ACCESSOR (REQUIRED BY EXECUTION)
     # ==================================================
     def get_trust(self, strategy: str, regime: str) -> float | None:
+        """
+        Returns trust score for strategy + regime.
+        Used by CapitalAllocator, SignalEngine, RiskEngine.
+        """
         entry = self.store.get(strategy, {}).get(regime)
         if not entry:
             return None
         return entry.get("trust")
 
-    def get_shadow_stats(self):
-        return self.shadow_stats
-
-    def snapshot(self):
-        return {
-            "strategies": self.store,
-            "in_recovery": self.in_recovery,
-            "in_cooldown": self.in_cooldown,
-            "cooldown_scans_left": self.cooldown_scans_left,
-            "recovery_scans": self.recovery_scans,
-            "recovery_score": self.recovery_score,
-            "shadow_stats": self.shadow_stats,
-            "blacklist_levels": self.blacklist_levels,
-            "probation": self.probation,
-        }
-
     # ==================================================
-    # PHASE-97 — LIVE READINESS CHECK
+    # PHASE-155 — READ-ONLY SNAPSHOT FOR SHADOW LEARNING
     # ==================================================
-    def is_live_ready(self) -> bool:
+    def snapshot(self) -> dict:
         """
-        Final gate before allowing LIVE loop to proceed.
-        Must be conservative.
+        Returns a deep, read-only snapshot of trust data.
+        Used by shadow learning ONLY.
         """
-
-        # 🔒 Cannot be in recovery
-        if self.in_recovery:
-            return False
-
-        # 🔒 Cannot be in cooldown
-        if self.in_cooldown:
-            return False
-
-        # 🔒 Must have sufficient recovery confidence
-        confidence = self.get_recovery_confidence()
-        if confidence < 0.90:
-            return False
-
-        return True
+        import copy
+        return copy.deepcopy(self.store)

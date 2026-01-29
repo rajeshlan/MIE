@@ -1,0 +1,57 @@
+[
+  {
+    "timestamp": "2026-01-27T09:52:21.782346",
+    "eligible": false,
+    "reason": "Insufficient closed trades",
+    "closed_trades": 0,
+    "shadow_samples": 0,
+    "in_recovery": false,
+    "in_cooldown": false,
+    "starvation": false,
+    "phase": 158
+  },
+  {
+    "timestamp": "2026-01-27T10:08:32.632881",
+    "eligible": false,
+    "reason": "Insufficient closed trades",
+    "closed_trades": 0,
+    "shadow_samples": 0,
+    "in_recovery": false,
+    "in_cooldown": false,
+    "starvation": false,
+    "phase": 158
+  },
+  {
+    "timestamp": "2026-01-27T10:18:55.049295",
+    "eligible": false,
+    "reason": "Insufficient closed trades",
+    "closed_trades": 0,
+    "shadow_samples": 0,
+    "in_recovery": false,
+    "in_cooldown": false,
+    "starvation": false,
+    "phase": 158
+  },
+  {
+    "timestamp": "2026-01-27T10:24:13.042075",
+    "eligible": false,
+    "reason": "Insufficient closed trades",
+    "closed_trades": 0,
+    "shadow_samples": 0,
+    "in_recovery": false,
+    "in_cooldown": false,
+    "starvation": false,
+    "phase": 163
+  },
+  {
+    "timestamp": "2026-01-27T10:37:54.040205",
+    "eligible": false,
+    "reason": "Insufficient closed trades",
+    "closed_trades": 0,
+    "shadow_samples": 0,
+    "in_recovery": false,
+    "in_cooldown": false,
+    "starvation": false,
+    "phase": 163
+  }
+]

@@ -1,0 +1,266 @@
+{
+  "SOLUSDT|5m|SMA_MACD|RANGING|SELL": {
+    "timestamp": 1769488447.7861962,
+    "symbol": "SOLUSDT",
+    "strategy": "SMA_MACD",
+    "regime": "RANGING",
+    "signal": "SELL",
+    "signature": {
+      "symbol": "SOLUSDT",
+      "side": null,
+      "entry": null
+    }
+  },
+  "XRPUSDT|5m|SMA_MACD|RANGING|SELL": {
+    "timestamp": 1769489130.3255756,
+    "symbol": "XRPUSDT",
+    "strategy": "SMA_MACD",
+    "regime": "RANGING",
+    "signal": "SELL",
+    "signature": {
+      "symbol": "XRPUSDT",
+      "side": null,
+      "entry": null
+    }
+  },
+  "BTCUSDT|5m|RSI_RANGE|RANGING|BUY": {
+    "timestamp": 1769512896.7823107,
+    "symbol": "BTCUSDT",
+    "strategy": "RSI_RANGE",
+    "regime": "RANGING",
+    "signal": "BUY",
+    "signature": {
+      "symbol": "BTCUSDT",
+      "side": null,
+      "entry": null
+    }
+  },
+  "XRPUSDT|5m|RSI_RANGE|RANGING|BUY": {
+    "timestamp": 1769599247.9909384,
+    "symbol": "XRPUSDT",
+    "strategy": "RSI_RANGE",
+    "regime": "RANGING",
+    "signal": "BUY",
+    "signature": {
+      "symbol": "XRPUSDT",
+      "side": null,
+      "entry": null
+    }
+  },
+  "ETHUSDT|5m|SMA_MACD|RANGING|BUY": {
+    "timestamp": 1769512051.097035,
+    "symbol": "ETHUSDT",
+    "strategy": "SMA_MACD",
+    "regime": "RANGING",
+    "signal": "BUY",
+    "signature": {
+      "symbol": "ETHUSDT",
+      "side": null,
+      "entry": null
+    }
+  },
+  "XRPUSDT|5m|SMA_MACD|RANGING|BUY": {
+    "timestamp": 1769494964.0283048,
+    "symbol": "XRPUSDT",
+    "strategy": "SMA_MACD",
+    "regime": "RANGING",
+    "signal": "BUY",
+    "signature": {
+      "symbol": "XRPUSDT",
+      "side": null,
+      "entry": null
+    }
+  },
+  "SOLUSDT|5m|RSI_RANGE|RANGING|SELL": {
+    "timestamp": 1769601590.9249625,
+    "symbol": "SOLUSDT",
+    "strategy": "RSI_RANGE",
+    "regime": "RANGING",
+    "signal": "SELL",
+    "signature": {
+      "symbol": "SOLUSDT",
+      "side": null,
+      "entry": null
+    }
+  },
+  "BTCUSDT|5m|SMA_MACD|RANGING|SELL": {
+    "timestamp": 1769500663.855884,
+    "symbol": "BTCUSDT",
+    "strategy": "SMA_MACD",
+    "regime": "RANGING",
+    "signal": "SELL",
+    "signature": {
+      "symbol": "BTCUSDT",
+      "side": null,
+      "entry": null
+    }
+  },
+  "ETHUSDT|5m|SMA_MACD|RANGING|SELL": {
+    "timestamp": 1769524863.6645253,
+    "symbol": "ETHUSDT",
+    "strategy": "SMA_MACD",
+    "regime": "RANGING",
+    "signal": "SELL",
+    "signature": {
+      "symbol": "ETHUSDT",
+      "side": null,
+      "entry": null
+    }
+  },
+  "ETHUSDT|5m|RSI_RANGE|RANGING|BUY": {
+    "timestamp": 1769599247.9903882,
+    "symbol": "ETHUSDT",
+    "strategy": "RSI_RANGE",
+    "regime": "RANGING",
+    "signal": "BUY",
+    "signature": {
+      "symbol": "ETHUSDT",
+      "side": null,
+      "entry": null
+    }
+  },
+  "SOLUSDT|5m|SMA_MACD|RANGING|BUY": {
+    "timestamp": 1769512051.0974586,
+    "symbol": "SOLUSDT",
+    "strategy": "SMA_MACD",
+    "regime": "RANGING",
+    "signal": "BUY",
+    "signature": {
+      "symbol": "SOLUSDT",
+      "side": null,
+      "entry": null
+    }
+  },
+  "BNBUSDT|5m|RSI_RANGE|RANGING|BUY": {
+    "timestamp": 1769599247.991762,
+    "symbol": "BNBUSDT",
+    "strategy": "RSI_RANGE",
+    "regime": "RANGING",
+    "signal": "BUY",
+    "signature": {
+      "symbol": "BNBUSDT",
+      "side": null,
+      "entry": null
+    }
+  },
+  "BTCUSDT|5m|SMA_MACD|RANGING|BUY": {
+    "timestamp": 1769512051.0964775,
+    "symbol": "BTCUSDT",
+    "strategy": "SMA_MACD",
+    "regime": "RANGING",
+    "signal": "BUY",
+    "signature": {
+      "symbol": "BTCUSDT",
+      "side": null,
+      "entry": null
+    }
+  },
+  "SOLUSDT|5m|RSI_RANGE|RANGING|BUY": {
+    "timestamp": 1769599247.9913635,
+    "symbol": "SOLUSDT",
+    "strategy": "RSI_RANGE",
+    "regime": "RANGING",
+    "signal": "BUY",
+    "signature": {
+      "symbol": "SOLUSDT",
+      "side": null,
+      "entry": null
+    }
+  },
+  "BNBUSDT|5m|SMA_MACD|RANGING|BUY": {
+    "timestamp": 1769526849.8766162,
+    "symbol": "BNBUSDT",
+    "strategy": "SMA_MACD",
+    "regime": "RANGING",
+    "signal": "BUY",
+    "signature": {
+      "symbol": "BNBUSDT",
+      "side": null,
+      "entry": null
+    }
+  },
+  "BTCUSDT|5m|RSI_RANGE|RANGING|SELL": {
+    "timestamp": 1769622629.1319559,
+    "symbol": "BTCUSDT",
+    "strategy": "RSI_RANGE",
+    "regime": "RANGING",
+    "signal": "SELL",
+    "signature": {
+      "symbol": "BTCUSDT",
+      "side": null,
+      "entry": null
+    }
+  },
+  "ETHUSDT|5m|RSI_RANGE|RANGING|SELL": {
+    "timestamp": 1769622629.1325724,
+    "symbol": "ETHUSDT",
+    "strategy": "RSI_RANGE",
+    "regime": "RANGING",
+    "signal": "SELL",
+    "signature": {
+      "symbol": "ETHUSDT",
+      "side": null,
+      "entry": null
+    }
+  },
+  "XRPUSDT|5m|RSI_RANGE|RANGING|SELL": {
+    "timestamp": 1769622629.132993,
+    "symbol": "XRPUSDT",
+    "strategy": "RSI_RANGE",
+    "regime": "RANGING",
+    "signal": "SELL",
+    "signature": {
+      "symbol": "XRPUSDT",
+      "side": null,
+      "entry": null
+    }
+  },
+  "BNBUSDT|5m|RSI_RANGE|RANGING|SELL": {
+    "timestamp": 1769622629.133378,
+    "symbol": "BNBUSDT",
+    "strategy": "RSI_RANGE",
+    "regime": "RANGING",
+    "signal": "SELL",
+    "signature": {
+      "symbol": "BNBUSDT",
+      "side": null,
+      "entry": null
+    }
+  },
+  "BNBUSDT|5m|SMA_MACD|RANGING|SELL": {
+    "timestamp": 1769524863.6651394,
+    "symbol": "BNBUSDT",
+    "strategy": "SMA_MACD",
+    "regime": "RANGING",
+    "signal": "SELL",
+    "signature": {
+      "symbol": "BNBUSDT",
+      "side": null,
+      "entry": null
+    }
+  },
+  "ETHUSDT|5m|SMA_MACD|TRENDING|SELL": {
+    "timestamp": 1769533905.999342,
+    "symbol": "ETHUSDT",
+    "strategy": "SMA_MACD",
+    "regime": "TRENDING",
+    "signal": "SELL",
+    "signature": {
+      "symbol": "ETHUSDT",
+      "side": null,
+      "entry": null
+    }
+  },
+  "BNBUSDT|5m|SMA_MACD|TRENDING|SELL": {
+    "timestamp": 1769533905.9999068,
+    "symbol": "BNBUSDT",
+    "strategy": "SMA_MACD",
+    "regime": "TRENDING",
+    "signal": "SELL",
+    "signature": {
+      "symbol": "BNBUSDT",
+      "side": null,
+      "entry": null
+    }
+  }
+}

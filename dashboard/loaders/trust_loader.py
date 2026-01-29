@@ -1,9 +1,12 @@
 # dashboard/loaders/trust_loader.py
 
-from execution.trust_store import StrategyRegimeTrustStore
+from execution.trust_store import TrustStore
 
 
 def load_trust():
-    # Dashboard must always reflect LIVE trust state
-    store = StrategyRegimeTrustStore.load(mode="LIVE")
-    return store.store
+    try:
+        store = TrustStore()
+        snapshot = store.snapshot()
+        return snapshot if snapshot else {}
+    except Exception:
+        return {}

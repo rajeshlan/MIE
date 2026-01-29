@@ -1,6 +1,10 @@
 # ranking/ranked_opportunities.py
 
+import json
+from pathlib import Path
 from typing import List, Dict
+
+OUTPUT_PATH = Path("dashboard/data/ranked_opportunities.json")
 
 
 def rank_opportunities(results: List[Dict]) -> List[Dict]:
@@ -47,3 +51,14 @@ def rank_opportunities(results: List[Dict]) -> List[Dict]:
 
     ranked.sort(key=lambda x: x["score"], reverse=True)
     return ranked
+
+
+def save_ranked_opportunities(ranked: List[Dict]):
+    """
+    Persist ranked opportunities for dashboard + review.
+    This is intentionally NOT part of snapshot infra.
+    """
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+
+    with open(OUTPUT_PATH, "w") as f:
+        json.dump(ranked, f, indent=2)

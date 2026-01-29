@@ -1,14 +1,5 @@
 {
-  "store": {
-    "FORCED_TEST": {
-      "FORCED": {
-        "trust": 0.89,
-        "expectancy": 1316.1951,
-        "trades": 69,
-        "updated_at": "2026-01-16T18:54:19.700731"
-      }
-    }
-  },
+  "store": {},
   "shadow_stats": {
     "consecutive_wins": 0
   },

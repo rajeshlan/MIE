@@ -2,53 +2,53 @@
 
 from typing import List, Dict
 
+from ranking.weights import RANKING_WEIGHTS
+from ranking.scorer import score_signal
 
-def rank_opportunities(
-    decisions: List[dict],
-    *,
-    top_n: int = 3
-) -> List[dict]:
+
+class OpportunityRanker:
     """
-    Rank trading opportunities using trust-aware scoring.
+    PHASE-117 — SIGNAL RANKING ENGINE
 
-    READ-ONLY:
-    - Does NOT modify decisions
-    - Adds score fields only
+    Orders approved signals by relative opportunity strength.
+
+    RESPONSIBILITIES:
+    - Takes finalized decisions
+    - Computes rank_score
+    - Returns ordered list (descending)
     """
 
-    ranked = []
+    @staticmethod
+    def rank(
+        decisions: List[Dict],
+        *,
+        top_n: int | None = None,
+    ) -> List[Dict]:
+        ranked = []
 
-    for d in decisions:
-        if not d or not isinstance(d, dict):
-            continue
+        for d in decisions:
+            if not d or not isinstance(d, dict):
+                continue
 
-        if not d.get("approved"):
-            continue
+            if not d.get("approved"):
+                continue
 
-        confidence = d.get("confidence") or 0.0
-        trust = d.get("trust_score")
+            # --------------------------------------------------
+            # CORE SCORE (trust-aware, weighted)
+            # --------------------------------------------------
+            score = score_signal(d, RANKING_WEIGHTS)
 
-        # neutral trust if unseen
-        trust = trust if trust is not None else 0.5
+            ranked.append({
+                **d,
+                "rank_score": round(score, 4),
+            })
 
-        # regime boost (simple, explainable)
-        regime = str(d.get("regime"))
-        regime_bonus = 0.1 if "TREND" in regime else 0.0
+        # --------------------------------------------------
+        # SORT (DESCENDING)
+        # --------------------------------------------------
+        ranked.sort(key=lambda x: x["rank_score"], reverse=True)
 
-        # final score
-        score = round(
-            (confidence * 0.6) +
-            (trust * 0.3) +
-            regime_bonus,
-            4
-        )
+        if top_n is not None:
+            return ranked[:top_n]
 
-        ranked.append({
-            **d,
-            "rank_score": score,
-        })
-
-    # sort by score (descending)
-    ranked.sort(key=lambda x: x["rank_score"], reverse=True)
-
-    return ranked[:top_n]
+        return ranked

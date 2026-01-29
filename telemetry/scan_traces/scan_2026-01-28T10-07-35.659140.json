@@ -1,0 +1,21 @@
+{
+  "scan_id": "2026-01-28T10:07:35.659140",
+  "mode": "LIVE_DRY_RUN",
+  "symbols_scanned": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "XRPUSDT",
+    "SOLUSDT",
+    "BNBUSDT"
+  ],
+  "regimes_detected": {
+    "BTCUSDT": "UNKNOWN",
+    "ETHUSDT": "UNKNOWN",
+    "XRPUSDT": "UNKNOWN",
+    "SOLUSDT": "UNKNOWN",
+    "BNBUSDT": "UNKNOWN"
+  },
+  "strategies": {},
+  "gates": {},
+  "counterfactuals": {}
+}

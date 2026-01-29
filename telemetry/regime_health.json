@@ -1,0 +1,900 @@
+[
+  {
+    "timestamp": "2026-01-26T06:47:44.885295",
+    "total": 3,
+    "trending": 0,
+    "ranging": 3,
+    "dead": 0,
+    "starvation": false
+  },
+  {
+    "timestamp": "2026-01-26T07:23:48.767521",
+    "total": 2,
+    "trending": 0,
+    "ranging": 2,
+    "dead": 0,
+    "starvation": true
+  },
+  {
+    "timestamp": "2026-01-26T07:23:53.291669",
+    "total": 1,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true
+  },
+  {
+    "timestamp": "2026-01-26T07:41:14.026716",
+    "total": 1,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true
+  },
+  {
+    "timestamp": "2026-01-26T07:51:56.142699",
+    "total": 0,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true
+  },
+  {
+    "timestamp": "2026-01-26T07:58:28.472231",
+    "total": 2,
+    "trending": 0,
+    "ranging": 2,
+    "dead": 0,
+    "starvation": true
+  },
+  {
+    "timestamp": "2026-01-26T08:18:10.311067",
+    "total": 3,
+    "trending": 0,
+    "ranging": 3,
+    "dead": 0,
+    "starvation": false,
+    "healthy_streak": 1,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T08:27:08.998463",
+    "total": 1,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T08:39:22.350653",
+    "total": 0,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T08:46:18.491574",
+    "total": 2,
+    "trending": 1,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T08:49:50.208025",
+    "total": 3,
+    "trending": 1,
+    "ranging": 2,
+    "dead": 0,
+    "starvation": false,
+    "healthy_streak": 1,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T08:49:56.943580",
+    "total": 2,
+    "trending": 1,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T08:52:38.291305",
+    "total": 5,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T08:56:31.100763",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T08:59:07.029248",
+    "total": 1,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T09:03:26.700358",
+    "total": 1,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T09:03:51.102324",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T09:09:00.543358",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T09:09:51.203792",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T09:10:19.156393",
+    "total": 2,
+    "trending": 0,
+    "ranging": 2,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T09:12:51.251484",
+    "total": 5,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T09:15:51.131910",
+    "total": 5,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T09:18:51.158487",
+    "total": 5,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T09:21:51.097648",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T09:24:50.940325",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T09:27:51.023311",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T09:30:51.259537",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T09:33:50.943596",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T09:36:51.201752",
+    "total": 5,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T09:39:50.919847",
+    "total": 5,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T09:41:21.213703",
+    "total": 4,
+    "trending": 0,
+    "ranging": 4,
+    "dead": 0,
+    "starvation": false,
+    "healthy_streak": 1,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T09:49:41.697678",
+    "total": 4,
+    "trending": 0,
+    "ranging": 4,
+    "dead": 0,
+    "starvation": false,
+    "healthy_streak": 1,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T09:49:59.762151",
+    "total": 4,
+    "trending": 0,
+    "ranging": 4,
+    "dead": 0,
+    "starvation": false,
+    "healthy_streak": 1,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T09:50:04.515836",
+    "total": 5,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T09:53:04.682791",
+    "total": 5,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T09:56:05.009239",
+    "total": 5,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T09:59:04.699510",
+    "total": 5,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T10:02:04.533626",
+    "total": 5,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T10:05:04.610872",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T10:08:04.617734",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T10:11:04.501611",
+    "total": 5,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T10:14:04.537504",
+    "total": 5,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T10:17:04.603854",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T10:20:04.550274",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T10:23:04.840646",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T10:26:04.570312",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T10:29:04.990739",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T10:32:04.734668",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T10:35:04.770287",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T10:38:04.850327",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T10:41:05.144692",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T10:44:04.543429",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T10:47:04.518160",
+    "total": 5,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T10:50:04.590195",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T10:53:04.621670",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T10:56:04.570863",
+    "total": 5,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T10:59:04.672710",
+    "total": 5,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T11:02:04.588684",
+    "total": 5,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T11:05:04.529492",
+    "total": 5,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T11:08:04.854525",
+    "total": 5,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T11:11:04.601194",
+    "total": 5,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T11:14:04.556476",
+    "total": 5,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T11:17:04.578846",
+    "total": 5,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T11:20:04.539273",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T11:23:04.616561",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T11:26:04.525072",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T11:29:04.609144",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T11:32:04.567874",
+    "total": 5,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T11:35:05.356576",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T11:38:04.693849",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T11:41:04.587259",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T11:44:04.646084",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T11:47:04.562557",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T11:50:04.547511",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T11:53:04.635916",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T11:56:04.593103",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T11:59:04.621247",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T12:02:04.677416",
+    "total": 5,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T12:05:04.541916",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T12:08:04.594960",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T12:11:04.668033",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T12:14:04.522386",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T12:17:04.618242",
+    "total": 5,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T12:20:04.662961",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T12:23:04.571440",
+    "total": 5,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T12:26:04.794864",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T12:29:04.541618",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T12:32:04.724485",
+    "total": 4,
+    "trending": 0,
+    "ranging": 0,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T13:07:00.286465",
+    "total": 1,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T13:12:49.561507",
+    "total": 1,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  },
+  {
+    "timestamp": "2026-01-26T13:19:59.222851",
+    "total": 1,
+    "trending": 0,
+    "ranging": 1,
+    "dead": 0,
+    "starvation": true,
+    "healthy_streak": 0,
+    "recovered": false
+  }
+]

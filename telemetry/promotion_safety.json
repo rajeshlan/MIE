@@ -1,0 +1,30 @@
+[
+  {
+    "timestamp": "2026-01-27T10:45:30.512965",
+    "allowed": false,
+    "reason": "Learning not allowed",
+    "snapshot": {
+      "phase": 164,
+      "learning_allowed": false,
+      "learning_reason": "Insufficient trade history",
+      "eligibility_allowed": false,
+      "eligibility_reason": "Insufficient closed trades",
+      "warmup_ready": false,
+      "shadow_delta_allowed": true
+    }
+  },
+  {
+    "timestamp": "2026-01-27T10:53:03.160076",
+    "allowed": false,
+    "reason": "Learning not allowed",
+    "snapshot": {
+      "phase": 165,
+      "learning_allowed": false,
+      "learning_reason": "Insufficient trade history",
+      "eligibility_allowed": false,
+      "eligibility_reason": "Insufficient closed trades",
+      "warmup_ready": false,
+      "shadow_delta_allowed": true
+    }
+  }
+]

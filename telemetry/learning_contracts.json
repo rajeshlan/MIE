@@ -1,0 +1,83 @@
+[
+  {
+    "timestamp": "2026-01-26T14:05:16.325123",
+    "allowed": false,
+    "reason": "Learning blocked: Insufficient trade history",
+    "scope": "NONE",
+    "max_delta": 0.0,
+    "reversible": false,
+    "created_at": "2026-01-26T14:05:16.325111"
+  },
+  {
+    "timestamp": "2026-01-26T14:07:45.464576",
+    "allowed": false,
+    "reason": "Learning blocked: Insufficient trade history",
+    "scope": "NONE",
+    "max_delta": 0.0,
+    "reversible": false,
+    "created_at": "2026-01-26T14:07:45.464566"
+  },
+  {
+    "timestamp": "2026-01-26T14:09:00.482793",
+    "allowed": false,
+    "reason": "Learning blocked: Insufficient trade history",
+    "scope": "NONE",
+    "max_delta": 0.0,
+    "reversible": false,
+    "created_at": "2026-01-26T14:09:00.482781"
+  },
+  {
+    "timestamp": "2026-01-26T14:13:38.920704",
+    "allowed": false,
+    "reason": "Learning blocked: Insufficient trade history",
+    "scope": "NONE",
+    "max_delta": 0.0,
+    "reversible": false,
+    "created_at": "2026-01-26T14:13:38.920695"
+  },
+  {
+    "timestamp": "2026-01-26T14:30:28.639712",
+    "allowed": false,
+    "reason": "Learning blocked: Insufficient trade history",
+    "scope": "NONE",
+    "max_delta": 0.0,
+    "reversible": false,
+    "created_at": "2026-01-26T14:30:28.639698"
+  },
+  {
+    "timestamp": "2026-01-26T14:37:06.914462",
+    "allowed": false,
+    "reason": "Learning blocked: Insufficient trade history",
+    "scope": "NONE",
+    "max_delta": 0.0,
+    "reversible": false,
+    "created_at": "2026-01-26T14:37:06.914446"
+  },
+  {
+    "timestamp": "2026-01-26T14:37:17.979908",
+    "allowed": false,
+    "reason": "Learning blocked: Insufficient trade history",
+    "scope": "NONE",
+    "max_delta": 0.0,
+    "reversible": false,
+    "created_at": "2026-01-26T14:37:17.979894"
+  },
+  {
+    "timestamp": "2026-01-26T14:52:15.815575",
+    "allowed": false,
+    "reason": "Learning blocked: Insufficient trade history",
+    "scope": "NONE",
+    "max_delta": 0.0,
+    "reversible": false,
+    "created_at": "2026-01-26T14:52:15.815559"
+  },
+  {
+    "timestamp": "2026-01-26T16:37:54.490427",
+    "allowed": false,
+    "reason": "Learning blocked: Insufficient trade history",
+    "scope": "NONE",
+    "max_delta": 0.0,
+    "reversible": false,
+    "created_at": "2026-01-26T16:37:54.490414"
+  }
+]

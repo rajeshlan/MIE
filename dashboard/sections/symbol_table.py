@@ -1,24 +1,30 @@
-import pandas as pd
-import streamlit as st
+# dashboard/sections/symbol_table.py
 
-def render_symbol_table(snapshots):
-    if not snapshots:
-        st.info("No snapshots available")
+import streamlit as st
+from loaders.symbols_loader import load_symbols
+
+
+def render_symbol_table():
+    st.subheader("🧭 Symbol Status")
+
+    rows = load_symbols()
+
+    if not rows:
+        st.info("No symbols seen yet.")
         return
 
-    rows = []
-    for s in snapshots:
-        rows.append({
-            "Symbol": s.get("symbol"),
-            "Verdict": s.get("verdict"),
-            "Confidence": s.get("confidence"),
-            "Grade": s.get("setup_grade"),
-            "Regime": s.get("regime"),
-            "Strategy": s.get("strategy"),
-            "Reason": " | ".join(s.get("notes", []))
-        })
+    idle = sum(1 for r in rows if r.get("status") == "IDLE")
+    active = len(rows) - idle
 
-    df = pd.DataFrame(rows)
+    st.caption(f"{active} active • {idle} idle")
 
-    st.subheader("📊 Symbol Decisions (Latest)")
-    st.dataframe(df, width="stretch")
+    st.caption(
+        "Symbols marked SKIP have insufficient or invalid data for evaluation.\n"
+        "They are NOT ignored — they are deferred for safety."
+    )
+
+    st.dataframe(
+        rows,
+        width="stretch",
+        hide_index=True,
+    )
