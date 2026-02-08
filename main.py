@@ -1,65 +1,47 @@
-# main.py
-
 import sys
 import os
+import json
+import logging
 from pathlib import Path
 from datetime import datetime, timezone
 
 from dotenv import load_dotenv
-
 load_dotenv()
+
+# --------------------------------------------------
+# 🔊 LOGGING (READ-ONLY)
+# --------------------------------------------------
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger("MIE")
 
 # ================= LIVE LOOP =================
 from runtime.live_loop import LiveExecutionLoop
 
 # ================= EXECUTION =================
-from execution.execution_freeze import ExecutionFreeze
 from execution.paper_executor import PaperExecutor
-from execution.execution_gate import ExecutionGate
 from execution.execution_router import ExecutionRouter
-from execution.audit.execution_audit import ExecutionAudit
-
-# ================= ANALYTICS =================
-from analytics.equity_curve_engine import load_equity
-
-# ================= STATE =================
 from execution.state.paper_trade_store import PaperTradeStore
 
 # ================= RANKING =================
 from ranking.symbol_universe import SymbolUniverse
-from ranking.opportunity_ranker import OpportunityRanker
-from ranking.ranked_opportunities import save_ranked_opportunities
 
 # ================= SETUP / COOLDOWN =================
 from signals.state.setup_store import SetupStore
 from signals.state.opportunity_cooldown import OpportunityCooldown
 from signals.state.symbol_cooldown import SymbolCooldownStore
 
-# ================= OBSERVABILITY =================
-from observability.decision_snapshot import DecisionSnapshot
-from observability.intent_snapshot import IntentSnapshot
-from observability.live_state import LiveStateMirror
-
 # ================= TELEMETRY =================
-from telemetry.symbol_timer import SymbolTimer
 from telemetry.scan_metrics import ScanMetricsCollector
-from telemetry.learning_events import LearningEventRecorder
-from telemetry.learning_readiness import LearningReadinessEvaluator
 from telemetry.shadow_drift_aggregator import ShadowDriftAggregator
 from telemetry.drift_stability import DriftStabilityScorer
-from telemetry.shadow_learning_contract import ShadowLearningContract
-from telemetry.shadow_learning_cooldown import ShadowLearningCooldown
-from telemetry.promotion_eligibility import PromotionEligibility
-from telemetry.promotion_warmup import PromotionWarmupCounter
-from telemetry.promotion_safety import PromotionSafety
-from telemetry.promotion_arming import PromotionArming
 from telemetry.promotion_dryrun import PromotionDryRun
-from telemetry.promotion_audit import PromotionAudit
-from telemetry.promotion_review import PromotionReview
-from telemetry.promotion_final_lock import PromotionFinalLock
+from telemetry.scan_trace import ScanTrace
+from telemetry.engine_heartbeat import write_heartbeat
+from telemetry.telemetry_recorder import TelemetryRecorder
 from telemetry.promotion_freeze import PromotionFreezeWindow
-from telemetry.promotion_stability import PromotionStabilityValidator
-from telemetry.promotion_simulator import PromotionSimulator
+from telemetry.shadow_learning_cooldown import ShadowLearningCooldown
+
+# ================= CONFIDENCE PIPELINE =================
 from telemetry.confidence_engine import ConfidenceEngine
 from telemetry.confidence_decay import ConfidenceDecay
 from telemetry.confidence_by_regime import ConfidenceByRegime
@@ -69,8 +51,14 @@ from telemetry.confidence_stability import ConfidenceStability
 from telemetry.confidence_trend import ConfidenceTrend
 from telemetry.confidence_health import ConfidenceHealth
 from telemetry.promotion_score import PromotionScore
-from telemetry.scan_trace import ScanTrace
-from telemetry.engine_heartbeat import write_heartbeat
+
+# ================= PROMOTION GOVERNANCE =================
+from telemetry.promotion_eligibility import PromotionEligibility
+from telemetry.promotion_simulator import PromotionSimulator
+from telemetry.promotion_safety_matrix import (
+    PromotionSafetyDecision,
+    PromotionSafetyMatrix,
+)
 
 # ================= DATA =================
 from data.provider import MarketDataProvider
@@ -89,65 +77,46 @@ from core.approval_gate import evaluate as approval_gate
 # ================= BRAIN =================
 from brains.brain_manager import BrainManager
 
-# ================= INTENTS =================
-from execution.intent_builder import build_execution_intent
-
 # ================= TRUST =================
 from attribution.trust_store import StrategyRegimeTrustStore
 
+# ================= LEARNING =================
+from learning.learning_gate import is_learning_enabled
 
-PHASE = 191
+
+PHASE = 193
 FAST_INTERVAL = 60
-SLOW_INTERVAL = 180
+SCAN_SNAPSHOT_FILE = Path("telemetry/scan_snapshot.json")
 
 
 def run_once() -> None:
     now = datetime.now(timezone.utc)
 
     # --------------------------------------------------
-    # HEARTBEAT — SCAN START (TZ-AWARE)
+    # HEARTBEAT
     # --------------------------------------------------
     write_heartbeat(
         phase=PHASE,
         status="RUNNING",
-        timestamp=datetime.now(timezone.utc).isoformat(),
+        timestamp=now.isoformat(),
     )
 
     scan_collector = ScanMetricsCollector()
-    learning_events = LearningEventRecorder()
-    learning_readiness = LearningReadinessEvaluator()
     shadow_drift = ShadowDriftAggregator()
-    shadow_contract = ShadowLearningContract()
-
-    promotion_audit = PromotionAudit()
-    promotion_safety = PromotionSafety()
-    promotion_arming = PromotionArming()
     promotion_dryrun = PromotionDryRun()
-    promotion_freeze = PromotionFreezeWindow()
-    promotion_stability = PromotionStabilityValidator()
-    promotion_simulator = PromotionSimulator()
 
     is_live = "--live" in sys.argv
     DRY_RUN = is_live and os.getenv("REAL_TRADING") != "1"
     execution_mode = "LIVE_DRY_RUN" if DRY_RUN else ("LIVE" if is_live else "REPLAY")
-    mode = execution_mode
 
-    print(f"\n=== MARKET INTELLIGENCE ENGINE :: PHASE {PHASE} ===\n")
+    logger.info(f"🚀 MIE Phase {PHASE} | Mode: {execution_mode}")
 
-    # ==================================================
-    # SCAN TRACE — INIT
-    # ==================================================
-    scan_trace = {
-        "scan_id": now.isoformat(),
-        "mode": mode,
-        "symbols_scanned": [],
-        "regimes_detected": {},
-        "strategies": {},
-        "gates": {},
-        "counterfactuals": {},
+    scan_snapshot = {
+        "timestamp": now.isoformat(),
+        "mode": execution_mode,
+        "symbols": [],
     }
 
-    symbol_timer = SymbolTimer(warn_ms=800)
     signal_engine = SignalEngine()
     risk_engine = RiskEngine(is_replay=not is_live)
 
@@ -173,18 +142,14 @@ def run_once() -> None:
         is_replay=not is_live,
     )
 
-    trust_store = StrategyRegimeTrustStore.load(mode=execution_mode)
+    StrategyRegimeTrustStore.load(mode=execution_mode)
 
     setup_store = SetupStore()
     cooldown = OpportunityCooldown(Path("storage/state/opportunity_cooldown.json"))
     symbol_cooldown = SymbolCooldownStore()
 
     paper_executor = PaperExecutor()
-    execution_router = ExecutionRouter(
-        paper_executor=paper_executor,
-        shadow_executor=None,
-        live_executor=None,
-    )
+    execution_router = ExecutionRouter(paper_executor=paper_executor)
 
     brain_manager = BrainManager(
         data_provider=data_provider,
@@ -194,12 +159,9 @@ def run_once() -> None:
 
     for symbol, timeframe in symbols:
         brain_manager.add_symbol(symbol, timeframe)
-        scan_trace["symbols_scanned"].append(symbol)
-        scan_trace["regimes_detected"][symbol] = "UNKNOWN"
 
     raw_results = brain_manager.scan(limit=200)
 
-    results = []
     for raw in raw_results:
         if not raw:
             continue
@@ -209,6 +171,20 @@ def run_once() -> None:
             symbol=raw["symbol"],
             timeframe=raw["timeframe"],
             mode=execution_mode,
+        )
+
+        TelemetryRecorder.record(decision)
+
+        scan_snapshot["symbols"].append(
+            {
+                "symbol": decision.get("symbol"),
+                "timeframe": decision.get("timeframe"),
+                "regime": decision.get("regime"),
+                "verdict": decision.get("verdict"),
+                "confidence": decision.get("confidence"),
+                "approved": decision.get("approved"),
+                "reason": decision.get("reason"),
+            }
         )
 
         if (
@@ -221,38 +197,23 @@ def run_once() -> None:
 
         setup_store.record(decision)
         cooldown.record(decision)
-        results.append(decision)
 
-    from execution.capital_allocator import CapitalAllocator
-    from execution.risk_aggregator import RiskAggregator
+    SCAN_SNAPSHOT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    SCAN_SNAPSHOT_FILE.write_text(json.dumps(scan_snapshot, indent=2))
 
-    capital_allocator = CapitalAllocator(trust_store)
-    ranked_decisions = OpportunityRanker.rank(
-        RiskAggregator.evaluate(capital_allocator.allocate(results))
+    # --------------------------------------------------
+    # LEARNING LOG (READ-ONLY)
+    # --------------------------------------------------
+    learning_enabled = is_learning_enabled({}, {})
+    logger.info(
+        "🔓 Learning enabled — engine may adapt"
+        if learning_enabled
+        else "🔒 Learning locked — engine in observation mode"
     )
 
-    execution_ctx = ExecutionFreeze.build_context(
-        mode=execution_mode,
-        dry_run=DRY_RUN,
-        trust_store=trust_store,
-        equity_curve=load_equity(),
-    )
-
-    for decision in ranked_decisions:
-        allowed, _ = ExecutionGate(
-            active_trades=PaperTradeStore,
-            symbol_cooldown=symbol_cooldown,
-            capital_allocator=capital_allocator,
-        ).allow(decision)
-
-        if allowed:
-            intent = build_execution_intent(decision, mode=execution_mode)
-            if intent:
-                execution_router.route(intent, execution_ctx)
-
-    # ==================================================
-    # CONFIDENCE → PROMOTION SCORE (READ-ONLY)
-    # ==================================================
+    # --------------------------------------------------
+    # CONFIDENCE → PROMOTION SCORE
+    # --------------------------------------------------
     shadow_deltas = promotion_dryrun.deltas if hasattr(promotion_dryrun, "deltas") else []
 
     confidence_final = ConfidenceDecay.apply(
@@ -299,10 +260,79 @@ def run_once() -> None:
     )
     PromotionScore.persist(promotion_score_payload)
 
+    # --------------------------------------------------
+    # PHASE 194 — SAFE READINESS INPUTS
+    # --------------------------------------------------
+    try:
+        closed_trades = len(PaperTradeStore.load_closed_trades())
+    except Exception:
+        closed_trades = 0
+
+    shadow_samples = len(shadow_deltas)
+
+    in_recovery = (
+        PromotionFreezeWindow().active
+        if hasattr(PromotionFreezeWindow(), "active")
+        else False
+    )
+
+    in_cooldown = (
+        ShadowLearningCooldown().active
+        if hasattr(ShadowLearningCooldown(), "active")
+        else False
+    )
+
+    starvation = PromotionEligibility.detect_starvation()
+
+    # --------------------------------------------------
+    # PHASE 194.2 — PROMOTION ELIGIBILITY
+    # --------------------------------------------------
+    eligibility_payload = PromotionEligibility().evaluate(
+        closed_trades=closed_trades,
+        shadow_samples=shadow_samples,
+        in_recovery=in_recovery,
+        in_cooldown=in_cooldown,
+        starvation=starvation,
+    )
+    PromotionEligibility.persist(eligibility_payload)
+
     # ==================================================
-    # SCAN TRACE — FINAL WRITE
+    # PHASE 194.4 — PROMOTION SIMULATION (DRY-RUN)
     # ==================================================
-    ScanTrace.write(payload=scan_trace)
+    eligibility = json.loads(
+        Path("telemetry/promotion_eligibility.json").read_text()
+    )
+
+    trust_snapshot = StrategyRegimeTrustStore.load(
+        mode=execution_mode
+    ).snapshot()
+
+    simulator = PromotionSimulator()
+    simulator.simulate(
+        trust_snapshot=trust_snapshot,
+        deltas=shadow_deltas,
+        scope="GLOBAL",
+        allowed=eligibility["eligible"],
+        reason=eligibility["reason"],
+    )
+
+    # ==================================================
+    # PHASE 194.5 — PROMOTION REVIEW (DISABLED FOR NOW)
+    # ==================================================
+    # promotion_review = PromotionReview()
+    #
+    # review_payload = promotion_review.evaluate(
+    #     eligibility=eligibility_payload,
+    #     safety_decision=PromotionSafetyDecision.load_latest(),
+    #     simulation=PromotionSimulator.load_latest(),
+    # )
+    #
+    # PromotionReview.persist(review_payload)
+
+    # --------------------------------------------------
+    # FINALIZATION
+    # --------------------------------------------------
+    ScanTrace.write(payload={"phase": PHASE, "timestamp": now.isoformat()})
 
     shadow_drift.flush()
     DriftStabilityScorer(

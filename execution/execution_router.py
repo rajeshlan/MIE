@@ -17,6 +17,7 @@ class ExecutionRouter:
         shadow_executor=None,
         live_executor=None,
     ):
+        # Keyword-only by design — positional args are forbidden
         self.paper = paper_executor
         self.shadow = shadow_executor
         self.live = live_executor

@@ -1,0 +1,51 @@
+{
+  "timestamp": "2026-02-08T05:37:53.604672+00:00",
+  "mode": "LIVE_DRY_RUN",
+  "symbols": [
+    {
+      "symbol": "BTCUSDT",
+      "timeframe": "5m",
+      "regime": "RANGING",
+      "verdict": "APPROVE",
+      "confidence": 0.6,
+      "approved": true,
+      "reason": null
+    },
+    {
+      "symbol": "ETHUSDT",
+      "timeframe": "5m",
+      "regime": null,
+      "verdict": "Verdict.SKIP",
+      "confidence": null,
+      "approved": false,
+      "reason": null
+    },
+    {
+      "symbol": "XRPUSDT",
+      "timeframe": "5m",
+      "regime": null,
+      "verdict": "Verdict.SKIP",
+      "confidence": null,
+      "approved": false,
+      "reason": null
+    },
+    {
+      "symbol": "SOLUSDT",
+      "timeframe": "5m",
+      "regime": null,
+      "verdict": "Verdict.SKIP",
+      "confidence": null,
+      "approved": false,
+      "reason": null
+    },
+    {
+      "symbol": "BNBUSDT",
+      "timeframe": "5m",
+      "regime": null,
+      "verdict": "Verdict.SKIP",
+      "confidence": null,
+      "approved": false,
+      "reason": null
+    }
+  ]
+}

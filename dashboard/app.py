@@ -18,28 +18,19 @@ from state import load_decisions  # kept for backward compatibility
 from loaders.decision_loader import load_latest_decisions
 
 # --------------------------------------------------
-# 🧠 NEW WIRED LOADERS (KEEP)
+# 🧠 WIRED LOADERS
 # --------------------------------------------------
 from loaders.snapshot_loader import load_latest_snapshots, scan_is_fresh
-from loaders.telemetry_loader import load_telemetry
 from loaders.trust_loader import load_trust
+from loaders.telemetry_loader import load_telemetry  # AUTHORITATIVE
 
 # --------------------------------------------------
-# ❤️ ENGINE STATUS (AUTHORITATIVE)
-# --------------------------------------------------
-from loaders.engine_status import get_engine_status
-
-# --------------------------------------------------
-# ❤️ ENGINE STATUS RESOLVER (AUTHORITATIVE LOGIC)
-# --------------------------------------------------
-from state import resolve_engine_status
-
-# --------------------------------------------------
-# 🧩 NEW SECTIONS (KEEP)
+# 🧩 SECTIONS
 # --------------------------------------------------
 from sections.symbol_table import render_symbol_table
 from sections.telemetry import render_telemetry
 from sections.trust_matrix import render_trust_matrix
+from sections.confidence_trend import render_confidence_trend  # ✅ NEW
 
 # --------------------------------------------------
 # 🏆 PHASE-41 — OPPORTUNITIES PANEL
@@ -58,52 +49,18 @@ st.set_page_config(
 st.title("🧠 Market Intelligence Dashboard")
 
 # --------------------------------------------------
-# 🔒 ENGINE STATUS (HONEST, HEARTBEAT-BASED)
-# --------------------------------------------------
-engine_heartbeat = get_engine_status()
-engine = resolve_engine_status(engine_heartbeat)
-
-if engine["state"] == "RUNNING":
-    st.success(f"🟢 Engine running · last scan {int(engine['age'])}s ago")
-elif engine["state"] == "STALE":
-    st.warning(f"🟡 Engine stale · last scan {int(engine['age'])}s ago")
-else:
-    st.error("🔴 Engine DEAD — no recent heartbeat")
-
-# --------------------------------------------------
-# 📥 LOAD SCAN SNAPSHOTS (ACTIVITY ONLY)
-# --------------------------------------------------
-snapshots = load_latest_snapshots()
-
-latest_scan_ts = None
-if snapshots:
-    ts = snapshots[-1].get("timestamp")
-    if ts:
-        try:
-            latest_scan_ts = datetime.fromisoformat(ts).replace(
-                tzinfo=timezone.utc
-            )
-        except Exception:
-            latest_scan_ts = None
-
-# --------------------------------------------------
-# 🟡 IDLE vs 🟢 ACTIVE (NON-FATAL, SCAN-AWARE)
-# --------------------------------------------------
-if engine["state"] == "RUNNING":
-    if not scan_is_fresh(latest_scan_ts):
-        st.info("🟡 Engine idle — no valid setups (expected)")
-    else:
-        st.success("🟢 Engine active — scanning markets")
-
-# --------------------------------------------------
-# 📥 PHASE-34 — LOAD NORMALIZED DECISIONS (AUTHORITATIVE)
+# 📥 PHASE-34 — LOAD NORMALIZED DECISIONS
 # --------------------------------------------------
 decisions = load_latest_decisions()
 
 # --------------------------------------------------
+# 📥 TELEMETRY STATUS (SINGLE SOURCE)
+# --------------------------------------------------
+telemetry_status = load_telemetry()
+
+# --------------------------------------------------
 # 📥 OTHER STATE
 # --------------------------------------------------
-telemetry = load_telemetry()
 trust_map = load_trust()
 
 # --------------------------------------------------
@@ -122,7 +79,7 @@ tabs = st.tabs(
 )
 
 # --------------------------------------------------
-# 📊 SUMMARY
+# 📊 SUMMARY (ONLY PLACE FOR ENGINE STATUS)
 # --------------------------------------------------
 with tabs[0]:
     render_summary()
@@ -140,6 +97,7 @@ with tabs[1]:
 # --------------------------------------------------
 with tabs[2]:
     render_confidence(decisions)
+    render_confidence_trend()  # ✅ WIRED HERE
 
 # --------------------------------------------------
 # 🛑 SAFETY
@@ -148,10 +106,10 @@ with tabs[3]:
     render_safety(decisions)
 
 # --------------------------------------------------
-# 🧠 TELEMETRY
+# 🧠 TELEMETRY (STATUS OBJECT PASSED)
 # --------------------------------------------------
 with tabs[4]:
-    render_telemetry(telemetry)
+    render_telemetry(telemetry_status)
 
 # --------------------------------------------------
 # 📋 SYMBOLS

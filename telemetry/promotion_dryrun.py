@@ -1,5 +1,3 @@
-# telemetry/promotion_dryrun.py
-
 from datetime import datetime
 from pathlib import Path
 import json
@@ -47,3 +45,15 @@ class PromotionDryRun:
 
         data.append(payload)
         self.path.write_text(json.dumps(data, indent=2))
+
+    # --------------------------------------------------
+    # PROMOTION ELIGIBILITY SUPPORT (Phase-194)
+    # --------------------------------------------------
+    def sample_count(self) -> int:
+        """
+        READ-ONLY metric for promotion eligibility.
+        Returns number of shadow samples collected.
+        """
+        if hasattr(self, "deltas") and self.deltas:
+            return len(self.deltas)
+        return 0

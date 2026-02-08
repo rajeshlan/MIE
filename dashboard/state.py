@@ -18,51 +18,21 @@ if PROJECT_ROOT not in sys.path:
 # --------------------------------------------------
 from core.snapshot_store import get_snapshots
 from core.scan_store import load_latest_scan
-from dashboard.loaders.telemetry_loader import compute_heartbeat_age
 
 # --------------------------------------------------
-# ❤️ ENGINE STATUS RESOLUTION
+# ❤️ ENGINE STATUS (SINGLE SOURCE OF TRUTH)
 # --------------------------------------------------
-ENGINE_OK_THRESHOLD = 90
-ENGINE_STALE_THRESHOLD = 300
+from dashboard.loaders.engine_status import get_engine_status
 
 
-def resolve_engine_status(heartbeat: dict | None) -> dict:
-    if not heartbeat:
-        return {
-            "state": "DEAD",
-            "message": "No heartbeat detected",
-            "age": None,
-        }
+def resolve_engine_status() -> dict:
+    """
+    Returns authoritative engine status for the dashboard.
 
-    age = compute_heartbeat_age(heartbeat.get("timestamp"))
-
-    if age is None:
-        return {
-            "state": "DEAD",
-            "message": "Invalid heartbeat timestamp",
-            "age": None,
-        }
-
-    if age <= ENGINE_OK_THRESHOLD:
-        return {
-            "state": "RUNNING",
-            "message": "Engine running",
-            "age": age,
-        }
-
-    if age <= ENGINE_STALE_THRESHOLD:
-        return {
-            "state": "STALE",
-            "message": "Engine delayed / idle",
-            "age": age,
-        }
-
-    return {
-        "state": "DEAD",
-        "message": "Engine not responding",
-        "age": age,
-    }
+    Delegates completely to get_engine_status().
+    No recomputation. No thresholds. No duplication.
+    """
+    return get_engine_status()
 
 
 def load_decisions():
@@ -70,17 +40,15 @@ def load_decisions():
     Loads all stored decision snapshots.
 
     Dashboard expects:
-    - normalized decision shape
     - iterable (list-like)
+    - dict-safe access
     - safe empty handling
     """
     decisions = get_snapshots()
 
-    # 🧯 SAFEGUARD — system idle
     if not decisions:
         return []
 
-    # 🧼 SAFEGUARD — enforce iterable of dict-like objects
     safe = []
     for d in decisions:
         if d is None:

@@ -1591,5 +1591,1769 @@
     "delta_count": 0,
     "deltas": [],
     "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T15:25:54.483760",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:00:49.722094",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:02:28.207789",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:03:28.141056",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:04:28.107245",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:05:28.123899",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:06:28.197900",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:07:28.089432",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:08:28.080413",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:09:28.080533",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:10:28.238474",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:11:28.196377",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:12:28.221182",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:13:28.079282",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:14:28.379775",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:15:28.112195",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:16:28.096208",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:17:28.095210",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:18:28.169693",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:19:28.111806",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:20:28.119510",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:21:28.085604",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:22:28.152204",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:23:28.277293",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:24:28.126845",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:25:28.084823",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:26:28.109961",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:27:28.184424",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:28:28.067724",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:29:28.142073",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:30:28.299991",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:31:28.350395",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:32:28.158380",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:33:28.107862",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:34:28.166251",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:35:28.132170",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:36:28.082018",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:37:28.140590",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:38:28.239934",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:39:28.114689",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:40:28.014423",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:41:28.173545",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:42:28.288668",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:43:28.338745",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:44:28.105504",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:45:28.088176",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:46:28.179345",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:47:28.104028",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:48:28.113142",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:49:28.095093",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:50:28.161469",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:51:28.144811",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:52:28.094838",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:53:28.094373",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:54:28.202080",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:55:28.202793",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:56:28.294341",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:57:28.102269",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:58:28.193135",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T16:59:28.184616",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T17:00:28.092246",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T17:01:28.125430",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T17:02:28.208882",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T17:03:28.100214",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T17:04:28.108475",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T17:05:28.366937",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T17:06:28.207620",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T17:07:28.166179",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T17:08:28.157573",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T17:09:28.081844",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T17:10:28.206654",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T17:11:28.123058",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T17:12:28.114496",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-07T17:13:28.172827",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:33:24.428141",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:34:24.368199",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:35:24.366463",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:36:24.365617",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:37:24.367064",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:38:24.367566",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:39:24.368575",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:40:03.386455",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:40:56.011499",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:41:56.020030",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:42:05.387479",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:42:54.372302",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:43:05.616970",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:43:54.366161",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:44:04.621987",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:44:54.480519",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:45:04.647122",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:45:54.987953",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:46:04.762425",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:46:54.962166",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:47:04.687415",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:47:55.287072",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:48:04.661698",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:48:54.970128",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:49:04.711753",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:49:54.861548",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:50:04.653072",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:50:55.269149",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:51:04.744286",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:51:54.868756",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:52:04.668594",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:52:54.818767",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:53:04.627590",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:53:54.772371",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:54:05.009978",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:54:55.201340",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:55:04.692609",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:55:54.734761",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:56:04.700945",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:56:54.442451",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:57:04.617491",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:57:55.175521",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:58:04.674984",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:58:54.641455",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:59:04.642103",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T04:59:54.607800",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:00:04.757809",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:00:54.699031",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:01:04.740748",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:01:55.173898",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:02:04.623744",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:02:54.540465",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:03:04.790857",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:03:54.581996",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:04:04.681192",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:04:54.514587",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:05:04.831016",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:05:54.455971",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:06:04.863894",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:06:55.297163",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:07:04.738574",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:07:54.429740",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:08:04.629617",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:08:55.338420",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:09:04.845851",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:09:55.263040",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:10:04.737813",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:10:55.204013",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:11:04.629106",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:11:54.570177",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:12:04.620299",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:12:54.328450",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:13:04.661610",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:13:55.169935",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:14:04.679713",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:14:54.519933",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:15:04.660891",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:15:54.510711",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:16:04.719266",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:16:55.210610",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:17:05.010690",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:17:54.436691",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:18:04.926785",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:18:55.896496",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:19:04.787196",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:19:55.525672",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:20:04.993776",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:20:54.435427",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:21:04.592854",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:21:54.350607",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:22:04.759512",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:22:54.867850",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:23:04.700618",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:23:54.875787",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:24:04.608491",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:24:54.825028",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:25:04.742167",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:25:54.799475",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:26:04.670452",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:26:54.774367",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:27:04.634079",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:27:54.740559",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:28:04.973954",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:28:54.740872",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:29:04.824245",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:29:54.698345",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:30:04.623043",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:30:54.664655",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:31:04.697666",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:31:54.606124",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:32:04.647207",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:32:54.888990",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:33:04.663903",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:33:54.588370",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:34:04.672640",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:34:54.605759",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:35:04.646743",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:35:54.805175",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:36:04.863164",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:36:55.232552",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:37:04.704079",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
+  },
+  {
+    "timestamp": "2026-02-08T05:37:55.196713",
+    "allowed": false,
+    "reason": "Market starvation",
+    "scope": "GLOBAL",
+    "delta_count": 0,
+    "deltas": [],
+    "trust_snapshot_keys": []
   }
 ]

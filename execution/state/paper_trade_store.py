@@ -137,3 +137,18 @@ class PaperTradeStore:
         if not closed:
             return 0
         return len(closed)
+
+    # --------------------------------------------------
+    # GOVERNANCE / PROMOTION METRIC (Phase-194)
+    # --------------------------------------------------
+    @classmethod
+    def closed_trades_count(cls) -> int:
+        """
+        READ-ONLY metric for governance / promotion logic.
+        Counts how many trades have reached a terminal state.
+        """
+        return sum(
+            1
+            for trade in cls._load_all()
+            if trade.get("status") in ("CLOSED", "TP", "SL", "TTL")
+        )

@@ -4,43 +4,102 @@ import json
 from pathlib import Path
 from datetime import datetime, timezone
 
-HEARTBEAT_FILE = Path.cwd() / "telemetry" / "engine_heartbeat.json"
-MAX_STALE_SECONDS = 180  # dashboard tolerance
+TELEMETRY_FILE = Path("telemetry/engine_telemetry.json")
+
+REQUIRED_SCHEMA_VERSION = "1.0"
+MIN_ENGINE_PHASE = 193
+MAX_STALE_SECONDS = 120  # 2 minutes
 
 
-def compute_heartbeat_age(ts: str) -> float | None:
+def _parse_timestamp(ts: str):
     try:
-        heartbeat_time = datetime.fromisoformat(ts)
-        now = datetime.now(timezone.utc)
-        return (now - heartbeat_time).total_seconds()
+        return datetime.fromisoformat(ts)
     except Exception:
         return None
 
 
-def load_engine_heartbeat():
-    if not HEARTBEAT_FILE.exists():
-        return None
-
-    try:
-        with HEARTBEAT_FILE.open() as f:
-            data = json.load(f)
-    except Exception:
-        return None
-
-    age = compute_heartbeat_age(data.get("timestamp"))
-    data["age_seconds"] = age
-    data["is_alive"] = age is not None and age < MAX_STALE_SECONDS
-
-    return data
-
-
-# ======================================
-# BACKWARD-COMPATIBLE TELEMETRY LOADER
-# ======================================
 def load_telemetry():
     """
-    Backward-compatible loader.
-    Currently returns empty telemetry until
-    signal_distribution is reintroduced.
+    Strict telemetry loader.
+    Returns:
+        {
+            ok: bool,
+            status: GREEN | RED,
+            reason: str,
+            telemetry: dict | None
+        }
     """
-    return {}
+
+    if not TELEMETRY_FILE.exists():
+        return {
+            "ok": False,
+            "status": "RED",
+            "reason": "engine_telemetry.json missing",
+            "telemetry": None,
+        }
+
+    try:
+        data = json.loads(TELEMETRY_FILE.read_text())
+    except Exception:
+        return {
+            "ok": False,
+            "status": "RED",
+            "reason": "telemetry unreadable",
+            "telemetry": None,
+        }
+
+    # -------------------------
+    # SCHEMA ASSERTIONS
+    # -------------------------
+    if data.get("schema_version") != REQUIRED_SCHEMA_VERSION:
+        return {
+            "ok": False,
+            "status": "RED",
+            "reason": "schema version mismatch",
+            "telemetry": data,
+        }
+
+    if data.get("engine_phase", 0) < MIN_ENGINE_PHASE:
+        return {
+            "ok": False,
+            "status": "RED",
+            "reason": "engine phase too old",
+            "telemetry": data,
+        }
+
+    ts = _parse_timestamp(data.get("timestamp", ""))
+    if not ts:
+        return {
+            "ok": False,
+            "status": "RED",
+            "reason": "invalid timestamp",
+            "telemetry": data,
+        }
+
+    age = (datetime.now(timezone.utc) - ts).total_seconds()
+    if age > MAX_STALE_SECONDS:
+        return {
+            "ok": False,
+            "status": "RED",
+            "reason": f"telemetry stale ({int(age)}s)",
+            "telemetry": data,
+        }
+
+    # -------------------------
+    # REQUIRED FIELDS
+    # -------------------------
+    for field in ["strategies", "regimes", "confidence", "shadow"]:
+        if field not in data:
+            return {
+                "ok": False,
+                "status": "RED",
+                "reason": f"missing field: {field}",
+                "telemetry": data,
+            }
+
+    return {
+        "ok": True,
+        "status": "GREEN",
+        "reason": "telemetry healthy",
+        "telemetry": data,
+    }

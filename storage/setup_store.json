@@ -262,5 +262,101 @@
       "side": null,
       "entry": null
     }
+  },
+  "BTCUSDT|5m|SMA_MACD|TRENDING|BUY": {
+    "timestamp": 1770451141.4040508,
+    "symbol": "BTCUSDT",
+    "strategy": "SMA_MACD",
+    "regime": "TRENDING",
+    "signal": "BUY",
+    "signature": {
+      "symbol": "BTCUSDT",
+      "side": null,
+      "entry": null
+    }
+  },
+  "BNBUSDT|5m|SMA_MACD|TRENDING|BUY": {
+    "timestamp": 1770450704.6142156,
+    "symbol": "BNBUSDT",
+    "strategy": "SMA_MACD",
+    "regime": "TRENDING",
+    "signal": "BUY",
+    "signature": {
+      "symbol": "BNBUSDT",
+      "side": null,
+      "entry": null
+    }
+  },
+  "ETHUSDT|5m|SMA_MACD|TRENDING|BUY": {
+    "timestamp": 1770451141.420395,
+    "symbol": "ETHUSDT",
+    "strategy": "SMA_MACD",
+    "regime": "TRENDING",
+    "signal": "BUY",
+    "signature": {
+      "symbol": "ETHUSDT",
+      "side": null,
+      "entry": null
+    }
+  },
+  "SOLUSDT|5m|SMA_MACD|TRENDING|BUY": {
+    "timestamp": 1770451141.4374132,
+    "symbol": "SOLUSDT",
+    "strategy": "SMA_MACD",
+    "regime": "TRENDING",
+    "signal": "BUY",
+    "signature": {
+      "symbol": "SOLUSDT",
+      "side": null,
+      "entry": null
+    }
+  },
+  "XRPUSDT|5m|SMA_MACD|TRENDING|BUY": {
+    "timestamp": 1770452459.3229754,
+    "symbol": "XRPUSDT",
+    "strategy": "SMA_MACD",
+    "regime": "TRENDING",
+    "signal": "BUY",
+    "signature": {
+      "symbol": "XRPUSDT",
+      "side": null,
+      "entry": null
+    }
+  },
+  "BTCUSDT|5m|SMA_MACD|TRENDING|SELL": {
+    "timestamp": 1770469656.1233058,
+    "symbol": "BTCUSDT",
+    "strategy": "SMA_MACD",
+    "regime": "TRENDING",
+    "signal": "SELL",
+    "signature": {
+      "symbol": "BTCUSDT",
+      "side": null,
+      "entry": null
+    }
+  },
+  "XRPUSDT|5m|SMA_MACD|TRENDING|SELL": {
+    "timestamp": 1770470079.5962698,
+    "symbol": "XRPUSDT",
+    "strategy": "SMA_MACD",
+    "regime": "TRENDING",
+    "signal": "SELL",
+    "signature": {
+      "symbol": "XRPUSDT",
+      "side": null,
+      "entry": null
+    }
+  },
+  "SOLUSDT|5m|SMA_MACD|TRENDING|SELL": {
+    "timestamp": 1770470271.3204389,
+    "symbol": "SOLUSDT",
+    "strategy": "SMA_MACD",
+    "regime": "TRENDING",
+    "signal": "SELL",
+    "signature": {
+      "symbol": "SOLUSDT",
+      "side": null,
+      "entry": null
+    }
   }
 }

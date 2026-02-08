@@ -1047,5 +1047,1005 @@
     "timestamp": "2026-01-27T18:10:09.929495",
     "eligible": false,
     "reason": "Insufficient closed trades"
+  },
+  {
+    "timestamp": "2026-02-07T13:32:41.668215",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T13:35:32.325414",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T13:37:36.381598",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T13:48:05.305596",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T15:25:54.447388",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:00:49.720799",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:02:28.206414",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:03:28.139701",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:04:28.105936",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:05:28.122387",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:06:28.196589",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:07:28.088129",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:08:28.079141",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:09:28.079230",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:10:28.237180",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:11:28.195091",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:12:28.211633",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:13:28.077964",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:14:28.378399",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:15:28.110850",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:16:28.094786",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:17:28.093885",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:18:28.168380",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:19:28.110287",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:20:28.118117",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:21:28.084279",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:22:28.150846",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:23:28.275844",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:24:28.125470",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:25:28.083499",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:26:28.108495",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:27:28.183000",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:28:28.066273",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:29:28.140706",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:30:28.298644",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:31:28.349002",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:32:28.156999",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:33:28.106494",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:34:28.164885",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:35:28.130816",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:36:28.080623",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:37:28.139184",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:38:28.238472",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:39:28.113306",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:40:28.013006",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:41:28.172133",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:42:28.287275",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:43:28.337347",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:44:28.104061",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:45:28.086712",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:46:28.177902",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:47:28.102522",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:48:28.111095",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:49:28.093728",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:50:28.160075",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:51:28.143435",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:52:28.093364",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:53:28.092969",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:54:28.200695",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:55:28.201369",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:56:28.292919",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:57:28.100779",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:58:28.191773",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T16:59:28.183202",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T17:00:28.090867",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T17:01:28.124064",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T17:02:28.207494",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T17:03:28.098808",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T17:04:28.107060",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T17:05:28.365490",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T17:06:28.206186",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T17:07:28.164585",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T17:08:28.156147",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T17:09:28.080438",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T17:10:28.205255",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T17:11:28.121655",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T17:12:28.113055",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-07T17:13:28.171432",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:33:24.418059",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:34:24.366785",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:35:24.365055",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:36:24.363817",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:37:24.365598",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:38:24.366083",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:39:24.366698",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:40:03.385046",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:40:56.010084",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:41:56.018257",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:42:05.385963",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:42:54.370621",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:43:05.615092",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:43:54.362887",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:44:04.620496",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:44:54.478593",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:45:04.645184",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:45:54.986484",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:46:04.760894",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:46:54.960637",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:47:04.685922",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:47:55.285607",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:48:04.660219",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:48:54.968314",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:49:04.710299",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:49:54.860007",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:50:04.651375",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:50:55.267596",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:51:04.742835",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:51:54.867100",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:52:04.667160",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:52:54.817247",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:53:04.626021",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:53:54.769687",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:54:05.008334",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:54:55.199677",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:55:04.691125",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:55:54.733247",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:56:04.699350",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:56:54.440917",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:57:04.615809",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:57:55.173900",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:58:04.673481",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:58:54.639894",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:59:04.640481",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T04:59:54.606175",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:00:04.756287",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:00:54.697473",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:01:04.739294",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:01:55.172377",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:02:04.622215",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:02:54.538855",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:03:04.789324",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:03:54.580404",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:04:04.679657",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:04:54.512966",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:05:04.829491",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:05:54.454276",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:06:04.862337",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:06:55.295620",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:07:04.737014",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:07:54.428201",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:08:04.628054",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:08:55.336826",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:09:04.844351",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:09:55.261449",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:10:04.735782",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:10:55.202419",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:11:04.627542",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:11:54.568607",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:12:04.618691",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:12:54.326883",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:13:04.660040",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:13:55.168157",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:14:04.676996",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:14:54.518304",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:15:04.659351",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:15:54.509117",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:16:04.717671",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:16:55.208880",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:17:05.009068",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:17:54.433426",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:18:04.925179",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:18:55.883858",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:19:04.785194",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:19:55.441444",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:20:04.991978",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:20:54.433130",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:21:04.591262",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:21:54.348906",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:22:04.757684",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:22:54.866103",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:23:04.698978",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:23:54.874146",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:24:04.606885",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:24:54.823213",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:25:04.740427",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:25:54.797783",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:26:04.668824",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:26:54.772667",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:27:04.632466",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:27:54.738821",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:28:04.972313",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:28:54.738821",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:29:04.822361",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:29:54.696695",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:30:04.621379",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:30:54.662938",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:31:04.696037",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:31:54.604431",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:32:04.645565",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:32:54.887058",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:33:04.662215",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:33:54.586677",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:34:04.670770",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:34:54.603928",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:35:04.645081",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:35:54.803489",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:36:04.861386",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:36:55.229939",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:37:04.702410",
+    "eligible": false,
+    "reason": "Market starvation"
+  },
+  {
+    "timestamp": "2026-02-08T05:37:55.194851",
+    "eligible": false,
+    "reason": "Market starvation"
   }
 ]

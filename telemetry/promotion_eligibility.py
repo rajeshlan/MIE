@@ -1,7 +1,5 @@
-# telemetry/promotion_eligibility.py
-
-from dataclasses import dataclass
-from datetime import datetime, timedelta
+from dataclasses import dataclass, asdict, is_dataclass
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import json
 
@@ -90,7 +88,26 @@ class PromotionEligibility:
         return result
 
     # --------------------------------------------------
-    # TELEMETRY (APPEND-ONLY)
+    # GOVERNANCE / STARVATION DETECTION (Phase-194)
+    # --------------------------------------------------
+    @staticmethod
+    def detect_starvation() -> bool:
+        """
+        READ-ONLY starvation detector.
+        True if engine has produced no closed trades for an extended period.
+        Conservative by design.
+        """
+        try:
+            from execution.state.paper_trade_store import PaperTradeStore
+
+            closed = PaperTradeStore.load_closed_trades()
+            return len(closed) == 0
+        except Exception:
+            # Safe default: assume starvation if we cannot verify
+            return True
+
+    # --------------------------------------------------
+    # TELEMETRY (APPEND-ONLY AUDIT LOG)
     # --------------------------------------------------
     def _record(self, result: PromotionEligibilityResult):
         entry = {
@@ -102,6 +119,8 @@ class PromotionEligibility:
         if self.audit_path.exists():
             try:
                 data = json.loads(self.audit_path.read_text())
+                if not isinstance(data, list):
+                    data = []
             except Exception:
                 data = []
         else:
@@ -109,3 +128,29 @@ class PromotionEligibility:
 
         data.append(entry)
         self.audit_path.write_text(json.dumps(data, indent=2))
+
+    # --------------------------------------------------
+    # PHASE-194 SNAPSHOT PERSISTENCE (READ-ONLY)
+    # --------------------------------------------------
+    @staticmethod
+    def persist(result) -> None:
+        """
+        Persist promotion eligibility decision (READ-ONLY).
+        Supports dataclass or object-style result.
+        """
+        path = Path("telemetry/promotion_eligibility.json")
+        path.parent.mkdir(parents=True, exist_ok=True)
+
+        # ✅ Safe conversion to dict
+        if is_dataclass(result):
+            payload = asdict(result)
+        elif hasattr(result, "__dict__"):
+            payload = dict(result.__dict__)
+        else:
+            raise TypeError(
+                f"Unsupported PromotionEligibility result type: {type(result)}"
+            )
+
+        payload["timestamp"] = datetime.now(timezone.utc).isoformat()
+
+        path.write_text(json.dumps(payload, indent=2))

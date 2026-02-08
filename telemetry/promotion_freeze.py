@@ -1,5 +1,3 @@
-# telemetry/promotion_freeze.py
-
 from datetime import datetime, timedelta
 from pathlib import Path
 import json
@@ -42,7 +40,6 @@ class PromotionFreezeWindow:
             return False, "Final lock not passed"
 
         state = self._load()
-
         now = datetime.utcnow()
 
         # First time final lock passes → start freeze
@@ -61,3 +58,17 @@ class PromotionFreezeWindow:
             )
 
         return True, "Freeze window passed"
+
+    # --------------------------------------------------
+    # PROMOTION ELIGIBILITY SUPPORT (Phase-194)
+    # --------------------------------------------------
+    def is_active(self) -> bool:
+        """
+        READ-ONLY governance signal.
+        Returns True if promotion freeze window is currently active.
+        Safe default = False.
+        """
+        try:
+            return bool(self.active)
+        except AttributeError:
+            return False

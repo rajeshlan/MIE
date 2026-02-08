@@ -52,3 +52,17 @@ class ShadowLearningCooldown:
         Record a shadow learning attempt.
         """
         self._save(datetime.utcnow())
+
+    # --------------------------------------------------
+    # GOVERNANCE / ELIGIBILITY SUPPORT (Phase-194)
+    # --------------------------------------------------
+    def is_active(self) -> bool:
+        """
+        READ-ONLY governance signal.
+        Returns True if shadow learning cooldown is active.
+        Safe default = False.
+        """
+        try:
+            return bool(self.active)
+        except AttributeError:
+            return False
