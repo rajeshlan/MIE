@@ -1,12 +1,9 @@
-# data/provider.py
-
 import time
 import requests
 import pandas as pd
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-# 🔧 REQUIRED
 from data.ws.candle_router import CandleRouter
 
 
@@ -17,17 +14,15 @@ class MarketDataProvider:
     RULES:
     - NEVER crash engine
     - NEVER raise network errors upward
-    - Return None on failure (caller must handle)
+    - Return None on failure
     """
 
     BASE_URL = "https://api.bybit.com"
 
     def __init__(self, exchange_name: str = "bybit", live: bool = False):
         self.live = live
+        self.live_mode = live
 
-        # --------------------------------------------------
-        # 🔒 HARDENED HTTP SESSION
-        # --------------------------------------------------
         self.session = requests.Session()
         retries = Retry(
             total=3,
@@ -39,10 +34,7 @@ class MarketDataProvider:
         adapter = HTTPAdapter(max_retries=retries)
         self.session.mount("https://", adapter)
 
-        # Optional live WS feed (injected externally)
         self.ws_feed = None
-
-        # 🔧 REQUIRED — injected externally
         self.router = None
 
     # --------------------------------------------------
@@ -59,11 +51,7 @@ class MarketDataProvider:
         symbol: str,
         timeframe: str,
         bars: int = 200,
-    ) -> pd.DataFrame | None:
-
-        if self.live:
-            return None
-
+    ):
         interval_map = {
             "1m": "1",
             "3m": "3",
@@ -76,6 +64,7 @@ class MarketDataProvider:
         }
 
         if timeframe not in interval_map:
+            print("LOAD_HISTORY INVALID TF:", timeframe)
             return None
 
         params = {
@@ -86,23 +75,89 @@ class MarketDataProvider:
         }
 
         try:
-            r = self.session.get(
+            response = self.session.get(
                 f"{self.BASE_URL}/v5/market/kline",
                 params=params,
                 timeout=8,
             )
 
-            if r.status_code != 200:
+            if response.status_code != 200:
+                print("LOAD_HISTORY BAD STATUS:", response.status_code)
                 return None
 
-            payload = r.json()
+            payload = response.json()
             rows = payload.get("result", {}).get("list")
+
             if not rows:
+                print("LOAD_HISTORY EMPTY ROWS")
                 return None
 
-            # Bybit returns newest-first
             rows.reverse()
+            return rows
 
+        except Exception as error:
+            print("LOAD_HISTORY ERROR:", error)
+            return None
+
+    # --------------------------------------------------
+    # LIVE BRIDGE — DEBUG ENABLED
+    # --------------------------------------------------
+    def fetch_ohlcv(
+        self,
+        symbol: str,
+        timeframe: str,
+        limit: int = 200,
+    ):
+        result = self.load_history(symbol, timeframe, limit)
+
+        print(
+            "FETCH RESULT:",
+            symbol,
+            timeframe,
+            type(result),
+            len(result) if result else 0,
+        )
+
+        return result
+
+    # --------------------------------------------------
+    # FETCH WRAPPER (PIPELINE ENTRY)
+    # --------------------------------------------------
+    def fetch(
+        self,
+        symbol: str,
+        timeframe: str,
+        limit: int = 200,
+    ):
+        if self.live:
+            if not self.ws_feed or not self.router:
+                return None
+
+            if not self.ws_feed.is_alive():
+                return None
+
+            df = self.router.get_safe_df(
+                provider=self,
+                symbol=symbol,
+                timeframe=timeframe,
+                limit=limit,
+            )
+
+            if df is None:
+                print(f"[ROUTER] {symbol} {timeframe} → df=None")
+                return None
+
+            if df.empty:
+                print(f"[ROUTER] {symbol} {timeframe} → df.empty")
+                return None
+
+            return df
+
+        rows = self.fetch_ohlcv(symbol, timeframe, limit)
+        if not rows:
+            return None
+
+        try:
             df = pd.DataFrame(
                 rows,
                 columns=[
@@ -112,7 +167,7 @@ class MarketDataProvider:
                     "low",
                     "close",
                     "volume",
-                    "_",
+                    "turnover",
                 ],
             )
 
@@ -125,71 +180,18 @@ class MarketDataProvider:
                 ["open", "high", "low", "close", "volume"]
             ].astype(float)
 
-            df["EMA_FAST"] = df["close"].ewm(span=20, adjust=False).mean()
-            df["EMA_SLOW"] = df["close"].ewm(span=50, adjust=False).mean()
+            df.set_index("timestamp", inplace=True)
 
             return df
 
-        except Exception:
+        except Exception as error:
+            print("FETCH DF CONVERSION ERROR:", error)
             return None
 
     # --------------------------------------------------
-    # ALIASES
+    # MARKET METADATA (SAFE)
     # --------------------------------------------------
-    def fetch_ohlcv(
-        self,
-        symbol: str,
-        timeframe: str,
-        limit: int = 200,
-    ) -> pd.DataFrame | None:
-        return self.load_history(symbol, timeframe, limit)
-
-    # --------------------------------------------------
-    # 🔥 MODIFIED FETCH (LIVE PATH ONLY)
-    # --------------------------------------------------
-    def fetch(
-        self,
-        symbol: str,
-        timeframe: str,
-        limit: int = 200,
-    ):
-        if self.live:
-            if not self.ws_feed or not self.router:
-                return None
-
-            # WS thread may be alive but not warmed up yet
-            if not self.ws_feed.is_alive():
-                return None
-
-            df = self.router.get_safe_df(
-                provider=self,
-                symbol=symbol,
-                timeframe=timeframe,
-                limit=limit,
-            )
-
-            if df is None or df.empty:
-                return None
-
-            return df
-
-        return self.fetch_ohlcv(symbol, timeframe, limit)
-
-    # ==================================================
-    # PHASE-110.3 — MARKET METADATA (PAPER SAFE)
-    # ==================================================
     def fetch_markets(self):
-        """
-        Returns market metadata for symbol universe selection.
-        Paper-safe default implementation.
-
-        NOTE:
-        - No live REST calls
-        - No auth
-        - Can be upgraded later to real Bybit REST
-        """
-
-        # ---- TEMP PAPER-SAFE STUB ----
         return [
             {
                 "symbol": "BTCUSDT",

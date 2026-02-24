@@ -1,10 +1,7 @@
-# data/ws_candle_feed.py
-
 import json
 import threading
 import time
 from collections import deque
-from datetime import datetime
 
 import pandas as pd
 import websocket
@@ -38,7 +35,7 @@ class WSCandleFeed:
         self._running = False
 
     # --------------------------------------------------
-    # 🔌 START WS FEED
+    # START WS FEED
     # --------------------------------------------------
     def start(self):
         if self._running:
@@ -53,7 +50,7 @@ class WSCandleFeed:
         self._thread.start()
 
     # --------------------------------------------------
-    # 🛑 STOP WS FEED
+    # STOP WS FEED
     # --------------------------------------------------
     def stop(self):
         self._running = False
@@ -64,7 +61,7 @@ class WSCandleFeed:
                 pass
 
     # --------------------------------------------------
-    # 📡 WS LOOP
+    # WS LOOP
     # --------------------------------------------------
     def _run_ws(self):
         url = "wss://stream.bybit.com/v5/public/linear"
@@ -92,9 +89,7 @@ class WSCandleFeed:
             k = data[0]
 
             bar = {
-                "timestamp": datetime.fromtimestamp(
-                    int(k["start"]) / 1000
-                ),
+                "timestamp": int(k["start"]),
                 "open": float(k["open"]),
                 "high": float(k["high"]),
                 "low": float(k["low"]),
@@ -106,7 +101,7 @@ class WSCandleFeed:
                 self._bars.append(bar)
 
         def on_error(ws, error):
-            pass  # silent — shadow-only
+            pass
 
         def on_close(ws, *args):
             pass
@@ -129,7 +124,7 @@ class WSCandleFeed:
                 time.sleep(2)
 
     # --------------------------------------------------
-    # 📊 PUBLIC SNAPSHOT (ENGINE CONSUMES THIS)
+    # PUBLIC SNAPSHOT (ENGINE CONSUMES THIS)
     # --------------------------------------------------
     def get_dataframe(self) -> pd.DataFrame:
         with self._lock:
@@ -149,6 +144,9 @@ class WSCandleFeed:
 
             df = pd.DataFrame(list(self._bars))
 
+        # 🛑 REQUIRED PATCH
+        df.set_index("timestamp", inplace=True)
+
         df["EMA_FAST"] = df["close"].ewm(
             span=20,
             adjust=False,
@@ -162,7 +160,20 @@ class WSCandleFeed:
         return df
 
     # --------------------------------------------------
-    # 🫀 LIVENESS CHECK (REQUIRED BY PROVIDER)
+    # CANDLE ROUTER COMPATIBILITY
+    # --------------------------------------------------
+    def get_candles(self, symbol, timeframe, limit):
+        df = self.get_dataframe()
+
+        if df is None or df.empty:
+            return []
+
+        df = df.tail(limit).copy()
+
+        return df.reset_index().to_dict("records")
+
+    # --------------------------------------------------
+    # LIVENESS CHECK
     # --------------------------------------------------
     def is_alive(self) -> bool:
         return (

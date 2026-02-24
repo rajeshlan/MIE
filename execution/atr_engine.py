@@ -64,7 +64,8 @@ class ATREngine:
             if atr is None or atr <= 0:
                 return None
 
-            return float(round(atr, 2))
+            # ✅ NO ROUNDING HERE (Preserve precision)
+            return float(atr)
 
         except Exception as e:
             print(f"⚠️ ATR COMPUTE FAILED | {symbol} | {e}")
@@ -79,4 +80,6 @@ class ATREngine:
         Conservative ATR fallback based on price.
         Used ONLY if real ATR is unavailable.
         """
-        return round(price * ATREngine.MIN_ATR_FALLBACK_RATIO, 2)
+
+        # ✅ NO ROUNDING HERE (Let execution layer handle formatting)
+        return price * ATREngine.MIN_ATR_FALLBACK_RATIO

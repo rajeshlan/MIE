@@ -1,4 +1,4 @@
-# alerts/router.py
+from telemetry.live_event_stream import emit_event
 
 from alerts.channels.telegram import TelegramChannel
 from alerts.context_store import AlertContextStore
@@ -29,4 +29,14 @@ class AlertRouter:
         # 📣 EMIT + RECORD
         # --------------------------------------------------
         self.telegram.send(payload)
+
+        emit_event(
+            "TELEGRAM_SENT",
+            {
+                "symbol": payload.get("symbol"),
+                "severity": payload.get("severity"),
+                "mode": payload.get("mode"),
+            },
+        )
+
         self.context.record(payload)

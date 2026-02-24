@@ -18,9 +18,9 @@
     "confidence": 0.9
   },
   "SOLUSDT|5m|RSI_RANGE|SELL": {
-    "timestamp": "2026-01-21T09:50:33.613742",
-    "entry": 127.51,
-    "rr": 2.0,
+    "timestamp": "2026-02-24T11:05:22.359459",
+    "entry": 76.82,
+    "rr": 1.5,
     "confidence": 0.6
   },
   "ETHUSDT|5m|RSI_RANGE|SELL": {
@@ -30,9 +30,9 @@
     "confidence": 0.6
   },
   "ETHUSDT|5m|RSI_RANGE|BUY": {
-    "timestamp": "2026-01-20T13:19:22.246259",
-    "entry": 3093.99,
-    "rr": 2.0,
+    "timestamp": "2026-02-24T11:10:23.184884",
+    "entry": 1819.48,
+    "rr": 1.5,
     "confidence": 0.6
   },
   "BTCUSDT|5m|RSI_RANGE|BUY": {
@@ -42,15 +42,27 @@
     "confidence": 0.6
   },
   "SOLUSDT|5m|RSI_RANGE|BUY": {
-    "timestamp": "2026-01-21T07:46:32.724462",
-    "entry": 127.69,
-    "rr": 2.0,
+    "timestamp": "2026-02-24T10:10:26.169098",
+    "entry": 76.54,
+    "rr": 1.5,
     "confidence": 0.6
   },
   "BTCUSDT|5m|RSI_RANGE|SELL": {
-    "timestamp": "2026-01-21T09:50:32.739694",
-    "entry": 89297.2,
-    "rr": 2.0,
+    "timestamp": "2026-02-24T10:55:26.578534",
+    "entry": 63275.16,
+    "rr": 1.5,
     "confidence": 0.6
+  },
+  "BNBUSDT|5m|RSI_RANGE|BUY": {
+    "timestamp": "2026-02-24T10:15:22.104709",
+    "entry": 587.94,
+    "rr": 1.5,
+    "confidence": 0.7
+  },
+  "XRPUSDT|5m|RSI_RANGE|SELL": {
+    "timestamp": "2026-02-24T10:30:23.218634",
+    "entry": 1.33,
+    "rr": 1.5,
+    "confidence": 0.7
   }
 }

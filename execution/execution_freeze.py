@@ -3,6 +3,9 @@ from datetime import datetime
 import uuid
 import os
 
+# 🔥 BOOTSTRAP CHECK
+from execution.state.paper_trade_store import PaperTradeStore
+
 
 @dataclass(frozen=True)
 class ExecutionContext:
@@ -18,7 +21,7 @@ class ExecutionContext:
     trust_snapshot: dict
     equity_snapshot: dict | None
     timestamp: datetime
-    system_paused: bool = False  # 🔥 ADDED — first-class safety signal
+    system_paused: bool = False  # 🔥 First-class safety signal
 
 
 class ExecutionFreeze:
@@ -27,6 +30,9 @@ class ExecutionFreeze:
     If this says NO — nothing downstream may proceed.
     """
 
+    # --------------------------------------------------
+    # Context Builder
+    # --------------------------------------------------
     @staticmethod
     def build_context(*, mode: str, dry_run: bool, trust_store, equity_curve):
         return ExecutionContext(
@@ -36,61 +42,88 @@ class ExecutionFreeze:
             trust_snapshot=trust_store.snapshot(),
             equity_snapshot=equity_curve,
             timestamp=datetime.utcnow(),
-            system_paused=False,  # default, explicit
+            system_paused=False,
         )
 
+    # --------------------------------------------------
+    # 🔒 EXECUTION PERMISSION GATE (BOOTSTRAP ENABLED)
+    # --------------------------------------------------
     @staticmethod
     def allow_execution(ctx: ExecutionContext) -> bool:
         # ==================================================
-        # PHASE-104.6 — FORCE PAPER EXECUTION OVERRIDE
+        # FORCE PAPER MODE (Dev override)
         # ==================================================
         if os.getenv("FORCE_PAPER") == "1":
             return True
 
         # --------------------------------------------------
-        # SYSTEM PAUSE INVARIANT
+        # SYSTEM PAUSE
         # --------------------------------------------------
         if ctx.system_paused:
+            print("❌ BLOCKED: system_paused")
             return False
 
         # --------------------------------------------------
-        # MODE INVARIANT
+        # ALLOW REPLAY + LIVE_DRY_RUN
         # --------------------------------------------------
-        if ctx.mode != "LIVE":
-            return False
+        if ctx.mode in ("REPLAY", "LIVE_DRY_RUN"):
+            return True
 
         # --------------------------------------------------
-        # DRY RUN INVARIANT
+        # STRICT LIVE MODE ONLY
         # --------------------------------------------------
-        if ctx.dry_run:
-            return False
+        if ctx.mode == "LIVE":
+
+            if ctx.dry_run:
+                print("❌ BLOCKED: LIVE + dry_run")
+                return False
+
+            # --------------------------------------------------
+            # BOOTSTRAP MODE (Cold Start Allowance)
+            # --------------------------------------------------
+            closed_count = PaperTradeStore.closed_trades_count()
+
+            if closed_count == 0:
+                print("🟢 BOOTSTRAP MODE ACTIVE — allowing first live trade")
+                return True
+
+            # --------------------------------------------------
+            # NORMAL TRUST REQUIREMENT
+            # --------------------------------------------------
+            if not ctx.trust_snapshot or not ctx.trust_snapshot.get("store"):
+                print("❌ BLOCKED: empty trust_snapshot")
+                return False
+
+            if ctx.trust_snapshot.get("in_recovery"):
+                print("❌ BLOCKED: trust recovery")
+                return False
+
+            if ctx.trust_snapshot.get("in_cooldown"):
+                print("❌ BLOCKED: trust cooldown")
+                return False
+
+            if ctx.equity_snapshot is None:
+                print("❌ BLOCKED: no equity_snapshot")
+                return False
+
+            return True
 
         # --------------------------------------------------
-        # TRUST INVARIANT
+        # Unknown mode
         # --------------------------------------------------
-        if not ctx.trust_snapshot:
-            return False
+        print(f"❌ BLOCKED: unknown mode {ctx.mode}")
+        return False
 
-        if ctx.trust_snapshot.get("in_recovery"):
-            return False
-
-        if ctx.trust_snapshot.get("in_cooldown"):
-            return False
-
-        # --------------------------------------------------
-        # EQUITY INVARIANT
-        # --------------------------------------------------
-        if ctx.equity_snapshot is None:
-            return False
-
-        return True
-
+    # --------------------------------------------------
+    # 🚨 HARD ASSERTION LAYER
+    # --------------------------------------------------
     @staticmethod
     def assert_safe(ctx: ExecutionContext):
         """
         Hard assertion layer.
         If this trips — system HALTS.
         """
+
         if ctx.mode == "LIVE" and ctx.dry_run:
             raise RuntimeError("FATAL: LIVE + DRY_RUN simultaneously")
 

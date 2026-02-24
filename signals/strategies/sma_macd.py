@@ -1,4 +1,4 @@
-# signals/strategies/sma_macd.py
+#signals/strategies/sma_macd.py
 
 from indicators.regime import MarketRegime
 
@@ -10,26 +10,19 @@ def evaluate(df, context=None):
 
     DEAD regime:
     - MACD-only mean reversion
-    - Lower confidence
-    - Still filtered by RiskEngine
 
     TRENDING / RANGING:
-    - Full confirmation logic
+    - Trend pullback continuation using EMA 50/200 + ATR zone + MACD histogram
+    - Structure break continuation (PHASE-196)
     """
 
-    # -----------------------------
-    # 🧠 CONTEXT
-    # -----------------------------
     regime = getattr(context, "regime", None)
 
-    # -----------------------------
-    # 🔒 SAFETY
-    # -----------------------------
     if df is None or len(df) < 2:
         return None
 
     # -----------------------------
-    # 📊 MACD VALUES
+    # MACD VALUES
     # -----------------------------
     macd_now = df["MACD"].iloc[-1]
     signal_now = df["MACD_SIGNAL"].iloc[-1]
@@ -41,7 +34,7 @@ def evaluate(df, context=None):
     macd_cross_down = macd_prev > signal_prev and macd_now < signal_now
 
     # ==================================================
-    # ⚠️ DEAD REGIME — MACD ONLY (MEAN REVERSION)
+    # DEAD REGIME — MACD ONLY
     # ==================================================
     if regime == MarketRegime.DEAD:
         if macd_cross_up:
@@ -68,7 +61,6 @@ def evaluate(df, context=None):
                 "notes": ["MACD mean-reversion in DEAD regime"],
             }
 
-        # Explicit diagnostic
         print(
             f"🧪 [SignalDiagnostics] {context.symbol} | "
             f"MACD evaluated | regime=DEAD | no crossover"
@@ -76,30 +68,88 @@ def evaluate(df, context=None):
         return None
 
     # ==================================================
-    # ✅ NORMAL REGIMES — STANDARD MACD LOGIC
+    # TREND PULLBACK LOGIC (EMA 50/200 + ATR + MACD HIST)
     # ==================================================
-    if macd_cross_up:
+    price = df["close"].iloc[-1]
+    ema50 = df["EMA_50"].iloc[-1]
+    ema200 = df["EMA_200"].iloc[-1]
+    atr = df["ATR"].iloc[-1]
+    macd_hist = df["MACD_HIST"].iloc[-1]
+
+    # ✅ ADDED (Step 1)
+    macd_hist_prev = df["MACD_HIST"].iloc[-2]
+    prev_high = df["high"].iloc[-2]
+    prev_low = df["low"].iloc[-2]
+
+    # Pullback tolerance (ATR based)
+    pullback_zone = atr * 0.5
+
+    trend_up = ema50 > ema200
+    trend_down = ema50 < ema200
+
+    near_ema50 = abs(price - ema50) <= pullback_zone
+
+    print(
+        f"DEBUG {context.symbol} | "
+        f"trend_up={trend_up} trend_down={trend_down} "
+        f"near_ema50={near_ema50} hist={round(macd_hist,4)}"
+    )
+
+    # -----------------------------
+    # LONG SETUP (Pullback)
+    # -----------------------------
+    if trend_up and near_ema50 and macd_hist > 0:
+        print(f"🧪 [SignalDiagnostics] {context.symbol} | TREND PULLBACK LONG")
         return {
             "signal": "BUY",
-            "strength": "medium",
-            "grade": "B",
-            "notes": ["MACD bullish crossover"],
+            "strength": "strong",
+            "grade": "A",
+            "notes": ["Trend pullback continuation"],
         }
 
-    if macd_cross_down:
+    # -----------------------------
+    # SHORT SETUP (Pullback)
+    # -----------------------------
+    if trend_down and near_ema50 and macd_hist < 0:
+        print(f"🧪 [SignalDiagnostics] {context.symbol} | TREND PULLBACK SHORT")
         return {
             "signal": "SELL",
-            "strength": "medium",
+            "strength": "strong",
+            "grade": "A",
+            "notes": ["Trend pullback continuation"],
+        }
+
+    # ==================================================
+    # CONTINUATION LOGIC (PHASE-196)
+    # Break of structure + expanding momentum
+    # ==================================================
+
+    # LONG CONTINUATION
+    if trend_up and price > prev_high and macd_hist > macd_hist_prev:
+        print(f"🧪 [SignalDiagnostics] {context.symbol} | CONTINUATION LONG")
+        return {
+            "signal": "BUY",
+            "strength": "moderate",
             "grade": "B",
-            "notes": ["MACD bearish crossover"],
+            "notes": ["Structure break + momentum expansion"],
+        }
+
+    # SHORT CONTINUATION
+    if trend_down and price < prev_low and macd_hist < macd_hist_prev:
+        print(f"🧪 [SignalDiagnostics] {context.symbol} | CONTINUATION SHORT")
+        return {
+            "signal": "SELL",
+            "strength": "moderate",
+            "grade": "B",
+            "notes": ["Structure break + momentum expansion"],
         }
 
     # --------------------------------------------------
-    # 🧪 FINAL STRATEGY TRACE
+    # FINAL STRATEGY TRACE
     # --------------------------------------------------
     print(
         f"🧪 [SignalDiagnostics] {context.symbol} | "
-        f"MACD evaluated | regime={regime} | no entry"
+        f"No valid trend pullback or continuation setup | regime={regime}"
     )
 
     return None

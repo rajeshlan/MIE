@@ -1,6 +1,5 @@
-# dashboard/app.py
-
 import streamlit as st
+from streamlit_autorefresh import st_autorefresh
 from datetime import datetime, timezone
 
 # --------------------------------------------------
@@ -10,19 +9,15 @@ from views.summary import render_summary
 from views.signals import render_signals
 from views.confidence import render_confidence
 from views.safety import render_safety
-from state import load_decisions  # kept for backward compatibility
+from state import load_decisions
 
 # --------------------------------------------------
-# 🧠 NEW DECISION LOADER (PHASE-34)
+# 🧠 LOADERS
 # --------------------------------------------------
 from loaders.decision_loader import load_latest_decisions
-
-# --------------------------------------------------
-# 🧠 WIRED LOADERS
-# --------------------------------------------------
 from loaders.snapshot_loader import load_latest_snapshots, scan_is_fresh
 from loaders.trust_loader import load_trust
-from loaders.telemetry_loader import load_telemetry  # AUTHORITATIVE
+from loaders.telemetry_loader import load_telemetry
 
 # --------------------------------------------------
 # 🧩 SECTIONS
@@ -30,13 +25,10 @@ from loaders.telemetry_loader import load_telemetry  # AUTHORITATIVE
 from sections.symbol_table import render_symbol_table
 from sections.telemetry import render_telemetry
 from sections.trust_matrix import render_trust_matrix
-from sections.confidence_trend import render_confidence_trend  # ✅ NEW
-
-# --------------------------------------------------
-# 🏆 PHASE-41 — OPPORTUNITIES PANEL
-# --------------------------------------------------
+from sections.confidence_trend import render_confidence_trend
 from panels.opportunities import render_opportunities
-
+from sections.decision_flow import render_decision_flow
+from sections.execution_lifecycle import render_execution_lifecycle
 
 # --------------------------------------------------
 # 🧠 APP CONFIG
@@ -49,18 +41,10 @@ st.set_page_config(
 st.title("🧠 Market Intelligence Dashboard")
 
 # --------------------------------------------------
-# 📥 PHASE-34 — LOAD NORMALIZED DECISIONS
+# 📥 LOAD STATE
 # --------------------------------------------------
 decisions = load_latest_decisions()
-
-# --------------------------------------------------
-# 📥 TELEMETRY STATUS (SINGLE SOURCE)
-# --------------------------------------------------
 telemetry_status = load_telemetry()
-
-# --------------------------------------------------
-# 📥 OTHER STATE
-# --------------------------------------------------
 trust_map = load_trust()
 
 # --------------------------------------------------
@@ -75,11 +59,13 @@ tabs = st.tabs(
         "🧠 Telemetry",
         "📋 Symbols",
         "🔗 Trust",
+        "🧠 Decision Flow",
+        "🚀 Execution",
     ]
 )
 
 # --------------------------------------------------
-# 📊 SUMMARY (ONLY PLACE FOR ENGINE STATUS)
+# 📊 SUMMARY
 # --------------------------------------------------
 with tabs[0]:
     render_summary()
@@ -97,7 +83,7 @@ with tabs[1]:
 # --------------------------------------------------
 with tabs[2]:
     render_confidence(decisions)
-    render_confidence_trend()  # ✅ WIRED HERE
+    render_confidence_trend()
 
 # --------------------------------------------------
 # 🛑 SAFETY
@@ -106,7 +92,7 @@ with tabs[3]:
     render_safety(decisions)
 
 # --------------------------------------------------
-# 🧠 TELEMETRY (STATUS OBJECT PASSED)
+# 🧠 TELEMETRY
 # --------------------------------------------------
 with tabs[4]:
     render_telemetry(telemetry_status)
@@ -122,3 +108,15 @@ with tabs[5]:
 # --------------------------------------------------
 with tabs[6]:
     render_trust_matrix(trust_map)
+
+# --------------------------------------------------
+# 🧠 DECISION FLOW
+# --------------------------------------------------
+with tabs[7]:
+    render_decision_flow()
+
+# --------------------------------------------------
+# 🚀 EXECUTION LIFECYCLE
+# --------------------------------------------------
+with tabs[8]:
+    render_execution_lifecycle()

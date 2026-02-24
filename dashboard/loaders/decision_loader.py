@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import json
+from datetime import datetime
 
 DECISION_FILES = [
     "logs/decisions.replay.jsonl",
@@ -9,11 +10,19 @@ DECISION_FILES = [
 ]
 
 
+def _parse_ts(value: str):
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except Exception:
+        return datetime.min
+
+
 def load_latest_decisions(limit: int = 50) -> list[dict]:
     """
     Load latest normalized decisions from replay + live logs.
     Returns most recent decisions first.
     """
+
     decisions: list[dict] = []
 
     for file in DECISION_FILES:
@@ -31,7 +40,7 @@ def load_latest_decisions(limit: int = 50) -> list[dict]:
                     continue
 
     decisions.sort(
-        key=lambda d: d.get("timestamp", ""),
+        key=lambda d: _parse_ts(d.get("timestamp", "")),
         reverse=True,
     )
 

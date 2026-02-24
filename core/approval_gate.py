@@ -3,8 +3,8 @@
 from typing import Dict
 
 
-CONFIDENCE_THRESHOLD = 0.65
-ALLOWED_GRADES = {"A", "B"}
+CONFIDENCE_THRESHOLD = 0.50
+ALLOWED_GRADES = {"A", "B", "C"}
 
 
 def evaluate(decision: Dict, *, mode: str) -> Dict:
@@ -21,7 +21,7 @@ def evaluate(decision: Dict, *, mode: str) -> Dict:
 
     verdict = decision.get("verdict")
     confidence = decision.get("confidence")
-    grade = decision.get("setup_grade")
+    grade = decision.get("setup_grade") or decision.get("grade")
     reason = decision.get("reason", "")
 
     # ==================================================

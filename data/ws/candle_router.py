@@ -5,18 +5,28 @@ import pandas as pd
 
 class CandleRouter:
     """
-    Routes WS candles into engine-safe DataFrames.
-    Shadow-safe. No execution logic.
+    Converts WS candles into DataFrame for engine.
+    Production-safe.
     """
 
     def get_safe_df(self, *, provider, symbol, timeframe, limit):
+
         ws = provider.ws_feed
 
-        df = ws.get_dataframe()
-        if df is None or df.empty:
+        if not ws:
             return None
 
-        if len(df) < 50:
+        candles = ws.get_candles(symbol, timeframe, limit)
+
+        if not candles or len(candles) < 50:
             return None
 
-        return df.tail(limit).reset_index(drop=True)
+        df = pd.DataFrame(candles)
+
+        df["timestamp"] = pd.to_datetime(df["timestamp"], unit="ms")
+        df.set_index("timestamp", inplace=True)
+        df.sort_index(inplace=True)
+
+        df = df.astype(float)
+
+        return df.tail(limit)

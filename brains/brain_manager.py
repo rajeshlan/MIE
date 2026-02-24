@@ -28,7 +28,15 @@ class BrainManager:
         all_results = []
 
         for brain in self.brains:
+
+            # 🔥 STEP 3 — Brain-level evaluation log
+            print(f"[BRAIN] Evaluating {brain.symbol} {brain.timeframe}")
+
             results = brain.run_once(limit)
+
+            # 🔥 STEP 3 — Context built confirmation
+            if results:
+                print(f"[BRAIN] {brain.symbol} | context built")
 
             if not results:
                 continue

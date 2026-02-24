@@ -1,44 +1,64 @@
-# execution/paper_executor.py
-
 import random
 import time
-from datetime import datetime
-from execution.execution_freeze import ExecutionFreeze, ExecutionContext
+from datetime import datetime, timezone
 
-# ✅ REQUIRED — ACTIVE TRADE STATE STORE
+from telemetry.live_event_stream import emit_event
+from core.engine_logger import setup_engine_logger
+
+from execution.execution_freeze import ExecutionFreeze, ExecutionContext
 from execution.state.paper_trade_store import PaperTradeStore
+
+from alerts.router import AlertRouter
+from alerts.throttle_store import AlertThrottleStore
+from alerts.events import AlertEvent
+
+
+engine_logger = setup_engine_logger()
 
 
 class PaperExecutor:
     """
     PHASE-103 — MICRO LIVE PAPER EXECUTION
-
-    ✔ Uses LIVE signals
-    ✔ Applies latency + slippage
-    ✔ Records fills
-    ✘ NO exchange calls
-    ✘ NO real money
     """
 
     @staticmethod
     def execute(*, intent, execution_ctx: ExecutionContext):
-        # --------------------------------------------------
-        # 🚨 CONFIRM EXECUTION PATH
-        # --------------------------------------------------
-        print("🚨 ENTERED PaperExecutor.execute")
 
-        # --------------------------------------------------
-        # 🔒 FINAL SAFETY CHECK
-        # --------------------------------------------------
+        engine_logger.info("ENTERED PaperExecutor.execute")
+
         ExecutionFreeze.assert_safe(execution_ctx)
 
-        if not ExecutionFreeze.allow_execution(execution_ctx):
-            print("⛔ PAPER EXECUTION BLOCKED")
+        if not getattr(intent, "is_valid", True):
+            engine_logger.warning(
+                f"INVALID INTENT | "
+                f"symbol={intent.symbol} "
+                f"reason={intent.validation_reason} "
+                f"entry={intent.entry} "
+                f"stop={intent.stop} "
+                f"target={intent.target} "
+                f"rr={intent.rr}"
+            )
             return None
 
-        # --------------------------------------------------
-        # 🧭 CANONICAL SIDE → POSITION RESOLUTION
-        # --------------------------------------------------
+        if PaperTradeStore.has_active(intent.symbol, execution_ctx.mode):
+            engine_logger.warning(
+                f"ACTIVE TRADE EXISTS | {intent.symbol} | skipping"
+            )
+
+            emit_event(
+                "PAPER_BLOCKED_ACTIVE_TRADE",
+                {
+                    "symbol": intent.symbol,
+                    "mode": execution_ctx.mode,
+                },
+            )
+
+            return None
+
+        if not ExecutionFreeze.allow_execution(execution_ctx):
+            engine_logger.warning("PAPER EXECUTION BLOCKED")
+            return None
+
         side = intent.side
 
         if side in ("LONG", "BUY"):
@@ -48,15 +68,9 @@ class PaperExecutor:
         else:
             raise ValueError(f"Unknown intent.side: {side}")
 
-        # --------------------------------------------------
-        # ⏱️ SIMULATED LATENCY (50–200ms)
-        # --------------------------------------------------
         latency_ms = random.randint(50, 200)
         time.sleep(latency_ms / 1000)
 
-        # --------------------------------------------------
-        # 📉 SIMULATED SLIPPAGE (0–0.05%)
-        # --------------------------------------------------
         slip_pct = random.uniform(0.0, 0.0005)
 
         if position == "LONG":
@@ -66,9 +80,8 @@ class PaperExecutor:
 
         fill_price = round(fill_price, 2)
 
-        # --------------------------------------------------
-        # 🧾 PAPER FILL RECORD
-        # --------------------------------------------------
+        now_iso = datetime.now(timezone.utc).isoformat()
+
         fill = {
             "execution_id": execution_ctx.execution_id,
             "symbol": intent.symbol,
@@ -76,7 +89,9 @@ class PaperExecutor:
             "strategy": intent.strategy,
             "side": intent.side,
             "position": position,
+            "signal": "BUY" if position == "LONG" else "SELL",
             "requested_entry": intent.entry,
+            "entry": fill_price,              # 🔥 ADDED LINE
             "filled_entry": fill_price,
             "stop": intent.stop,
             "target": intent.target,
@@ -86,36 +101,51 @@ class PaperExecutor:
             "latency_ms": latency_ms,
             "slippage_pct": round(slip_pct * 100, 4),
             "mode": intent.mode,
-            "filled_at": datetime.utcnow().isoformat(),
-
-            # --------------------------------------------------
-            # 🔥 PHASE-113 — CAPITAL HEAT METADATA
-            # --------------------------------------------------
+            "filled_at": now_iso,
             "heat": getattr(intent, "heat", 0.0),
             "position_scale": getattr(intent, "position_scale", 1.0),
-
-            # --------------------------------------------------
-            # ⏳ TTL METADATA (PHASE-104)
-            # --------------------------------------------------
-            "opened_at": datetime.utcnow().isoformat(),
+            "opened_at": now_iso,
             "max_hold_minutes": 5,
+            "status": "OPEN",
+            "closed_at": None,
+            "exit_price": None,
+            "pnl": None,
+            "exit_reason": None,
         }
 
-        print(
-            "🧪 PAPER FILL\n"
-            f"symbol      : {fill['symbol']}\n"
-            f"position    : {fill['position']}\n"
-            f"entry_req   : {fill['requested_entry']}\n"
-            f"entry_fill  : {fill['filled_entry']}\n"
-            f"slippage %  : {fill['slippage_pct']}\n"
-            f"latency ms  : {fill['latency_ms']}\n"
-            f"heat        : {fill['heat']}\n"
-            f"scale       : {fill['position_scale']}\n"
+        engine_logger.info(
+            f"PAPER FILL | {fill['symbol']} | {fill['position']} | "
+            f"entry={fill['filled_entry']} | rr={fill['rr']}"
         )
 
-        # --------------------------------------------------
-        # ✅ REGISTER ACTIVE PAPER TRADE (CRITICAL)
-        # --------------------------------------------------
-        PaperTradeStore.add(fill)
+        PaperTradeStore.add_persistent(
+            mode=execution_ctx.mode,
+            trade=fill
+        )
+
+        emit_event(
+            "PAPER_TRADE_OPENED",
+            {
+                "execution_id": fill["execution_id"],
+                "symbol": fill["symbol"],
+                "position": fill["position"],
+                "entry": fill["filled_entry"],
+                "stop": fill["stop"],
+                "target": fill["target"],
+                "mode": fill["mode"],
+            },
+        )
+
+        try:
+            throttle = AlertThrottleStore()
+            alert_router = AlertRouter(throttle=throttle)
+
+            fill["severity"] = "EXECUTION"
+
+            event = AlertEvent(fill)
+            alert_router.emit(event)
+
+        except Exception as e:
+            engine_logger.error(f"TELEGRAM ALERT FAILED: {e}")
 
         return fill

@@ -1,4 +1,4 @@
-#risk/engine.py
+# risk/engine.py
 
 from collections import deque
 
@@ -8,15 +8,9 @@ from risk.position_sizing import RiskProfile
 from explainability.decision_trace import DecisionTrace
 from risk.grading import grade_setup
 
-# --------------------------------------------------
-# 🧠 PHASE-30 — TRUST STORE (READ-ONLY)
-# --------------------------------------------------
 from attribution.trust_store import StrategyRegimeTrustStore
 
 
-# --------------------------------------------------
-# 🧠 CONFIDENCE & GRADE CONTROLS
-# --------------------------------------------------
 GRADE_CONFIDENCE_FLOORS = {
     "A": 0.40,
     "B": 0.50,
@@ -36,12 +30,8 @@ MAX_ADJUSTMENT = 0.15
 
 LOSS_COOLDOWN_BARS = 5
 
-# --------------------------------------------------
-# 🛑 HARD SAFETY LIMITS
-# --------------------------------------------------
 MAX_DAILY_LOSS_PCT = 0.03
 MAX_CONSECUTIVE_LOSSES = 3
-# --------------------------------------------------
 
 
 class RiskEngine:
@@ -51,7 +41,6 @@ class RiskEngine:
         risk_per_trade=0.01,
         is_replay: bool = False,
     ):
-        # 🔥 MODE AWARENESS
         self.is_replay = is_replay
 
         self.risk_profile = RiskProfile(
@@ -69,19 +58,15 @@ class RiskEngine:
 
         self.recent_results = deque(maxlen=5)
 
-        # 🔐 SAFETY STATE
         self.daily_pnl = 0.0
         self.consecutive_losses = 0
         self.system_paused = False
 
-        # --------------------------------------------------
-        # 🧠 TRUST STORE — HARD MODE SEPARATION
-        # --------------------------------------------------
         mode = "REPLAY" if is_replay else "LIVE"
         self.trust_store = StrategyRegimeTrustStore.load(mode=mode)
 
     # --------------------------------------------------
-    # 🛑 SAFETY SNAPSHOT
+    # SAFETY SNAPSHOT
     # --------------------------------------------------
     def safety_snapshot(self):
         return {
@@ -105,7 +90,7 @@ class RiskEngine:
         return True, None
 
     # --------------------------------------------------
-    # 🧠 CORE EVALUATION
+    # CORE EVALUATION
     # --------------------------------------------------
     def evaluate(self, decision: dict, account_state=None) -> dict:
         trace = DecisionTrace()
@@ -136,7 +121,7 @@ class RiskEngine:
         confidence = raw_conf
 
         # --------------------------------------------------
-        # 🧠 PHASE-32 — TRUST-WEIGHTED CONFIDENCE
+        # TRUST-WEIGHTED CONFIDENCE
         # --------------------------------------------------
         if (
             hasattr(self, "trust_store")
@@ -154,12 +139,11 @@ class RiskEngine:
                 elif trust > 0.55:
                     confidence *= 1.10
 
-                # Hard safety clamps
                 confidence = max(0.05, min(confidence, 0.95))
                 decision["confidence"] = round(confidence, 4)
 
         # --------------------------------------------------
-        # 🎓 GRADE SCALING (EXISTING LOGIC)
+        # GRADE SCALING
         # --------------------------------------------------
         confidence = min(
             confidence * GRADE_CONFIDENCE_MULTIPLIER.get(grade, 1.0),
@@ -189,13 +173,16 @@ class RiskEngine:
             "safety": self.safety_snapshot(),
         })
 
+        # ✅ TRADE CONSTRUCTION
+        decision = self._construct_trade(decision)
+
         self.last_approved_confidence = confidence
         self.last_approved_bar = decision.get("bar_index")
 
         return decision
 
     # --------------------------------------------------
-    # 🔄 UPDATE AFTER TRADE
+    # UPDATE AFTER TRADE
     # --------------------------------------------------
     def update_after_trade(self, pnl: float):
         self.daily_pnl += pnl
@@ -204,3 +191,54 @@ class RiskEngine:
             self.consecutive_losses += 1
         else:
             self.consecutive_losses = 0
+
+    # --------------------------------------------------
+    # TRADE CONSTRUCTION (PHASE-TRADE-1)
+    # --------------------------------------------------
+    def _construct_trade(self, decision: dict) -> dict:
+        """
+        Builds SL / TP / position sizing
+        Fixed 1% risk, 1:2 RR model
+        """
+
+        entry = float(decision.get("price", 0))
+        signal = decision.get("signal")
+
+        if entry <= 0 or signal not in ["BUY", "SELL"]:
+            return decision
+
+        account_balance = self.risk_profile.account_balance
+        risk_pct = self.risk_profile.risk_per_trade
+
+        risk_amount = account_balance * risk_pct
+
+        stop_distance_pct = 0.01
+
+        if signal == "BUY":
+            stop_loss = entry * (1 - stop_distance_pct)
+            take_profit = entry * (1 + (stop_distance_pct * 2))
+
+        elif signal == "SELL":
+            stop_loss = entry * (1 + stop_distance_pct)
+            take_profit = entry * (1 - (stop_distance_pct * 2))
+
+        else:
+            return decision
+
+        risk_per_unit = abs(entry - stop_loss)
+        if risk_per_unit == 0:
+            return decision
+
+        position_size_units = risk_amount / risk_per_unit
+        position_size_usd = position_size_units * entry
+
+        decision.update({
+            "entry_price": round(entry, 6),
+            "stop_loss": round(stop_loss, 6),
+            "take_profit": round(take_profit, 6),
+            "risk_amount_usd": round(risk_amount, 2),
+            "position_size_usd": round(position_size_usd, 2),
+            "rr_ratio": 2.0,
+        })
+
+        return decision

@@ -1,36 +1,21 @@
-from pathlib import Path
-import json
 import streamlit as st
 import pandas as pd
 
-CONFIDENCE_FILE = Path("telemetry/confidence_scores.json")
-EMA_FILE = Path("telemetry/confidence_ema.json")
-
-
-def load_confidence_trend_payload():
-    if not CONFIDENCE_FILE.exists():
-        return None
-
-    try:
-        return json.loads(CONFIDENCE_FILE.read_text())
-    except Exception:
-        return None
+from loaders.telemetry_loader import load_telemetry
 
 
 def render_confidence_trend():
     st.subheader("📈 Confidence Trend (Read-Only)")
 
-    payload = load_confidence_trend_payload()
+    telemetry_status = load_telemetry()
 
-    # ❌ Never assume telemetry exists
-    if not payload or "confidence" not in payload:
-        st.info("No confidence samples recorded yet.")
+    if not telemetry_status["ok"]:
+        st.info("Telemetry not healthy — confidence unavailable.")
         return
 
-    samples = payload["confidence"]
+    telemetry = telemetry_status["telemetry"]
+    samples = telemetry.get("confidence", [])
 
-    # ❌ Never assume list length > 0
-    # ❌ Never plot dicts
     if not isinstance(samples, list) or len(samples) == 0:
         st.info("No confidence samples recorded yet.")
         return
@@ -48,13 +33,4 @@ def render_confidence_trend():
         width="stretch",
     )
 
-    # ---------------- EMA Overlay ----------------
-    if EMA_FILE.exists():
-        try:
-            ema_payload = json.loads(EMA_FILE.read_text())
-            ema_value = ema_payload.get("confidence_ema")
-
-            if ema_value is not None:
-                st.caption(f"EMA Confidence: **{round(float(ema_value), 3)}**")
-        except Exception:
-            pass
+    st.caption(f"Samples: {len(samples)} | Latest: {round(samples[-1], 3)}")

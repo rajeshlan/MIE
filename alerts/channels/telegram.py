@@ -15,8 +15,10 @@ class TelegramChannel:
 
         self.api_url = f"https://api.telegram.org/bot{self.token}/sendMessage"
 
+    # --------------------------------------------------
+    # 📣 SEND MESSAGE
+    # --------------------------------------------------
     def send(self, payload: dict):
-        from alerts.formatters.execution_intent import format_execution_intent
 
         SEVERITY_EMOJI = {
             "INFO": "ℹ️",
@@ -25,23 +27,37 @@ class TelegramChannel:
             "URGENT": "🔥",
         }
 
+        # --------------------------------------------------
+        # FORMAT MESSAGE
+        # --------------------------------------------------
         text = format_execution_intent(payload)
         if not text:
-            return  # Invalid / suppressed alert
+            return  # Suppressed / invalid alert
 
-        severity = payload.get("severity")
+        # --------------------------------------------------
+        # SEVERITY HANDLING (payload-driven)
+        # --------------------------------------------------
+        severity = payload.get("severity", "INFO")
         emoji = SEVERITY_EMOJI.get(severity, "")
 
-        text = f"{emoji} {severity}\n\n{text}"
+        header = f"{emoji} {severity}".strip()
+        final_text = f"{header}\n\n{text}"
 
-        response = requests.post(
-            self.api_url,
-            json={
-                "chat_id": self.chat_id,
-                "text": text,
-                "disable_web_page_preview": True,
-            },
-            timeout=10,
-        )
+        # --------------------------------------------------
+        # SEND TO TELEGRAM
+        # --------------------------------------------------
+        try:
+            response = requests.post(
+                self.api_url,
+                json={
+                    "chat_id": self.chat_id,
+                    "text": final_text,
+                    "disable_web_page_preview": True,
+                },
+                timeout=10,
+            )
 
-        print("📨 TELEGRAM:", response.status_code)
+            print("📨 TELEGRAM:", response.status_code)
+
+        except Exception as e:
+            print("❌ TELEGRAM SEND FAILED:", e)

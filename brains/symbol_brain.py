@@ -59,7 +59,10 @@ class SymbolBrain:
             limit=limit,
         )
 
-        # 🔒 REQUIRED HARD GUARD (VERY IMPORTANT)
+        # 🧪 DEBUG PROBE
+        #print(f"DEBUG {self.symbol} → df={None if df is None else len(df)}")
+
+        # 🔒 REQUIRED HARD GUARD
         if df is None:
             return None
 
@@ -69,9 +72,6 @@ class SymbolBrain:
         # ==================================================
         # PHASE-99 — WS ↔ REPLAY VALIDATION (SHADOW)
         # ==================================================
-        # Does NOT break replay
-        # Does NOT assume WS exists
-        # Safely blocks intelligence
         if self.data_provider.live and hasattr(self, "ws_buffer"):
             ws_candles = [
                 Candle(

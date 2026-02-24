@@ -29,13 +29,11 @@ class ContextBuilder:
         self.provider = data_provider
         self.storage = data_storage
 
+    # --------------------------------------------------
+    # 🔌 Provider Adapter Layer
+    # --------------------------------------------------
     def _load_ohlcv(self, *, symbol: str, timeframe: str, bars: int):
-        """
-        Provider adapter layer.
-        DO NOT hardcode provider internals elsewhere.
-        """
 
-        # Most common names — check safely
         if hasattr(self.provider, "get_ohlcv"):
             return self.provider.get_ohlcv(
                 symbol=symbol,
@@ -69,7 +67,11 @@ class ContextBuilder:
             "(expected one of: get_ohlcv, get_klines, fetch_ohlcv, load_history)"
         )
 
+    # --------------------------------------------------
+    # 🧠 Build Market Context
+    # --------------------------------------------------
     def build(self, *, symbol: str, timeframe: str, bars: int):
+
         # --------------------------------------------------
         # 1️⃣ Load candles via adapter
         # --------------------------------------------------
@@ -79,8 +81,17 @@ class ContextBuilder:
             bars=bars,
         )
 
-        if df is None or len(df) == 0:
+        # 🔥 STEP — Fetch failed
+        if df is None:
+            print(f"[CONTEXT] {symbol} {timeframe} | fetch returned None")
             return None
+
+        if len(df) == 0:
+            print(f"[CONTEXT] {symbol} {timeframe} | empty dataframe")
+            return None
+
+        # 🔥 STEP — Fetch success
+        print(f"[CONTEXT] {symbol} {timeframe} | df_len={len(df)}")
 
         # --------------------------------------------------
         # 2️⃣ Persist snapshot (optional)
