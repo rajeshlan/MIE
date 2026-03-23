@@ -6,7 +6,19 @@
     "RSI_RANGE:RANGING": 0.5,
     "FORCE_TEST:TRENDING": 0.5,
     "FORCE_TEST:RANGING": 0.5,
-    "FORCE_TEST:DEAD": 0.5
+    "FORCE_TEST:DEAD": 0.5,
+    "SMA_MACD": {
+      "UNKNOWN": {
+        "samples": 47,
+        "wins": 9,
+        "trust": 0.5957
+      },
+      "TRENDING": {
+        "samples": 15,
+        "wins": 10,
+        "trust": 0.8333
+      }
+    }
   },
   "shadow_stats": {
     "consecutive_wins": 0

@@ -73,6 +73,14 @@ class DecisionJournal:
                 "block_reason": decision.get("block_reason"),
                 "risk_allowed": decision.get("risk_allowed"),
                 "final_action": decision.get("final_action"),
+                "reason": decision.get("reason"),
+                "flow_score": decision.get("flow_score"),
+                "ict_mss": decision.get("ict_mss"),
+                "lifecycle_state": decision.get("lifecycle_state"),
+                "entry": decision.get("entry"),
+                "stop": decision.get("stop"),
+                "target": decision.get("target"),
+                "leverage": decision.get("leverage"),
             }
 
             entries.append(entry)

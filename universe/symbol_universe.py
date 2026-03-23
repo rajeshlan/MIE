@@ -1,4 +1,6 @@
 # universe/symbol_universe.py
+# ⚠️ DEPRECATED: Use ranking.symbol_universe.SymbolUniverse (provider-based) instead.
+# This static variant is kept for backward compatibility only.
 
 from typing import List, Tuple
 

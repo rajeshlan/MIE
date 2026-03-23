@@ -11,6 +11,27 @@ class TradeStateMachine:
 
     def __init__(self):
         self.memory = SignalMemory()
+        self.transition_log = []
+
+    _allowed = {
+        TradeState.WAITING: {TradeState.VALIDATING},
+        TradeState.VALIDATING: {TradeState.APPROVED, TradeState.BLOCKED, TradeState.SKIPPED},
+        TradeState.APPROVED: {TradeState.EXECUTED, TradeState.SKIPPED},
+        TradeState.EXECUTED: {TradeState.ACTIVE, TradeState.SKIPPED},
+        TradeState.ACTIVE: {TradeState.EXITED},
+    }
+
+    def transition(self, from_state: TradeState, to_state: TradeState, reason: str = "") -> tuple[bool, str]:
+        allowed_targets = self._allowed.get(from_state, set())
+        if to_state not in allowed_targets:
+            msg = f"INVALID_TRANSITION:{from_state.name}->{to_state.name}"
+            self.transition_log.append({"ok": False, "event": msg, "reason": reason})
+            return False, msg
+        self.memory.last_state = to_state
+        self.transition_log.append(
+            {"ok": True, "event": f"{from_state.name}->{to_state.name}", "reason": reason}
+        )
+        return True, "OK"
 
     def process_verdict(self, verdict: Verdict) -> TradeState:
         """

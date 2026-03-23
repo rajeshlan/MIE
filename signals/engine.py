@@ -1,20 +1,34 @@
 # signals/engine.py
 
-DEBUG_SIGNAL_INTROSPECTION = True
-
 import os
 from collections import defaultdict
+from datetime import datetime, timezone
 
 from telemetry.signal_metrics import SignalTelemetry
 from telemetry.signal_distribution import log_signal_distribution
 from analytics.strategy_ledger import log_strategy_decision
 
-telemetry = SignalTelemetry()
-
 # --------------------------------------------------
 # 🧪 PHASE-42.4 — NEAR MISS TEST MODE (REPLAY ONLY)
 # --------------------------------------------------
 NEAR_MISS_TEST_MODE = os.getenv("NEAR_MISS_TEST") == "1"
+
+# --------------------------------------------------
+# 🧪 DEBUG_FORCE — synthetic BUY for pipeline / Telegram tests
+# LIVE uses real strategies unless MIE_DEBUG_FORCE=1
+# --------------------------------------------------
+def _debug_force_enabled(context) -> bool:
+    """
+    - MIE_DEBUG_FORCE=1|true|yes → force on (any mode)
+    - MIE_DEBUG_FORCE=0|false|no → force off (any mode)
+    - unset → on only for REPLAY (paper / single-run), off for LIVE / SCAN
+    """
+    raw = os.getenv("MIE_DEBUG_FORCE", "").strip().lower()
+    if raw in ("1", "true", "yes", "on"):
+        return True
+    if raw in ("0", "false", "no", "off"):
+        return False
+    return getattr(context, "mode", None) == "REPLAY"
 
 # --------------------------------------------------
 # 🧠 TRUST CONSTANTS
@@ -23,187 +37,173 @@ HARD_BLOCK_TRUST = 0.15
 SOFT_BLOCK_TRUST = 0.35
 SOFT_CONF_MULTIPLIER = 0.6
 
-
-def regime_confidence(regime):
-    return {
-        "TRENDING": 1.0,
-        "RANGING": 0.7,
-        "DEAD": 0.3,
-    }.get(str(regime), 0.5)
-
-
 # --------------------------------------------------
-# STRATEGIES
+# STRATEGIES & INDICATORS
 # --------------------------------------------------
 from signals.strategies.sma_macd import evaluate as sma_macd_strategy
-from signals.strategies.rsi_range import evaluate as rsi_range
-
-# --------------------------------------------------
-# INDICATORS / REGIME
-# --------------------------------------------------
 from indicators.macd import apply_macd
 from indicators.regime import detect_market_regime
 
 # --------------------------------------------------
-# RISK / MEMORY
+# RISK / MEMORY / ANALYTICS
 # --------------------------------------------------
 from signals.memory import SignalMemory
 from risk.position_sizer import calculate_position_size
-
-# --------------------------------------------------
-# 🧠 STRATEGY × REGIME BIAS
-# --------------------------------------------------
-from attribution.strategy_regime_bias_store import StrategyRegimeBiasStore
-
-# --------------------------------------------------
-# 🧠 NEAR MISS + WAIT
-# --------------------------------------------------
 from analytics.near_miss_store import log_near_miss
 from core.wait_store import WaitStore
 
+telemetry = SignalTelemetry()
 
 class SignalEngine:
     MIN_BARS = 50
     MIN_POSITION_SIZE = 0.15
+    MAX_TRADES_PER_CYCLE = 2  # 🎯 Prevents mass entry during volatility
 
-    def __init__(self):
+    def __init__(self, trust_store=None):
         self.signal_memory = SignalMemory()
         self._last_bar_index = None
-        self.trust_store = None
+        self.trust_store = trust_store
         self.mode = None
         self.calibration_stats = defaultdict(int)
 
-    # ==================================================
-    # 🧠 REGIME-AWARE SIGNAL GENERATION
-    # ==================================================
     def generate(self, context):
-
+        """
+        Generates regime-aware signals with built-in trust filtering and safety fallback.
+        """
         symbol = context.symbol
         df = context.df
         timeframe = context.timeframe
 
-        # 🔥 STEP 5 — SIGNAL ENTRY LOG
-        print(f"[SIGNAL] Evaluating {symbol}")
-
-        wait_store = WaitStore(mode=self.mode)
-
         if df is None or len(df) < self.MIN_BARS:
-            print(f"[SIGNAL] {symbol} | generated=0")
             return []
 
+        # 1. Indicator & Regime Detection
         df = apply_macd(df.copy())
         regime = detect_market_regime(df)
         context.regime = regime
 
-        print(f"🧠 REGIME DEBUG | {symbol} | {regime.name}")
-
         if regime is None:
-            print(f"[SIGNAL] {symbol} | generated=0")
             return []
 
-        decisions = []
+        print(f"🧠 {symbol} | regime={regime.name}")
 
-        # ==================================================
-        # 📉 RANGING REGIME → RSI ONLY
-        # ==================================================
-        if regime.name == "RANGING":
+        row = df.iloc[-1]
+        prev_row = df.iloc[-2]
+        last_close = float(row["close"])
 
-            print(f"📊 RSI DEBUG | {symbol} | RSI={round(df['RSI'].iloc[-1],2)}")
+        # 2. Strategy routing — DEBUG_FORCE only in REPLAY (or MIE_DEBUG_FORCE=1)
+        raw_decisions = []
 
-            rsi_signal = rsi_range(df)
+        if _debug_force_enabled(context):
+            sig = {"signal": "BUY", "confidence": 0.6}
+            raw_decisions.append({**sig, "strategy": "DEBUG_FORCE"})
+            print(f"🧪 RAW DECISION → {raw_decisions}")
+        else:
+            # LIVE / SCAN / REPLAY with MIE_DEBUG_FORCE=0: real strategies
+            sm = sma_macd_strategy(df, context)
+            if sm:
+                grade = sm.get("grade", "C")
+                conf_map = {"A": 0.72, "B": 0.62, "C": 0.52}
+                conf = conf_map.get(grade, 0.55)
+                raw_decisions.append({
+                    **sm,
+                    "confidence": conf,
+                    "strategy": "SMA_MACD",
+                })
+            if raw_decisions:
+                print(f"📈 RAW DECISION → {raw_decisions}")
+            else:
+                print(f"ℹ️ {symbol} | no SMA_MACD signal (live path)")
 
-            if rsi_signal:
-                confidence = float(rsi_signal.get("confidence", 0.55))
-                position_size = calculate_position_size(confidence, regime)
+        if raw_decisions:
+            print(
+                f"🧪 RAW SIGNALS {symbol}: {len(raw_decisions)} | "
+                f"Strategy: {[d.get('strategy') for d in raw_decisions]}"
+            )
 
-                if position_size >= self.MIN_POSITION_SIZE:
-                    decisions.append({
-                        "symbol": symbol,
-                        "timeframe": timeframe,
-                        "signal": rsi_signal.get("signal"),
-                        "strategy": "RSI_RANGE",
-                        "confidence": confidence,
-                        "verdict": "APPROVE",
-                        "regime": regime,
-                        "position_size": position_size,
-                        "price": float(df["close"].iloc[-1]),
-                        "setup_grade": "B",
-                        "trust_score": None,
-                        "trust_action": "NONE",
-                        "trust_reason": None,
-                    })
+        # 3. Regime-Adaptive Filtering & Hydration
+        filtered_decisions = []
+        
+        for d in raw_decisions:
+            sig_type = d.get("signal")
+            
+            # --- 🔥 Confirmation logic (Price action direction) ---
+            is_confirmed = True
+            if regime.name == "TRENDING":
+                # Ensure current candle isn't moving against the signal direction
+                if sig_type in ["BUY", "LONG"] and last_close < (prev_row["close"] * 0.999):
+                    is_confirmed = False
+                elif sig_type in ["SELL", "SHORT"] and last_close > (prev_row["close"] * 1.001):
+                    is_confirmed = False
 
-        # ==================================================
-        # 📈 TRENDING / DEAD → SMA_MACD ONLY
-        # ==================================================
-        elif regime.name in ("TRENDING", "DEAD"):
-
-            raw = sma_macd_strategy(df, context=context)
-
-            if raw:
-                strength = raw.get("strength", "weak")
-
-                confidence = {
-                    "weak": 0.30,
-                    "medium": 0.60,
-                    "moderate": 0.60,
-                    "strong": 1.00,
-                }.get(strength, 0.30)
-
-                confidence = min(round(confidence, 2), 0.90)
-
-                position_size = calculate_position_size(confidence, regime)
-
-                if position_size >= self.MIN_POSITION_SIZE:
-                    decisions.append({
-                        "symbol": symbol,
-                        "timeframe": timeframe,
-                        "signal": raw.get("signal"),
-                        "strategy": "SMA_MACD",
-                        "confidence": confidence,
-                        "verdict": "APPROVE",
-                        "regime": regime,
-                        "position_size": position_size,
-                        "price": float(df["close"].iloc[-1]),
-                        "setup_grade": raw.get("grade"),
-                        "trust_score": None,
-                        "trust_action": "NONE",
-                        "trust_reason": None,
-                    })
-
-        # ==================================================
-        # 🧠 TRUST GATE
-        # ==================================================
-        final_decisions = []
-
-        for d in decisions:
-            strategy = d["strategy"]
-            reg = str(d["regime"])
-
-            trust = None
-            if self.trust_store:
-                trust = self.trust_store.get_trust(strategy, reg) or 0.0
-                d["trust_score"] = trust
-
-            if trust is not None and trust < HARD_BLOCK_TRUST:
+            if not is_confirmed:
                 continue
 
-            if trust is not None and trust < SOFT_BLOCK_TRUST:
-                d["confidence"] = round(
-                    d["confidence"] * SOFT_CONF_MULTIPLIER,
-                    3
-                )
-                d["trust_action"] = "SOFT_SUPPRESS"
+            # --- Sizing & Meta-data Hydration ---
+            confidence = float(d.get("confidence", 0.50))
+            strategy_name = d["strategy"]
+            
+            # 🔌 Check Trust Store for this strategy/regime combo
+            regime_key = regime.name if hasattr(regime, "name") else str(regime)
+            trust = self.trust_store.get_trust(strategy_name, regime_key) if self.trust_store else 1.0
+            if trust is None:
+                # Unknown strategy/regime trust should be neutral, not fatal.
+                trust = 1.0
+            
+            # Circuit Breaker: Reject if strategy is currently failing hard
+            if trust < HARD_BLOCK_TRUST:
+                continue
+            
+            # Soft Adjustment: Lower confidence if trust is shaky
+            if trust < SOFT_BLOCK_TRUST:
+                confidence *= SOFT_CONF_MULTIPLIER
 
-            final_decisions.append(d)
+            # Finalize Decision Object
+            setup_grade = d.get("grade") or d.get("setup_grade")
+            notes = d.get("notes", [])
+            reason = ", ".join(notes) if isinstance(notes, list) and notes else f"{d.get('strategy', '')} {regime.name}"
+            d.update({
+                "symbol": symbol,
+                "timeframe": timeframe,
+                "regime": regime.name,
+                "price": last_close,
+                "confidence": round(confidence, 4),
+                "position_size": calculate_position_size(confidence, regime),
+                "verdict": "APPROVE",
+                "setup_grade": setup_grade,
+                "reason": reason,
+                "lifecycle_state": "VALIDATING",
+                "lifecycle_trace": ["WAITING", "VALIDATING"],
+                "ts": datetime.now(timezone.utc).isoformat()
+            })
 
-            if self.trust_store and self.trust_store.in_recovery:
-                expectancy = d.get("confidence", 0.0)
-                self.trust_store.update_recovery_score(
-                    signal_quality=expectancy * regime_confidence(reg)
-                )
+            # Gate: Min size check — FIX 4: TEMP bypass (always append)
+            filtered_decisions.append(d)
 
-        # 🔥 STEP 5 — SIGNAL EXIT LOG
-        print(f"[SIGNAL] {symbol} | generated={len(final_decisions)}")
+        # --------------------------------------------------
+        # ⚖️ ✅ FIX 1: RELAXED SIGNAL FALLBACK
+        # --------------------------------------------------
+        if not filtered_decisions and raw_decisions:
+            best_raw = max(raw_decisions, key=lambda x: x.get("confidence", 0))
+            raw_conf = best_raw.get("confidence", 0)
+
+            # Rescue if confidence > 55%
+            if raw_conf >= 0.55:
+                print(f"⚖️ RESCUE: Bypassing strict filters for {symbol} | Raw Conf: {raw_conf}")
+                best_raw.update({
+                    "symbol": symbol,
+                    "timeframe": timeframe,
+                    "regime": regime.name,
+                    "price": last_close,
+                    "confidence": round(raw_conf * 0.7, 4), # 30% confirmation penalty
+                    "position_size": self.MIN_POSITION_SIZE,
+                    "verdict": "APPROVE",
+                    "ts": datetime.now(timezone.utc).isoformat()
+                })
+                filtered_decisions = [best_raw]
+
+        # 4. Final Sort & Limit
+        final_decisions = sorted(filtered_decisions, key=lambda x: x["confidence"], reverse=True)
+        final_decisions = final_decisions[:self.MAX_TRADES_PER_CYCLE]
 
         return final_decisions

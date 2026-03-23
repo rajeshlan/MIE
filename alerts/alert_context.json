@@ -1,68 +1,188 @@
 {
   "SOLUSDT|5m|SMA_MACD|BUY": {
-    "timestamp": "2026-01-16T17:16:29.874155",
-    "entry": 141.65,
-    "rr": 2.0,
-    "confidence": 0.9
-  },
-  "BTCUSDT|5m|SMA_MACD|BUY": {
-    "timestamp": "2026-01-19T13:27:23.529606",
-    "entry": 92910.4,
-    "rr": 2.0,
-    "confidence": 0.9
-  },
-  "ETHUSDT|5m|SMA_MACD|BUY": {
-    "timestamp": "2026-01-19T13:27:24.357315",
-    "entry": 3213.9,
-    "rr": 2.0,
-    "confidence": 0.9
-  },
-  "SOLUSDT|5m|RSI_RANGE|SELL": {
-    "timestamp": "2026-02-24T11:05:22.359459",
-    "entry": 76.82,
+    "timestamp": "2026-03-16T14:49:08.526761",
+    "entry": 92.89,
     "rr": 1.5,
     "confidence": 0.6
   },
+  "BTCUSDT|5m|SMA_MACD|BUY": {
+    "timestamp": "2026-03-16T07:30:27.274230",
+    "entry": 73842.36,
+    "rr": 1.5,
+    "confidence": 0.6
+  },
+  "ETHUSDT|5m|SMA_MACD|BUY": {
+    "timestamp": "2026-03-16T09:15:27.423497",
+    "entry": 2246.6,
+    "rr": 1.5,
+    "confidence": 0.9
+  },
+  "SOLUSDT|5m|RSI_RANGE|SELL": {
+    "timestamp": "2026-03-20T16:25:40.877234+00:00",
+    "entry": null,
+    "rr": null,
+    "confidence": 0.6
+  },
   "ETHUSDT|5m|RSI_RANGE|SELL": {
-    "timestamp": "2026-01-16T06:41:24.115932",
-    "entry": 3311.72,
-    "rr": 2.0,
+    "timestamp": "2026-03-20T16:30:37.938410+00:00",
+    "entry": null,
+    "rr": null,
     "confidence": 0.6
   },
   "ETHUSDT|5m|RSI_RANGE|BUY": {
-    "timestamp": "2026-02-24T11:10:23.184884",
-    "entry": 1819.48,
+    "timestamp": "2026-03-16T08:35:24.522717",
+    "entry": 2248.17,
     "rr": 1.5,
     "confidence": 0.6
   },
   "BTCUSDT|5m|RSI_RANGE|BUY": {
-    "timestamp": "2026-01-21T07:46:31.799378",
-    "entry": 89163.3,
-    "rr": 2.0,
+    "timestamp": "2026-03-16T08:35:23.194133",
+    "entry": 73238.28,
+    "rr": 1.5,
     "confidence": 0.6
   },
   "SOLUSDT|5m|RSI_RANGE|BUY": {
-    "timestamp": "2026-02-24T10:10:26.169098",
-    "entry": 76.54,
+    "timestamp": "2026-03-16T09:05:23.621751",
+    "entry": 92.75,
     "rr": 1.5,
     "confidence": 0.6
   },
   "BTCUSDT|5m|RSI_RANGE|SELL": {
-    "timestamp": "2026-02-24T10:55:26.578534",
-    "entry": 63275.16,
-    "rr": 1.5,
+    "timestamp": "2026-03-20T16:15:39.874409+00:00",
+    "entry": null,
+    "rr": null,
     "confidence": 0.6
   },
   "BNBUSDT|5m|RSI_RANGE|BUY": {
-    "timestamp": "2026-02-24T10:15:22.104709",
-    "entry": 587.94,
-    "rr": 1.5,
-    "confidence": 0.7
+    "timestamp": "2026-03-20T11:45:17.446130+00:00",
+    "entry": null,
+    "rr": null,
+    "confidence": 0.6
   },
   "XRPUSDT|5m|RSI_RANGE|SELL": {
-    "timestamp": "2026-02-24T10:30:23.218634",
-    "entry": 1.33,
-    "rr": 1.5,
+    "timestamp": "2026-03-20T16:25:39.965170+00:00",
+    "entry": null,
+    "rr": null,
     "confidence": 0.7
+  },
+  "XRPUSDT|5m|SMA_MACD|BUY": {
+    "timestamp": "2026-03-13T16:30:29.060407",
+    "entry": 1.41,
+    "rr": 1.5,
+    "confidence": 0.6
+  },
+  "BNBUSDT|5m|SMA_MACD|BUY": {
+    "timestamp": "2026-03-13T16:35:26.638070",
+    "entry": 660.63,
+    "rr": 1.5,
+    "confidence": 0.6
+  },
+  "BNBUSDT|5m|RSI_RANGE|SELL": {
+    "timestamp": "2026-03-20T16:25:41.721876+00:00",
+    "entry": null,
+    "rr": null,
+    "confidence": 0.6
+  },
+  "XRPUSDT|5m|SMA_MACD|SELL": {
+    "timestamp": "2026-03-18T15:14:47.908837",
+    "entry": 1.4385,
+    "rr": 1.5,
+    "confidence": 0.5
+  },
+  "SOLUSDT|5m|SMA_MACD|SELL": {
+    "timestamp": "2026-03-18T15:14:49.609656",
+    "entry": 88.6511,
+    "rr": 1.5,
+    "confidence": 0.5
+  },
+  "ETHUSDT|5m|SMA_MACD|SELL": {
+    "timestamp": "2026-03-18T15:14:45.850997",
+    "entry": 2176.0622,
+    "rr": 1.5,
+    "confidence": 0.5
+  },
+  "BTCUSDT|5m|SMA_MACD|SELL": {
+    "timestamp": "2026-03-18T15:14:44.396567",
+    "entry": 70915.2652,
+    "rr": 1.5,
+    "confidence": 0.5
+  },
+  "BNBUSDT|5m|SMA_MACD|SELL": {
+    "timestamp": "2026-03-18T15:14:51.482319",
+    "entry": 644.8225,
+    "rr": 1.5,
+    "confidence": 0.5
+  },
+  "XRPUSDT|5m|RSI_RANGE|BUY": {
+    "timestamp": "2026-03-20T11:45:16.619674+00:00",
+    "entry": null,
+    "rr": null,
+    "confidence": 0.6
+  },
+  "XRPUSDT|5m|RSI_RANGE|N/A": {
+    "timestamp": "2026-03-21T17:40:45.086335+00:00",
+    "entry": 1.4392,
+    "rr": 1.5,
+    "confidence": 0.6
+  },
+  "BNBUSDT|5m|RSI_RANGE|N/A": {
+    "timestamp": "2026-03-20T09:33:08.801763+00:00",
+    "entry": 642.9213,
+    "rr": 1.5,
+    "confidence": 0.6
+  },
+  "BTCUSDT|5m|RSI_RANGE|N/A": {
+    "timestamp": "2026-03-21T14:45:44.246207+00:00",
+    "entry": 70862.8509,
+    "rr": 1.5,
+    "confidence": 0.6
+  },
+  "SOLUSDT|5m|SMA_MACD|N/A": {
+    "timestamp": "2026-03-23T10:40:31.728416+00:00",
+    "entry": 85.75,
+    "rr": 1.5,
+    "confidence": 0.72
+  },
+  "ETHUSDT|5m|SMA_MACD|N/A": {
+    "timestamp": "2026-03-23T11:01:32.239509+00:00",
+    "entry": 2050.93,
+    "rr": 1.5,
+    "confidence": 0.72
+  },
+  "BTCUSDT|5m|SMA_MACD|N/A": {
+    "timestamp": "2026-03-23T11:21:18.026551+00:00",
+    "entry": 70805.1,
+    "rr": 1.5,
+    "confidence": 0.72
+  },
+  "XRPUSDT|5m|SMA_MACD|N/A": {
+    "timestamp": "2026-03-23T11:02:31.070566+00:00",
+    "entry": 1.3745,
+    "rr": 1.5,
+    "confidence": 0.72
+  },
+  "BTCUSDT|5m|DEBUG_FORCE|N/A": {
+    "timestamp": "2026-03-23T11:13:37.799876+00:00",
+    "entry": 71345.8,
+    "rr": 1.5,
+    "confidence": 0.6
+  },
+  "ETHUSDT|5m|DEBUG_FORCE|N/A": {
+    "timestamp": "2026-03-23T11:13:38.834187+00:00",
+    "entry": 2192.55,
+    "rr": 1.5,
+    "confidence": 0.6
+  },
+  "XRPUSDT|5m|DEBUG_FORCE|N/A": {
+    "timestamp": "2026-03-23T11:13:40.672307+00:00",
+    "entry": 1.4407,
+    "rr": 1.5,
+    "confidence": 0.6
+  },
+  "BNBUSDT|5m|SMA_MACD|N/A": {
+    "timestamp": "2026-03-23T10:39:30.725855+00:00",
+    "entry": 624.9,
+    "rr": 1.5,
+    "confidence": 0.72
   }
 }

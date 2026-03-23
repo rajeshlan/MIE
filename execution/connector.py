@@ -24,17 +24,25 @@ class BybitExecutor:
     - Connectivity + auth validation on init
     """
 
-    def __init__(self):
+    def __init__(self, *, allow_connectivity: bool = False):
+        self.allow_connectivity = allow_connectivity
+        self.exchange = None
+        self._api_key = os.getenv("BYBIT_API_KEY")
+        self._api_secret = os.getenv("BYBIT_API_SECRET")
 
-        api_key = os.getenv("BYBIT_API_KEY")
-        api_secret = os.getenv("BYBIT_API_SECRET")
+        print("KEY:", mask_key(self._api_key))
 
-        print("KEY:", mask_key(api_key))
+        if not self.allow_connectivity:
+            print("🟡 BYBIT CONNECTOR IN SAFE MODE (no exchange connection)")
+            return
 
+        self._connect_and_validate()
+
+    def _connect_and_validate(self):
         self.exchange = ccxt.bybit(
             {
-                "apiKey": api_key.strip() if api_key else None,
-                "secret": api_secret.strip() if api_secret else None,
+                "apiKey": self._api_key.strip() if self._api_key else None,
+                "secret": self._api_secret.strip() if self._api_secret else None,
                 "enableRateLimit": True,
                 "options": {
                     "defaultType": "swap",
@@ -43,9 +51,7 @@ class BybitExecutor:
             }
         )
 
-        # 🔥 Explicit time sync (critical for futures)
         self.exchange.load_time_difference()
-
         print("🟢 BYBIT MAINNET CONNECTED")
 
         # --------------------------------------------------
@@ -68,10 +74,14 @@ class BybitExecutor:
         except Exception as e:
             print("❌ AUTH FAILED:", e)
 
-    # -----------------------------------
-    # 🔧 Set Leverage
-    # -----------------------------------
+    def _ensure_live_connectivity(self):
+        if self.exchange is None:
+            raise RuntimeError(
+                "LIVE CONNECTIVITY BLOCKED: connector started in safe mode"
+            )
+
     def set_leverage(self, symbol: str, leverage: int) -> None:
+        self._ensure_live_connectivity()
         try:
             self.exchange.set_leverage(leverage, symbol)
             print(f"⚙️ Leverage set to {leverage}x for {symbol}")
@@ -82,10 +92,12 @@ class BybitExecutor:
     # 🟢 MARKET BUY
     # -----------------------------------
     def buy(self, symbol: str, amount: float):
+        self._ensure_live_connectivity()
         return self.exchange.create_market_buy_order(symbol, amount)
 
     # -----------------------------------
     # 🔴 MARKET SELL
     # -----------------------------------
     def sell(self, symbol: str, amount: float):
+        self._ensure_live_connectivity()
         return self.exchange.create_market_sell_order(symbol, amount)

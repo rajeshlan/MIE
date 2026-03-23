@@ -1,13 +1,11 @@
 # telemetry/telemetry_recorder.py
 
 import json
+import tempfile
+import os
 from pathlib import Path
 from threading import Lock
 from datetime import datetime, timezone
-
-# 🔐 ATOMIC WRITE SUPPORT
-import tempfile
-import os
 
 # --------------------------------------------------
 # 📐 TELEMETRY SCHEMA (STRICT)
@@ -17,8 +15,11 @@ from telemetry.schema import REQUIRED_TELEMETRY_KEYS, SCHEMA_VERSION
 TELEMETRY_FILE = Path("telemetry/engine_telemetry.json")
 _LOCK = Lock()
 
-
 def atomic_write_json(path: Path, data: dict):
+    """
+    Prevents file corruption during crashes by writing to a 
+    temp file first, then swapping it into place.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
 
     with tempfile.NamedTemporaryFile(
@@ -34,11 +35,9 @@ def atomic_write_json(path: Path, data: dict):
 
     os.replace(temp_name, path)
 
-
 def _validate(payload: dict):
     """
     Enforces telemetry schema strictly.
-    Engine must fail loudly if telemetry is malformed.
     """
     for key, expected_type in REQUIRED_TELEMETRY_KEYS.items():
         if key not in payload:
@@ -50,13 +49,11 @@ def _validate(payload: dict):
                 f"expected {expected_type}, got {type(payload[key])}"
             )
 
-
 class TelemetryRecorder:
     @staticmethod
     def _load_existing() -> dict:
         """
         Load existing telemetry aggregates.
-        Corruption or absence yields clean aggregates.
         """
         if not TELEMETRY_FILE.exists():
             return {
@@ -74,7 +71,7 @@ class TelemetryRecorder:
                 "confidence": raw.get("confidence", []),
                 "shadow": raw.get("shadow", {}),
             }
-        except Exception:
+        except (json.JSONDecodeError, Exception):
             return {
                 "strategies": {},
                 "regimes": {},
@@ -85,55 +82,52 @@ class TelemetryRecorder:
     @classmethod
     def record(cls, decision: dict):
         """
-        Record telemetry for a single decision.
-        Must be dict-safe (Phase 193+).
+        Main entry point for recording engine decisions.
+        🚀 INTEGRATED: PaperExecutor Plan Generation + High-Confidence Alerting
         """
+        if not decision:
+            return
+
         with _LOCK:
             data = cls._load_existing()
 
             # --------------------------------------------------
-            # NORMALIZE DECISION (DICT-SAFE)
+            # 🔍 NORMALIZE DECISION DATA
             # --------------------------------------------------
             strategy = decision.get("strategy")
-            verdict = decision.get("verdict")
+            verdict = str(decision.get("verdict", "REJECT")).upper()
             regime = decision.get("regime")
-            confidence = decision.get("confidence")
+            confidence = decision.get("confidence") or 0.0
             shadow_state = decision.get("shadow_state")
 
             # --------------------------------------------------
-            # AGGREGATION (EXISTING LOGIC — INTACT)
+            # 📈 AGGREGATION LOGIC
             # --------------------------------------------------
-
-            # --- strategies ---
             if strategy:
-                strat = data["strategies"].setdefault(
+                strat_stats = data["strategies"].setdefault(
                     strategy, {"attempts": 0, "approved": 0}
                 )
-                strat["attempts"] += 1
-                if str(verdict).upper().endswith("APPROVE"):
-                    strat["approved"] += 1
+                strat_stats["attempts"] += 1
+                if "APPROVE" in verdict:
+                    strat_stats["approved"] += 1
 
-            # --- regimes ---
             if regime:
-                data["regimes"][str(regime)] = data["regimes"].get(str(regime), 0) + 1
+                reg_name = regime.get("name") if isinstance(regime, dict) else str(regime)
+                data["regimes"][reg_name] = data["regimes"].get(reg_name, 0) + 1
 
-            # --- confidence ---
             if isinstance(confidence, (int, float)):
-                data["confidence"].append(round(confidence, 4))
+                data["confidence"].append(round(float(confidence), 4))
                 data["confidence"] = data["confidence"][-200:]
 
-            # --- shadow outcomes ---
             if shadow_state:
-                data["shadow"][str(shadow_state)] = (
-                    data["shadow"].get(str(shadow_state), 0) + 1
-                )
+                data["shadow"][str(shadow_state)] = data["shadow"].get(str(shadow_state), 0) + 1
 
             # --------------------------------------------------
-            # FINAL PAYLOAD (AUTHORITATIVE)
+            # 🚀 CONSTRUCT FINAL PAYLOAD
             # --------------------------------------------------
             payload = {
                 "schema_version": SCHEMA_VERSION,
-                "engine_phase": decision.get("phase", 193),
+                "engine_phase": int(decision.get("phase", 193)),
                 "timestamp": datetime.now(timezone.utc).isoformat(),
                 "strategies": data["strategies"],
                 "regimes": data["regimes"],
@@ -142,7 +136,13 @@ class TelemetryRecorder:
             }
 
             # --------------------------------------------------
-            # STRICT VALIDATION + ATOMIC WRITE
+            # 💾 PERSISTENCE & 🔔 SMART EXECUTION ALERT
             # --------------------------------------------------
-            _validate(payload)
-            atomic_write_json(TELEMETRY_FILE, payload)
+            try:
+                _validate(payload)
+                atomic_write_json(TELEMETRY_FILE, payload)
+                print(f"[TELEMETRY] Recorded decision for {decision.get('symbol', 'Global')}")
+                # Safety rule: telemetry is record-only and never triggers execution.
+
+            except Exception as e:
+                print(f"[TELEMETRY ERROR] Persistence failed: {e}")

@@ -276,6 +276,46 @@ class StrategyRegimeTrustStore:
         return True
 
     # ==================================================
+    # TRUST MUTATION (REQUIRED BY TRUST_UPDATER)
+    # ==================================================
+    def update_trust(
+        self,
+        strategy: str,
+        regime: str,
+        trust: float,
+        expectancy=None,
+        trades=None,
+        *,
+        mode: str | None = None,
+    ):
+        """Update trust for strategy+regime. Creates entry if missing."""
+        self.store.setdefault(strategy, {})
+        entry = self.store[strategy].get(regime, {"samples": 0, "wins": 0, "trust": 0.5})
+        entry["trust"] = round(trust, 4)
+        if trades is not None:
+            entry["samples"] = trades
+        if expectancy is not None:
+            entry["expectancy"] = expectancy
+        self.store[strategy][regime] = entry
+        if mode:
+            self.save(mode)
+
+    def record_outcome(self, strategy: str, regime: str, pnl: float, *, mode: str = "REPLAY"):
+        """Record a closed trade outcome and update trust (for paper/live)."""
+        self.store.setdefault(strategy, {})
+        entry = self.store[strategy].get(
+            regime, {"samples": 0, "wins": 0, "trust": 0.5}
+        )
+        entry["samples"] = entry.get("samples", 0) + 1
+        if pnl > 0:
+            entry["wins"] = entry.get("wins", 0) + 1
+        # Simple trust: win rate with smoothing
+        w, s = entry.get("wins", 0), entry.get("samples", 0)
+        entry["trust"] = round(0.5 + 0.5 * (w / s) if s else 0.5, 4)
+        self.store[strategy][regime] = entry
+        self.save(mode)
+
+    # ==================================================
     # TRUST ACCESSOR (REQUIRED BY EXECUTION)
     # ==================================================
     def get_trust(self, strategy: str, regime: str) -> float | None:

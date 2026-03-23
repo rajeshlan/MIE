@@ -1,7 +1,9 @@
 # dashboard/sections/symbol_table.py
 
+import pandas as pd
 import streamlit as st
 from loaders.symbols_loader import load_symbols
+from utils.dataframe_display import arrow_safe_dataframe
 
 
 def render_symbol_table():
@@ -24,7 +26,7 @@ def render_symbol_table():
     )
 
     st.dataframe(
-        rows,
+        arrow_safe_dataframe(pd.DataFrame(rows)),
         width="stretch",
         hide_index=True,
     )

@@ -1,3 +1,5 @@
+# main.py
+
 import sys
 import os
 import json
@@ -12,8 +14,6 @@ load_dotenv()
 from core.engine_logger import setup_engine_logger
 engine_logger = setup_engine_logger()
 
-engine_logger.warning("ABSOLUTE FILE WRITE TEST")
-
 # ================= LIVE LOOP =================
 from runtime.live_loop import LiveExecutionLoop
 
@@ -24,11 +24,15 @@ from execution.connector import BybitExecutor
 from execution.live_executor import LiveExecutor
 from execution.intent_builder import build_execution_intent
 from execution.execution_freeze import ExecutionContext
+from execution.policy import resolve_runtime_policy
 from execution.trade_constructor import build_futures_trade_from_atr
-from execution.trade_lifecycle_engine import TradeLifecycleEngine  # ✅ ADDED
+from execution.trade_lifecycle_engine import TradeLifecycleEngine
+from execution.trade_exit_engine import TradeExitEngine
+from execution.state.paper_trade_store import PaperTradeStore  # ✅ Access state maintenance
 
 # ================= RANKING =================
 from ranking.symbol_universe import SymbolUniverse
+from ranking.opportunity_ranker import OpportunityRanker
 
 # ================= TELEMETRY =================
 from telemetry.engine_heartbeat import write_heartbeat
@@ -38,6 +42,7 @@ from telemetry.decision_journal import DecisionJournal
 # ================= DATA =================
 from data.provider import MarketDataProvider
 from data.storage import MarketDataStorage
+from analytics.equity_curve_engine import load_equity
 
 # ================= SIGNAL / RISK =================
 from signals.engine import SignalEngine
@@ -48,20 +53,39 @@ from risk.gate import evaluate_risk
 from core.pipeline import IntelligencePipeline
 from core.decision_normalizer import normalize_decision
 from core.approval_gate import evaluate as approval_gate
+from signals.scoring.flowpulse import FlowPulseEngine
+from signals.ict.engine import evaluate_ict_context
 
 # ================= BRAIN =================
 from brains.brain_manager import BrainManager
 
-
 GLOBAL_WS_FEED = None
-
 PHASE = 194
 FAST_INTERVAL = 60
 SCAN_SNAPSHOT_FILE = Path("telemetry/scan_snapshot.json")
 
+def _select_diverse_candidates(ranked_candidates: list[dict], max_total: int = 5) -> list[dict]:
+    selected = []
+    side_counts = {"LONG": 0, "SHORT": 0}
+    max_per_side = 3
+    used_symbols = set()
 
-def run_cycle(data_provider, execution_mode):
+    for d in ranked_candidates:
+        if len(selected) >= max_total:
+            break
+        symbol = d.get("symbol")
+        if not symbol or symbol in used_symbols:
+            continue
+        raw_side = (d.get("side") or d.get("signal") or "").upper()
+        side = "LONG" if raw_side in ("LONG", "BUY") else "SHORT"
+        if side_counts[side] >= max_per_side:
+            continue
+        used_symbols.add(symbol)
+        side_counts[side] += 1
+        selected.append(d)
+    return selected
 
+def run_cycle(data_provider, execution_mode, runtime_policy):
     now = datetime.now(timezone.utc)
 
     write_heartbeat(
@@ -74,6 +98,7 @@ def run_cycle(data_provider, execution_mode):
 
     signal_engine = SignalEngine()
     risk_engine = RiskEngine(is_replay=(execution_mode == "REPLAY"))
+    flowpulse = FlowPulseEngine(lookback=30)
     data_storage = MarketDataStorage()
 
     universe = SymbolUniverse(
@@ -84,8 +109,8 @@ def run_cycle(data_provider, execution_mode):
         refresh_minutes=30,
     )
 
-    symbols = universe.get_symbols()
-
+    symbols_list = universe.get_symbols()
+    
     pipeline = IntelligencePipeline(
         signal_engine=signal_engine,
         risk_engine=risk_engine,
@@ -100,24 +125,39 @@ def run_cycle(data_provider, execution_mode):
         pipeline=pipeline,
     )
 
-    for symbol, timeframe in symbols:
+    for symbol, timeframe in symbols_list:
         brain_manager.add_symbol(symbol, timeframe)
 
+    # --------------------------------------------------
+    # 🧠 BRAIN SCAN
+    # --------------------------------------------------
     raw_results = brain_manager.scan(limit=200)
-
     engine_logger.info(f"LIVE RAW RESULTS COUNT: {len(raw_results)}")
 
+    # --------------------------------------------------
+    # ⚙️ EXECUTION ROUTER SETUP
+    # --------------------------------------------------
     paper_executor = PaperExecutor()
-    bybit_connector = BybitExecutor()
-    live_executor = LiveExecutor(connector=bybit_connector)
+    bybit_connector = (
+        BybitExecutor(allow_connectivity=True)
+        if runtime_policy.allow_exchange_connectivity
+        else None
+    )
+    live_executor = LiveExecutor(connector=bybit_connector) if bybit_connector else None
 
     execution_router = ExecutionRouter(
         paper_executor=paper_executor,
         live_executor=live_executor,
+        allow_live_orders=runtime_policy.allow_live_orders,
     )
 
+    approved_candidates = []
+    signal_df_cache = {}
+    
+    # --------------------------------------------------
+    # 🛡️ FILTRATION & ANALYSIS STAGE
+    # --------------------------------------------------
     for raw in raw_results:
-
         decision = normalize_decision(
             raw,
             symbol=raw["symbol"],
@@ -125,129 +165,141 @@ def run_cycle(data_provider, execution_mode):
             mode=execution_mode,
         )
 
-        TelemetryRecorder.record(decision)
-        DecisionJournal.record(decision)
+        # Signal Enrichment
+        key = (decision["symbol"], decision["timeframe"], 50)
+        signal_df = signal_df_cache.get(key)
+        if signal_df is None:
+            signal_df = data_provider.fetch(decision["symbol"], decision["timeframe"], limit=50)
+            signal_df_cache[key] = signal_df
+        
+        flow = flowpulse.evaluate(signal_df, decision.get("signal"))
+        decision.update({
+            "flow_score": flow.get("flow_score"),
+            "flow_direction": flow.get("direction"),
+            "flow_confidence": flow.get("confidence"),
+        })
+        
+        ict_ctx = evaluate_ict_context(signal_df)
+        decision.update({
+            "ict_mss": ict_ctx.get("mss"),
+            "ict_liquidity_sweep": ict_ctx.get("liquidity_sweep"),
+        })
 
+        # Gate 1: Technical Validation
         approval = approval_gate(decision, mode=execution_mode)
         if not approval.get("approved"):
             continue
 
+        # Gate 2: Risk Check
         risk_check = evaluate_risk(risk_engine, decision)
         if not risk_check.allowed:
             continue
 
+        # --------------------------------------------------
+        # 🛡️ TRADE CONSTRUCTION
+        # --------------------------------------------------
         trade = build_futures_trade_from_atr(
             symbol=decision["symbol"],
-            timeframe=decision["timeframe"],
-            side="LONG" if decision.get("signal") == "BUY" else "SHORT",
+            side="LONG" if decision.get("signal") in ["BUY", "LONG"] else "SHORT",
             entry_price=decision.get("price"),
-            data_provider=data_provider,
-            account_balance=risk_engine.risk_profile.account_balance,
-            risk_per_trade=risk_engine.risk_profile.risk_per_trade,
-            leverage=3,
-            atr_multiplier=1.0,
-            rr=1.5,
+            atr=decision.get("atr"),
+            regime=decision.get("regime", "RANGE"),
+            # ✅ SAFE RR: Catch explicit None values
+            rr=decision.get("rr") or 1.5,
+            strategy=decision.get("strategy")
         )
 
         if not trade:
             continue
 
-        decision.update({
-            "entry": trade["entry_price"],
-            "stop": trade["stop_loss"],
-            "target": trade["take_profit"],
-            "rr": trade["rr"],
-            "side": trade["side"],
-            "position_size": trade["position_size"],
-        })
+        decision.update(trade)
+        approved_candidates.append(decision)
 
+    # --------------------------------------------------
+    # 🏆 RANKING & DIVERSITY STAGE
+    # --------------------------------------------------
+    ranked_candidates = OpportunityRanker.rank(approved_candidates, top_n=12)
+    final_candidates = _select_diverse_candidates(ranked_candidates, max_total=5)
+
+    # --------------------------------------------------
+    # 🚀 EXECUTION & TELEMETRY STAGE
+    # --------------------------------------------------
+    # ✅ Fetch equity before starting the execution loop for the context snapshot
+    current_equity = load_equity()
+
+    for decision in final_candidates:
         intent = build_execution_intent(decision, mode=execution_mode)
+        if not intent:
+            continue
 
-        if intent:
-            execution_ctx = ExecutionContext(
-                execution_id=str(uuid.uuid4()),
-                trust_snapshot={},
-                equity_snapshot={},
-                timestamp=datetime.now(timezone.utc),
-                mode=execution_mode,
-                dry_run=(execution_mode != "LIVE"),
-            )
+        # ✅ FIXED: Added trust_snapshot and equity_snapshot to resolve TypeError
+        execution_ctx = ExecutionContext(
+            execution_id=str(uuid.uuid4()),
+            timestamp=datetime.now(timezone.utc),
+            mode=execution_mode,
+            dry_run=(execution_mode != "LIVE"),
+            trust_snapshot=decision.get("confidence", 0.5),
+            equity_snapshot=current_equity
+        )
 
-            execution_router.route(
-                intent=intent,
-                execution_ctx=execution_ctx,
-            )
+        execution_result = execution_router.route(
+            intent=intent,
+            execution_ctx=execution_ctx,
+        )
 
-    # ---------------------------------------
-    # ✅ Process lifecycle (TP / SL / TTL)
-    # ---------------------------------------
+        telemetry_payload = {
+            **decision,
+            **(execution_result if isinstance(execution_result, dict) else {})
+        }
 
+        TelemetryRecorder.record(telemetry_payload)
+        DecisionJournal.record(telemetry_payload)
+
+    # --------------------------------------------------
+    # 🛠️ MAINTENANCE (TP/SL/EXIT)
+    # --------------------------------------------------
     price_lookup = {}
-
-    for symbol in ["BTCUSDT", "ETHUSDT", "XRPUSDT", "SOLUSDT", "BNBUSDT"]:
+    unique_symbols = list(set([s[0] for s in symbols_list]))
+    for symbol in unique_symbols:
         df = data_provider.fetch(symbol, "5m", limit=1)
         if df is not None and not df.empty:
             price_lookup[symbol] = float(df.iloc[-1]["close"])
 
-    TradeLifecycleEngine.process_open_trades(
-        price_lookup=price_lookup,
-        mode=execution_mode,
-    )
-
-    SCAN_SNAPSHOT_FILE.parent.mkdir(parents=True, exist_ok=True)
-    SCAN_SNAPSHOT_FILE.write_text(json.dumps({}, indent=2))
-
+    TradeExitEngine.evaluate(data_provider=data_provider, mode=execution_mode)
+    TradeLifecycleEngine.process_open_trades(price_lookup=price_lookup, mode=execution_mode)
 
 if __name__ == "__main__":
-
     is_live = "--live" in sys.argv
+    runtime_policy = resolve_runtime_policy(is_live_cli=is_live)
+    execution_mode = runtime_policy.mode
+    
+    # ✅ SMART RESET: Purge trades older than 15m
+    print(f"🧹 PURGING STALE {execution_mode} TRADES (15m Threshold)...")
+    PaperTradeStore.clear_stale(mode=execution_mode, max_age_minutes=15)
 
-    execution_mode = (
-        "LIVE_DRY_RUN"
-        if is_live and os.getenv("REAL_TRADING") != "1"
-        else ("LIVE" if is_live else "REPLAY")
-    )
-
-    data_provider = MarketDataProvider(
-        exchange_name="bybit",
-        live=is_live
-    )
+    data_provider = MarketDataProvider(exchange_name="bybit", live=is_live)
 
     if is_live:
-
         from data.ws.bybit_candle_feed import BybitCandleFeed
         from data.ws.candle_router import CandleRouter
 
-        universe = SymbolUniverse(
-            provider=data_provider,
-            top_n=20,
-            min_volume_usdt=5_000_000,
-            timeframe="5m",
-            refresh_minutes=30,
-        )
-
+        universe = SymbolUniverse(provider=data_provider, top_n=20)
         symbols = universe.get_symbols()
-
-        print("WS SUBSCRIPTION SYMBOLS:", symbols)
-
+        
         if GLOBAL_WS_FEED is None:
             GLOBAL_WS_FEED = BybitCandleFeed(symbols=symbols)
             GLOBAL_WS_FEED.start()
 
-        ws_feed = GLOBAL_WS_FEED
-
-        data_provider.ws_feed = ws_feed
+        data_provider.ws_feed = GLOBAL_WS_FEED
         data_provider.router = CandleRouter()
         data_provider.live_mode = True
 
         LiveExecutionLoop(
-            run_once_fn=lambda: run_cycle(data_provider, execution_mode),
+            run_once_fn=lambda: run_cycle(data_provider, execution_mode, runtime_policy),
             interval_seconds=FAST_INTERVAL,
-            name="MARKET_INTELLIGENCE_LIVE",
             data_provider=data_provider,
             symbols=symbols,
             is_live=True,
         ).start()
-
     else:
-        run_cycle(data_provider, execution_mode)
+        run_cycle(data_provider, execution_mode, runtime_policy)

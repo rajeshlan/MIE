@@ -54,33 +54,36 @@ class IntelligenceReplayRunner:
             # -------------------------------
             context.htf_bias = self._detect_htf_bias(slice_df)
 
-            decision = self.pipeline.run(context)
-            self.analyzer.record(decision)
+            raw = self.pipeline.run(context)
+            decisions = raw if isinstance(raw, list) else ([raw] if raw else [])
 
-            # --------------------------------------------------
-            # 📊 ATTRIBUTION LOGGING (REPLAY ONLY)
-            # --------------------------------------------------
-            if decision.get("approved") is True:
-                try:
-                    df = context.dataframe
-                    entry_price = df["close"].iloc[-1]
+            for decision in decisions:
+                self.analyzer.record(decision)
 
-                    HORIZON = 5  # bars ahead
-                    if len(df) > HORIZON:
-                        future_price = df["close"].iloc[-HORIZON]
+                # --------------------------------------------------
+                # 📊 ATTRIBUTION LOGGING (REPLAY ONLY)
+                # --------------------------------------------------
+                if decision.get("approved") is True:
+                    try:
+                        df = context.dataframe
+                        entry_price = df["close"].iloc[-1]
 
-                        log_signal_outcome(
-                            symbol=context.symbol,
-                            strategy=decision.get("strategy", "UNKNOWN"),
-                            regime=decision.get("regime"),
-                            direction=decision.get("signal"),
-                            confidence=decision.get("confidence"),
-                            entry_price=float(entry_price),
-                            future_price=float(future_price),
-                            horizon=HORIZON,
-                        )
-                except Exception as e:
-                    print(f"[OutcomeLogError] {e}")
+                        HORIZON = 5  # bars ahead
+                        if len(df) > HORIZON:
+                            future_price = df["close"].iloc[-HORIZON]
+
+                            log_signal_outcome(
+                                symbol=context.symbol,
+                                strategy=decision.get("strategy", "UNKNOWN"),
+                                regime=decision.get("regime"),
+                                direction=decision.get("signal"),
+                                confidence=decision.get("confidence"),
+                                entry_price=float(entry_price),
+                                future_price=float(future_price),
+                                horizon=HORIZON,
+                            )
+                    except Exception as e:
+                        print(f"[OutcomeLogError] {e}")
 
         # -----------------------------
         # 🧠 FEED APPROVAL PRESSURE (PHASE-9)

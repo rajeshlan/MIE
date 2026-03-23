@@ -37,10 +37,17 @@ class OpportunityRanker:
             # CORE SCORE (trust-aware, weighted)
             # --------------------------------------------------
             score = score_signal(d, RANKING_WEIGHTS)
+            factor_breakdown = {
+                "confidence": round(float(d.get("confidence") or 0.0), 4),
+                "trust_score": round(float(d.get("trust_score") or 0.0), 4),
+                "rr": round(float(d.get("rr") or 0.0), 4),
+                "flow_score": round(float(d.get("flow_score") or 0.0), 4),
+            }
 
             ranked.append({
                 **d,
                 "rank_score": round(score, 4),
+                "rank_factors": factor_breakdown,
             })
 
         # --------------------------------------------------

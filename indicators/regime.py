@@ -42,9 +42,10 @@ def detect_market_regime(df: pd.DataFrame) -> MarketRegime:
 
     range_pct = (high - low) / close
 
-    if range_pct > 0.02:
+    # Calibrated for 5m crypto noise floor to avoid over-classifying DEAD.
+    if range_pct > 0.012:
         return MarketRegime.TRENDING
-    elif range_pct > 0.008:
+    elif range_pct > 0.004:
         return MarketRegime.RANGING
     else:
         return MarketRegime.DEAD

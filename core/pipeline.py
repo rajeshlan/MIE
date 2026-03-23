@@ -85,7 +85,7 @@ class IntelligencePipeline:
                 })
 
                 store_snapshot(decision)
-                return decision
+                return [decision]
 
             if self.last_bar_ts.get(symbol) == current_ts:
                 decision = self._enrich_decision_defaults({
@@ -95,7 +95,7 @@ class IntelligencePipeline:
                 })
 
                 store_snapshot(decision)
-                return decision
+                return [decision]
 
             self.last_bar_ts[symbol] = current_ts
 
@@ -107,7 +107,7 @@ class IntelligencePipeline:
             })
 
             store_snapshot(decision)
-            return decision
+            return [decision]
 
         market_context.df = self.indicator_engine.enrich(df)
         market_context.detect_regime()
@@ -148,7 +148,8 @@ class IntelligencePipeline:
                 },
             )
 
-            return []
+            # Keep non-actionable decision in the stream for observability.
+            return [decision]
 
         if not isinstance(signals, list):
             signals = [signals]
@@ -230,6 +231,7 @@ class IntelligencePipeline:
             return []
 
         print(f"[PIPELINE] {symbol} | df_len={len(context.df)}")
+        context.df = self.indicator_engine.enrich(context.df)
 
         self.mode = mode
         self.signal_engine.mode = mode

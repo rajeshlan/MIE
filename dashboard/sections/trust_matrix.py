@@ -25,13 +25,16 @@ def render_trust_matrix(trust_map):
     for key, stats in trust_map.items():
         if "|" not in key:
             continue
-
-        strategy, regime = key.split("|", 1)
+        parts = key.split("|")
+        strategy = parts[0]
+        regime = parts[1] if len(parts) > 1 else "UNKNOWN"
+        mode = parts[2] if len(parts) > 2 else "UNKNOWN"
 
         rows.append(
             {
                 "Strategy": strategy,
                 "Regime": regime,
+                "Mode": mode,
                 "Samples": stats["count"],
                 "Wins": stats["wins"],
                 "Trust": round(stats["trust"], 3),

@@ -111,6 +111,20 @@ def normalize_decision(raw, *, symbol: str, timeframe: str, mode: str) -> dict:
         "trust_score": get("trust_score"),
         "trust_action": get("trust_action", "NONE"),
         "trust_reason": get("trust_reason"),
+        # FLOWPULSE V2
+        "flow_score": get("flow_score"),
+        "flow_direction": get("flow_direction"),
+        "flow_confidence": get("flow_confidence"),
+        "flow_meta": get("flow_meta"),
+        # ICT CONTEXT
+        "ict_mss": get("ict_mss"),
+        "ict_liquidity_pool": get("ict_liquidity_pool"),
+        "ict_liquidity_sweep": get("ict_liquidity_sweep"),
+        "ict_mtf_bias": get("ict_mtf_bias"),
+        "ict_kill_zone": get("ict_kill_zone"),
+        # LIFECYCLE TRACE
+        "lifecycle_state": get("lifecycle_state"),
+        "lifecycle_trace": get("lifecycle_trace"),
     }
 
     return decision

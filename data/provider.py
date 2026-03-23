@@ -36,6 +36,17 @@ class MarketDataProvider:
 
         self.ws_feed = None
         self.router = None
+        self._fetch_cache = {}
+        self._cache_ttl_seconds = 2.0
+
+    def _ensure_live_router(self) -> None:
+        """Live fetch requires a CandleRouter; create lazily if main forgot to wire it."""
+        if self.live and self.ws_feed is not None and self.router is None:
+            self.router = CandleRouter()
+            print(
+                "[FETCH] live: router was None — auto-created CandleRouter() "
+                "(prefer wiring in main.py for --live)"
+            )
 
     # --------------------------------------------------
     # SYMBOL NORMALIZER
@@ -129,13 +140,28 @@ class MarketDataProvider:
         timeframe: str,
         limit: int = 200,
     ):
+        cache_key = (symbol, timeframe, limit, self.live)
+        now = time.time()
+        cached = self._fetch_cache.get(cache_key)
+        if cached and (now - cached["ts"]) <= self._cache_ttl_seconds:
+            return cached["df"]
+
         if self.live:
-            if not self.ws_feed or not self.router:
+            if not self.ws_feed:
+                print("[FETCH] live=True but ws_feed is missing — cannot load OHLCV")
                 return None
 
-            if not self.ws_feed.is_alive():
+            self._ensure_live_router()
+            if not self.router:
+                print(
+                    "[FETCH] live=True but router unavailable after _ensure_live_router"
+                )
                 return None
 
+            # Do NOT gate on ws_feed.is_alive(): _last_message_ts starts at 0 so
+            # is_alive is false until the first WS tick, which blocked the whole
+            # pipeline. CandleRouter.get_safe_df() falls back to REST when WS
+            # buffers are still warming up.
             df = self.router.get_safe_df(
                 provider=self,
                 symbol=symbol,
@@ -151,6 +177,15 @@ class MarketDataProvider:
                 print(f"[ROUTER] {symbol} {timeframe} → df.empty")
                 return None
 
+            print(
+                "FETCH RESULT:",
+                symbol,
+                timeframe,
+                type(df),
+                len(df),
+            )
+
+            self._fetch_cache[cache_key] = {"ts": now, "df": df}
             return df
 
         rows = self.fetch_ohlcv(symbol, timeframe, limit)
@@ -182,6 +217,7 @@ class MarketDataProvider:
 
             df.set_index("timestamp", inplace=True)
 
+            self._fetch_cache[cache_key] = {"ts": now, "df": df}
             return df
 
         except Exception as error:

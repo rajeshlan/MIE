@@ -1,15 +1,11 @@
 # risk/engine.py
 
 from collections import deque
-
 from core.types import Verdict
 from risk.position_sizing import RiskProfile
-
 from explainability.decision_trace import DecisionTrace
 from risk.grading import grade_setup
-
 from attribution.trust_store import StrategyRegimeTrustStore
-
 
 GRADE_CONFIDENCE_FLOORS = {
     "A": 0.40,
@@ -197,31 +193,72 @@ class RiskEngine:
     # --------------------------------------------------
     def _construct_trade(self, decision: dict) -> dict:
         """
-        Builds SL / TP / position sizing
-        Fixed 1% risk, 1:2 RR model
+        Builds SL / TP / position sizing with DYNAMIC RISK SCALING
+        and PORTFOLIO VOLATILITY GOVERNANCE.
         """
-
         entry = float(decision.get("price", 0))
         signal = decision.get("signal")
 
         if entry <= 0 or signal not in ["BUY", "SELL"]:
             return decision
 
-        account_balance = self.risk_profile.account_balance
-        risk_pct = self.risk_profile.risk_per_trade
+        # ----------------------------------------
+        # 1. Dynamic Risk Scaling (Drawdown Based)
+        # ----------------------------------------
+        base_risk = self.risk_profile.risk_per_trade
+        equity = self.risk_profile.account_balance
+        
+        peak_equity = getattr(self.risk_profile, "peak_equity", equity)
+        
+        if equity > peak_equity:
+            self.risk_profile.peak_equity = equity
+            peak_equity = equity
 
-        risk_amount = account_balance * risk_pct
+        drawdown = (peak_equity - equity) / peak_equity if peak_equity > 0 else 0
 
+        if drawdown > 0.15:
+            risk_multiplier = 0.50
+        elif drawdown > 0.10:
+            risk_multiplier = 0.70
+        elif drawdown > 0.05:
+            risk_multiplier = 0.85
+        else:
+            risk_multiplier = 1.00
+
+        # ----------------------------------------
+        # 2. Portfolio Volatility Governor (🔥)
+        # ----------------------------------------
+        market_volatility = getattr(self.risk_profile, "market_volatility", 0.02)
+
+        if market_volatility > 0.05:     # High Volatility
+            volatility_multiplier = 0.5
+        elif market_volatility > 0.03:   # Elevated Volatility
+            volatility_multiplier = 0.7
+        elif market_volatility < 0.01:   # Low Volatility
+            volatility_multiplier = 1.2
+        else:                            # Normal Volatility
+            volatility_multiplier = 1.0
+
+        # Apply both multipliers to the base risk
+        current_risk_pct = base_risk * risk_multiplier * volatility_multiplier
+        risk_amount = equity * current_risk_pct
+
+        # ----------------------------------------
+        # 📊 LOG VOLATILITY GOVERNANCE
+        # ----------------------------------------
+        print(f"📊 VOL GOV | vol={market_volatility:.4f} | risk_multiplier={risk_multiplier:.2f} | final_risk_pct={current_risk_pct*100:.2f}%")
+
+        # ----------------------------------------
+        # 3. Final Trade Sizing
+        # ----------------------------------------
         stop_distance_pct = 0.01
 
         if signal == "BUY":
             stop_loss = entry * (1 - stop_distance_pct)
             take_profit = entry * (1 + (stop_distance_pct * 2))
-
         elif signal == "SELL":
             stop_loss = entry * (1 + stop_distance_pct)
             take_profit = entry * (1 - (stop_distance_pct * 2))
-
         else:
             return decision
 
@@ -239,6 +276,9 @@ class RiskEngine:
             "risk_amount_usd": round(risk_amount, 2),
             "position_size_usd": round(position_size_usd, 2),
             "rr_ratio": 2.0,
+            "applied_risk_pct": round(current_risk_pct * 100, 2),
+            "drawdown_multiplier": risk_multiplier,
+            "volatility_multiplier": volatility_multiplier,
         })
 
         return decision

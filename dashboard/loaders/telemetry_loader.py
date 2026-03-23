@@ -8,7 +8,7 @@ TELEMETRY_FILE = Path("telemetry/engine_telemetry.json")
 
 REQUIRED_SCHEMA_VERSION = "1.0"
 MIN_ENGINE_PHASE = 193
-MAX_STALE_SECONDS = 120  # 2 minutes
+MAX_STALE_SECONDS = 300  # 5 minutes (batch mode friendly)
 
 
 def _parse_timestamp(ts: str):

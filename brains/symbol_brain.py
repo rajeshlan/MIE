@@ -64,9 +64,18 @@ class SymbolBrain:
 
         # 🔒 REQUIRED HARD GUARD
         if df is None:
+            if self.data_provider.live:
+                print(
+                    f"[BRAIN] {self.symbol} | fetch() returned None — "
+                    "check ws_feed + CandleRouter (data/provider.py)"
+                )
             return None
 
         if df.empty or len(df) < 50:
+            print(
+                f"[BRAIN] {self.symbol} | insufficient bars "
+                f"(len={len(df)}, need >=50)"
+            )
             return None
 
         # ==================================================

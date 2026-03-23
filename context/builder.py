@@ -33,6 +33,12 @@ class ContextBuilder:
     # 🔌 Provider Adapter Layer
     # --------------------------------------------------
     def _load_ohlcv(self, *, symbol: str, timeframe: str, bars: int):
+        if hasattr(self.provider, "fetch"):
+            return self.provider.fetch(
+                symbol=symbol,
+                timeframe=timeframe,
+                limit=bars,
+            )
 
         if hasattr(self.provider, "get_ohlcv"):
             return self.provider.get_ohlcv(

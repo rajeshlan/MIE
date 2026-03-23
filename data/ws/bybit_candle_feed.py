@@ -57,6 +57,13 @@ class BybitCandleFeed:
         return data[-limit:]
 
     def is_alive(self):
+        """
+        True if we recently received a WS message, or the feed thread is running
+        but no candle yet (warmup). Do not use this to block REST fallback in
+        MarketDataProvider.fetch — that caused empty scans until first tick.
+        """
+        if self._last_message_ts == 0:
+            return self._thread is not None and self._thread.is_alive()
         return time.time() - self._last_message_ts < 30
 
     # =========================================================

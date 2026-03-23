@@ -3,7 +3,6 @@ from datetime import datetime
 import uuid
 import os
 
-# 🔥 BOOTSTRAP CHECK
 from execution.state.paper_trade_store import PaperTradeStore
 
 
@@ -21,7 +20,7 @@ class ExecutionContext:
     trust_snapshot: dict
     equity_snapshot: dict | None
     timestamp: datetime
-    system_paused: bool = False  # 🔥 First-class safety signal
+    system_paused: bool = False
 
 
 class ExecutionFreeze:
@@ -50,29 +49,17 @@ class ExecutionFreeze:
     # --------------------------------------------------
     @staticmethod
     def allow_execution(ctx: ExecutionContext) -> bool:
-        # ==================================================
-        # FORCE PAPER MODE (Dev override)
-        # ==================================================
-        if os.getenv("FORCE_PAPER") == "1":
-            return True
-
-        # --------------------------------------------------
-        # SYSTEM PAUSE
-        # --------------------------------------------------
         if ctx.system_paused:
             print("❌ BLOCKED: system_paused")
             return False
 
-        # --------------------------------------------------
-        # ALLOW REPLAY + LIVE_DRY_RUN
-        # --------------------------------------------------
         if ctx.mode in ("REPLAY", "LIVE_DRY_RUN"):
             return True
 
-        # --------------------------------------------------
-        # STRICT LIVE MODE ONLY
-        # --------------------------------------------------
         if ctx.mode == "LIVE":
+            if os.getenv("ENABLE_LIVE_ORDERS") != "1":
+                print("❌ BLOCKED: ENABLE_LIVE_ORDERS is not enabled")
+                return False
 
             if ctx.dry_run:
                 print("❌ BLOCKED: LIVE + dry_run")
@@ -81,7 +68,9 @@ class ExecutionFreeze:
             # --------------------------------------------------
             # BOOTSTRAP MODE (Cold Start Allowance)
             # --------------------------------------------------
-            closed_count = PaperTradeStore.closed_trades_count()
+            closed_count = len(
+                PaperTradeStore.get_closed(ctx.mode)
+            )
 
             if closed_count == 0:
                 print("🟢 BOOTSTRAP MODE ACTIVE — allowing first live trade")
@@ -108,9 +97,6 @@ class ExecutionFreeze:
 
             return True
 
-        # --------------------------------------------------
-        # Unknown mode
-        # --------------------------------------------------
         print(f"❌ BLOCKED: unknown mode {ctx.mode}")
         return False
 
@@ -119,18 +105,15 @@ class ExecutionFreeze:
     # --------------------------------------------------
     @staticmethod
     def assert_safe(ctx: ExecutionContext):
-        """
-        Hard assertion layer.
-        If this trips — system HALTS.
-        """
 
         if ctx.mode == "LIVE" and ctx.dry_run:
             raise RuntimeError("FATAL: LIVE + DRY_RUN simultaneously")
+        if ctx.mode == "LIVE" and os.getenv("ENABLE_LIVE_ORDERS") != "1":
+            raise RuntimeError("FATAL: LIVE execution attempted without ENABLE_LIVE_ORDERS=1")
 
         if ctx.system_paused:
             raise RuntimeError("FATAL: Execution attempted while system is paused")
 
-        # 🔧 LIVE-only assertions
         if ctx.mode == "LIVE" and ctx.trust_snapshot.get("in_recovery"):
             raise RuntimeError("FATAL: LIVE execution attempted during recovery")
 

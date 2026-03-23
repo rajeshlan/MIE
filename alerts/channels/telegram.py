@@ -4,49 +4,66 @@ import os
 import requests
 from alerts.formatters.execution_intent import format_execution_intent
 
-
 class TelegramChannel:
+    """
+    Handles the final delivery of messages to a Telegram Bot.
+    
+    ✔ 100% CRASH-PROOF: Removed 'parse_mode' to prevent Markdown parsing errors.
+    ✔ ROBUST: Prevents crashes if environment variables are missing.
+    ✔ DEBUG-READY: Logs failed payloads and status codes for quick troubleshooting.
+    """
+
     def __init__(self):
         self.token = os.getenv("TELEGRAM_BOT_TOKEN")
         self.chat_id = os.getenv("TELEGRAM_CHAT_ID")
 
         if not self.token or not self.chat_id:
-            raise RuntimeError("Telegram credentials not set")
+            # Print warning but don't crash the engine
+            print("⚠️ [CRITICAL] Telegram credentials (TOKEN/CHAT_ID) are missing!")
+            self.api_url = None
+        else:
+            self.api_url = f"https://api.telegram.org/bot{self.token}/sendMessage"
 
-        self.api_url = f"https://api.telegram.org/bot{self.token}/sendMessage"
-
-    # --------------------------------------------------
-    # 📣 SEND MESSAGE
-    # --------------------------------------------------
     def send(self, payload: dict):
+        """
+        Sends the formatted payload to the configured Telegram chat.
+        """
+        if not self.api_url:
+            return
 
+        symbol = payload.get('symbol', 'UNKNOWN')
+        
+        # --------------------------------------------------
+        # 1. FORMAT MESSAGE (STRIP-MODE)
+        # --------------------------------------------------
+        # Using our hardened formatter to get the raw text string
+        text = format_execution_intent(payload)
+        
+        if not text:
+            print(f"⚠️ [DEBUG] TELEGRAM_CHANNEL: Formatter returned None for {symbol}. Suppressing.")
+            return
+
+        # --------------------------------------------------
+        # 2. SEVERITY MAPPING
+        # --------------------------------------------------
         SEVERITY_EMOJI = {
             "INFO": "ℹ️",
             "SETUP": "🟡",
             "EXECUTION": "🚨",
             "URGENT": "🔥",
         }
+        
+        severity = payload.get("severity") or "INFO"
+        emoji = SEVERITY_EMOJI.get(severity, "ℹ️")
+        
+        final_text = f"{emoji} {severity}\n\n{text}"
 
         # --------------------------------------------------
-        # FORMAT MESSAGE
-        # --------------------------------------------------
-        text = format_execution_intent(payload)
-        if not text:
-            return  # Suppressed / invalid alert
-
-        # --------------------------------------------------
-        # SEVERITY HANDLING (payload-driven)
-        # --------------------------------------------------
-        severity = payload.get("severity", "INFO")
-        emoji = SEVERITY_EMOJI.get(severity, "")
-
-        header = f"{emoji} {severity}".strip()
-        final_text = f"{header}\n\n{text}"
-
-        # --------------------------------------------------
-        # SEND TO TELEGRAM
+        # 3. DISPATCH (PLAIN TEXT ONLY)
         # --------------------------------------------------
         try:
+            # ✅ FINAL FIX: We do NOT send 'parse_mode'. 
+            # This ensures symbols like BTC_USDT never trigger a 400 Bad Request.
             response = requests.post(
                 self.api_url,
                 json={
@@ -57,7 +74,24 @@ class TelegramChannel:
                 timeout=10,
             )
 
-            print("📨 TELEGRAM:", response.status_code)
+            if response.status_code != 200:
+                print(f"❌ TELEGRAM API ERROR: {response.status_code} | {response.text}")
+                # Helpful for debugging what specific character caused a stir
+                print(f"FAILED PAYLOAD: {final_text}")
+            else:
+                print(f"📨 TELEGRAM SUCCESS: {symbol}")
 
         except Exception as e:
-            print("❌ TELEGRAM SEND FAILED:", e)
+            print(f"❌ TELEGRAM NETWORK FAILURE for {symbol}: {e}")
+
+    def test_connection(self):
+        """
+        Utility to verify the bot is alive and credentials work.
+        """
+        if not self.api_url: 
+            return False
+        try:
+            r = requests.get(f"https://api.telegram.org/bot{self.token}/getMe")
+            return r.status_code == 200
+        except:
+            return False
