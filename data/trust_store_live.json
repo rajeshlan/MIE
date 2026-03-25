@@ -14,9 +14,14 @@
         "trust": 0.5957
       },
       "TRENDING": {
-        "samples": 15,
-        "wins": 10,
-        "trust": 0.8333
+        "samples": 389,
+        "wins": 196,
+        "trust": 0.7519
+      },
+      "RANGING": {
+        "samples": 20,
+        "wins": 8,
+        "trust": 0.7
       }
     }
   },

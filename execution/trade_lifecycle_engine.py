@@ -36,12 +36,13 @@ class TradeLifecycleEngine:
             # --------------------------------------------------
             # 🧪 DEBUG: LIFECYCLE MONITORING (FIXED PRECISION)
             # --------------------------------------------------
+            # ✅ FIX: Added 'symbol' argument to format_price for dynamic precision
             print(
                 f"🧪 LIFECYCLE {symbol} | "
-                f"price={format_price(current_price)} | "
-                f"entry={format_price(entry)} | "
-                f"stop={format_price(stop)} | "
-                f"target={format_price(target)}"
+                f"price={format_price(symbol, current_price)} | "
+                f"entry={format_price(symbol, entry)} | "
+                f"stop={format_price(symbol, stop)} | "
+                f"target={format_price(symbol, target)}"
             )
 
             exit_reason = None
@@ -62,7 +63,7 @@ class TradeLifecycleEngine:
                     exit_reason = "SL"
 
             # -----------------------------
-            # ⏱️ TTL (TIME-TO-LIVE) CHECK — ✅ FIX: TIMEZONE SAFE
+            # ⏱️ TTL (TIME-TO-LIVE) CHECK — TIMEZONE SAFE
             # -----------------------------
             opened_at_str = trade.get("opened_at")
             if not opened_at_str:
@@ -110,6 +111,7 @@ class TradeLifecycleEngine:
             else:
                 raw_pnl = entry - current_price
 
+            # Round PnL to standard 2-decimal currency format
             trade["pnl"] = round(
                 raw_pnl * trade["position_size"], 2
             )
@@ -124,7 +126,7 @@ class TradeLifecycleEngine:
             # Update capital store with realized PnL
             CapitalStore.update_after_trade(trade["pnl"])
 
-            # Update Strategy/Regime Trust
+            # Update Strategy/Regime Trust (Optional Attribution)
             try:
                 from attribution.trust_store import StrategyRegimeTrustStore
                 trust_store = StrategyRegimeTrustStore.load(mode=mode)
@@ -135,7 +137,7 @@ class TradeLifecycleEngine:
             except Exception:
                 pass
 
-            # Notify system
+            # Notify system via event stream
             emit_event(
                 "PAPER_TRADE_CLOSED",
                 {

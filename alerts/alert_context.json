@@ -138,50 +138,50 @@
     "confidence": 0.6
   },
   "SOLUSDT|5m|SMA_MACD|N/A": {
-    "timestamp": "2026-03-23T10:40:31.728416+00:00",
-    "entry": 85.75,
+    "timestamp": "2026-03-25T06:45:46.926223+00:00",
+    "entry": 92.64,
     "rr": 1.5,
     "confidence": 0.72
   },
   "ETHUSDT|5m|SMA_MACD|N/A": {
-    "timestamp": "2026-03-23T11:01:32.239509+00:00",
-    "entry": 2050.93,
+    "timestamp": "2026-03-25T06:45:46.031886+00:00",
+    "entry": 2170.33,
     "rr": 1.5,
     "confidence": 0.72
   },
   "BTCUSDT|5m|SMA_MACD|N/A": {
-    "timestamp": "2026-03-23T11:21:18.026551+00:00",
-    "entry": 70805.1,
+    "timestamp": "2026-03-25T06:45:44.966128+00:00",
+    "entry": 71162.2,
     "rr": 1.5,
     "confidence": 0.72
   },
   "XRPUSDT|5m|SMA_MACD|N/A": {
-    "timestamp": "2026-03-23T11:02:31.070566+00:00",
-    "entry": 1.3745,
+    "timestamp": "2026-03-24T16:45:59.284448+00:00",
+    "entry": 1.3928,
     "rr": 1.5,
     "confidence": 0.72
   },
   "BTCUSDT|5m|DEBUG_FORCE|N/A": {
-    "timestamp": "2026-03-23T11:13:37.799876+00:00",
-    "entry": 71345.8,
+    "timestamp": "2026-03-25T06:44:17.273558+00:00",
+    "entry": 71182.9,
     "rr": 1.5,
     "confidence": 0.6
   },
   "ETHUSDT|5m|DEBUG_FORCE|N/A": {
-    "timestamp": "2026-03-23T11:13:38.834187+00:00",
-    "entry": 2192.55,
+    "timestamp": "2026-03-25T06:44:18.243589+00:00",
+    "entry": 2170.55,
     "rr": 1.5,
     "confidence": 0.6
   },
   "XRPUSDT|5m|DEBUG_FORCE|N/A": {
-    "timestamp": "2026-03-23T11:13:40.672307+00:00",
-    "entry": 1.4407,
+    "timestamp": "2026-03-25T06:44:19.144619+00:00",
+    "entry": 1.4206,
     "rr": 1.5,
     "confidence": 0.6
   },
   "BNBUSDT|5m|SMA_MACD|N/A": {
-    "timestamp": "2026-03-23T10:39:30.725855+00:00",
-    "entry": 624.9,
+    "timestamp": "2026-03-25T06:45:47.870406+00:00",
+    "entry": 645.9,
     "rr": 1.5,
     "confidence": 0.72
   }

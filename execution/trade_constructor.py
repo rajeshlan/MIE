@@ -19,30 +19,43 @@ def build_futures_trade_from_atr(
     """
     Builds a robust futures trade with dynamic precision and ATR-based protection.
     
-    ✔ Defensive RR: Handles NoneType or invalid RR inputs gracefully.
-    ✔ Precision Fix: Uses centralized round_price for exchange-compliant decimals.
-    ✔ Fallback Volatility: 0.2% price-offset if ATR data is missing.
+    ✔ ATR GUARD: Rejects trades with < 0.1% volatility.
+    ✔ FALLBACK FIX: Uses 0.5% volatility (FIX 3) if ATR data is missing.
+    ✔ STOP GUARD: Prevents "Stop Explosions" by requiring a 0.1% min distance (FIX 2).
+    ✔ VISIBILITY: Risk Debug Print for instant terminal feedback.
     """
 
     # --------------------------------------------------
-    # 📊 VALIDATION & VOLATILITY FALLBACK
+    # 📊 1. VALIDATION & VOLATILITY FALLBACK
     # --------------------------------------------------
     if not entry_price or entry_price <= 0:
         logger.warning(f"REJECTED | {symbol} | Invalid entry_price: {entry_price}")
         return None
 
-    # ✅ SAFE FALLBACK: If ATR is missing or zero, use 0.2% of entry price
+    # ✅ FIX 3: STRONGER FALLBACK ATR (0.5% for safer stop distance)
     if atr is None or atr <= 0:
-        fallback_atr = entry_price * 0.002
-        logger.info(f"⚠️ ATR missing for {symbol} — using fallback volatility ({fallback_atr:.4f})")
+        fallback_atr = entry_price * 0.005 
+        logger.info(f"⚠️ ATR missing for {symbol} — using safer 0.5% fallback ({fallback_atr:.4f})")
         atr = fallback_atr
 
     # --------------------------------------------------
-    # 🛡️ RISK PARAMETERS (DEFENSIVE FIX)
+    # 🛡️ 2. ATR QUALITY FILTER
+    # --------------------------------------------------
+    min_atr_pct = 0.001 
+    volatility_threshold = entry_price * min_atr_pct
+    
+    if atr < volatility_threshold:
+        logger.warning(
+            f"🚫 ATR TOO LOW | {symbol} | ATR: {atr:.6f} < Threshold: {volatility_threshold:.6f} "
+            f"(Volatility < 0.1%) — Skipping Trade."
+        )
+        return None
+
+    # --------------------------------------------------
+    # 🛡️ 3. RISK PARAMETERS
     # --------------------------------------------------
     atr_multiplier = 1.2
     
-    # ✅ FIX: Ensure rr is a float and meets the minimum threshold of 1.5
     try:
         safe_rr = float(rr) if rr is not None else 1.5
     except (ValueError, TypeError):
@@ -53,46 +66,58 @@ def build_futures_trade_from_atr(
     stop_distance = atr * atr_multiplier
 
     # --------------------------------------------------
-    # 🎯 ENTRY / SL / TP CALCULATION
+    # 🎯 4. ENTRY / SL / TP CALCULATION
     # --------------------------------------------------
     side_upper = side.upper()
     if side_upper in ["BUY", "LONG", "UP"]:
         stop_loss = entry_price - stop_distance
         take_profit = entry_price + (stop_distance * final_rr)
     else:
-        # Defaults to SELL/SHORT logic
         stop_loss = entry_price + stop_distance
         take_profit = entry_price - (stop_distance * final_rr)
 
     # --------------------------------------------------
-    # ⚠️ MATH GUARDS
+    # ⚠️ 5. MATH GUARDS (STOP LOSS DISTANCE GUARD)
     # --------------------------------------------------
     risk = abs(entry_price - stop_loss)
     reward = abs(take_profit - entry_price)
+
+    # ✅ FIX 2: MIN STOP DISTANCE (POST-CALCULATION GUARD)
+    min_stop_pct = 0.001  # 0.1% floor
+    if (risk / entry_price) < min_stop_pct:
+        logger.warning(
+            f"🚫 STOP TOO TIGHT | {symbol} | Calculated Risk: {risk:.6f} "
+            f"({(risk/entry_price)*100:.3f}%) is < 0.1% floor. Skipping."
+        )
+        return None
 
     if risk <= 0:
         logger.warning(f"⚠️ ZERO RISK DISTANCE — skipping {symbol}")
         return None
 
     # --------------------------------------------------
-    # ⏱️ DYNAMIC TTL (TIME-TO-LIVE)
+    # ⏱️ 6. DYNAMIC TTL (TIME-TO-LIVE)
     # --------------------------------------------------
-    # Trending markets get more "room to breathe" (15m vs 5m)
     max_hold = 15 if regime == "TRENDING" else 5
 
     # --------------------------------------------------
-    # 📝 BUILD CANONICAL TRADE OBJECT (USING CENTRALIZED PRECISION)
+    # 📝 7. BUILD CANONICAL TRADE OBJECT
     # --------------------------------------------------
     trade = {
         "symbol": symbol,
         "side": side_upper,
-        # ✅ REPLACED OLD ROUND() WITH ROUND_PRICE()
         "entry": round_price(symbol, entry_price),
         "stop": round_price(symbol, stop_loss),
         "target": round_price(symbol, take_profit),
         "rr": round(reward / risk, 2) if risk != 0 else 0,
         "max_hold_minutes": max_hold,
     }
+
+    # 🔥 FIX 4: RISK DEBUG PRINT (Instant Visibility)
+    print(
+        f"🔍 RISK DEBUG | {symbol} | stop_dist={risk:.4f} ({(risk/entry_price)*100:.2f}%) | "
+        f"RR={trade['rr']} | side={trade['side']}"
+    )
 
     # 🧠 VISIBILITY: LOGGING
     logger.info(

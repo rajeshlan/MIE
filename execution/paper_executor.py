@@ -13,7 +13,7 @@ from execution.state.paper_trade_store import PaperTradeStore
 from execution.state.capital_store import CapitalStore
 from execution.capital.correlation_filter import CorrelationFilter
 from execution.safety_ledger import SafetyLedger  
-from core.symbol_store import SymbolStore        
+from core.symbol_store import SymbolStore         
 
 # ✅ CORRECT ALERTS IMPORTS
 from alerts.router import AlertRouter
@@ -28,9 +28,9 @@ class PaperExecutor:
     PHASE-103+ — SMART PAPER EXECUTION
     
     ✔ 🛡️ DEDUP: Prevents duplicate trades for the same symbol.
-    ✔ Latency Simulation & Position Sizing.
+    ✔ 🛑 HARD CAP: Limits position notional value to 10% of total balance.
+    ✔ 🧪 RISK DEBUG: Prints intended vs actual risk for surgical visibility.
     ✔ 🔔 ULTIMATE ALERT FIX: Merged Intent + Fill Payload.
-    ✔ 🧪 DEBUG: Added lifecycle prints for alerting.
     """
 
     def __init__(self):
@@ -49,7 +49,6 @@ class PaperExecutor:
         # --------------------------------------------------
         # 🛡️ 1. CRITICAL DEDUPLICATION CHECK
         # --------------------------------------------------
-        # Prevent duplicate trades for same symbol within current active window
         active_trades = PaperTradeStore.get_active(execution_ctx.mode)
         
         for t in active_trades:
@@ -72,7 +71,7 @@ class PaperExecutor:
 
         ExecutionFreeze.assert_safe(execution_ctx)
 
-        # Hard approval provenance gate (replay integrity)
+        # Hard approval provenance gate
         if getattr(intent, "approved", False) is not True:
             reason = "APPROVAL_MISSING"
             engine_logger.warning(f"BLOCK | {symbol} | {reason}")
@@ -87,21 +86,50 @@ class PaperExecutor:
             return None
 
         # --------------------------------------------------
-        # 📊 3. SIMULATED FILL & POSITION SIZING
+        # 📊 3. SIMULATED FILL & ADVANCED POSITION SIZING
         # --------------------------------------------------
-        # Latency simulation: Real markets aren't instant
         latency_ms = random.randint(50, 200)
         time.sleep(latency_ms / 1000)
 
         capital = CapitalStore.load()
-        risk_amount = capital["balance"] * (capital["risk_per_trade_pct"] / 100)
+        balance = capital.get("balance", 0)
+        
+        # 💸 Base Risk Calculation (Dollar amount to lose if SL hit)
+        risk_per_trade_pct = capital.get("risk_per_trade_pct", 1.0)
+        risk_amount = balance * (risk_per_trade_pct / 100)
+        
         stop_dist = abs(intent.entry - intent.stop)
         
         if stop_dist <= 0: 
             self.symbol_store.mark_skipped(symbol, "INVALID_STOP_DISTANCE")
             return None
-            
-        pos_size = round(risk_amount / stop_dist, 4)
+
+        # 🎯 TRUE RISK-BASED POSITION SIZING
+        raw_size = risk_amount / stop_dist
+
+        # 🛡️ HARD EXPOSURE CAP (CRITICAL FIX)
+        max_position_pct = 0.1  # 10% capital cap
+        max_position_value = balance * max_position_pct
+        
+        position_value = raw_size * intent.entry
+
+        # Safety Check: If sizing exceeds 10% of equity, clamp it down
+        if position_value > max_position_value:
+            engine_logger.warning(
+                f"⚠️ CAP HIT | Scaling {symbol} down. "
+                f"Attempted: ${position_value:.2f} | Max: ${max_position_value:.2f}"
+            )
+            raw_size = max_position_value / intent.entry
+
+        # Final position size rounded for exchange compliance
+        pos_size = round(raw_size, 4)
+        
+        # 🧪 DEBUG (VERY IMPORTANT)
+        actual_risk = pos_size * stop_dist
+        print(
+            f"🧪 RISK CHECK | {symbol} | intended=${risk_amount:.2f} | "
+            f"actual=${actual_risk:.2f} | pos_val=${(pos_size * intent.entry):.2f}"
+        )
 
         # --------------------------------------------------
         # 📝 4. BUILD & PERSIST TRADE
@@ -126,6 +154,7 @@ class PaperExecutor:
             "status": "OPEN",
             "opened_at": datetime.now(timezone.utc).isoformat(),
             "position_size": pos_size,
+            "notional_value": round(pos_size * intent.entry, 2)
         }
 
         # Store in persistence layer
@@ -136,7 +165,6 @@ class PaperExecutor:
         # 🔔 5. ALERT EMISSION (MERGED DATA)
         # --------------------------------------------------
         try:
-            # Merge intent metadata with physical fill data for complete alert payload
             payload_source = {
                 **intent.__dict__,
                 **fill
@@ -147,9 +175,6 @@ class PaperExecutor:
                 mode=execution_ctx.mode
             )
 
-            # Debug logs for production tracking
-            print(f"🧪 DEBUG: Emitting alert for {symbol} ({position_type})")
-
             router = AlertRouter(throttle=AlertThrottle())
             event = AlertEvent(alert_data)
             router.emit(event)
@@ -157,10 +182,8 @@ class PaperExecutor:
             engine_logger.info(f"🔔 ALERT SUCCESS | {symbol}")
 
         except Exception as e:
-            # Shield execution from alerting bugs
             engine_logger.error(f"❌ Alert failed for {symbol}: {e}")
 
-        # Return the fill to ExecutionRouter -> main.py for telemetry recording
         return fill
 
     def settle_trade(self, trade: dict, pnl: float):

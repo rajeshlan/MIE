@@ -1,5 +1,17 @@
 # dashboard/app.py
 
+import sys
+from pathlib import Path
+import os
+
+# ✅ PERMANENT FIX: Robustly add project root to sys.path
+# This ensures that imports like 'execution', 'loaders', etc. work even when 
+# running streamlit from inside the dashboard folder.
+current_dir = Path(__file__).parent
+root_dir = current_dir.parent
+if str(root_dir) not in sys.path:
+    sys.path.insert(0, str(root_dir))
+
 import streamlit as st
 from streamlit_autorefresh import st_autorefresh
 from datetime import datetime, timezone
@@ -45,7 +57,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-# ✅ QUICK FIX: 5-second refresh to match engine loop frequency
+# ✅ REFRESH: 5-second interval to stay synced with Engine output
 st_autorefresh(interval=5000, key="auto_refresh")
 
 st.title("🧠 Market Intelligence Dashboard")
@@ -58,7 +70,7 @@ telemetry_status = load_telemetry()
 trust_map = load_trust()
 
 # --------------------------------------------------
-# 🧭 TABS (PHASE-FINAL: 11 TABS)
+# 🧭 TABS (PHASE-FINAL)
 # --------------------------------------------------
 tabs = st.tabs(
     [
@@ -140,13 +152,15 @@ with tabs[8]:
 with tabs[9]:
     perf_mode = st.selectbox("Performance Mode", ["ALL", "REPLAY", "LIVE_DRY_RUN", "LIVE"], index=0)
     perf_dates = st.date_input("Performance Date Range", value=(), key="perf_date_range")
-    start_date = perf_dates[0] if len(perf_dates) == 2 else None
+    
+    start_date = perf_dates[0] if len(perf_dates) >= 1 else None
     end_date = perf_dates[1] if len(perf_dates) == 2 else None
+    
     perf = load_performance(mode=perf_mode, start_date=start_date, end_date=end_date)
     render_performance(perf)
 
 # --------------------------------------------------
-# 🔴 10: LIVE MONITOR (REPLAY ENGINE)
+# 🔴 10: LIVE MONITOR
 # --------------------------------------------------
 with tabs[10]:
     st.subheader("🔴 Live Engine Monitor (All Modes)")
@@ -156,6 +170,7 @@ with tabs[10]:
         default=["REPLAY", "LIVE_DRY_RUN", "LIVE"],
         key="live_monitor_modes",
     )
+    
     active_trades = []
     if "REPLAY" in monitor_modes:
         active_trades.extend(PaperTradeStore.get_active("REPLAY"))
@@ -166,16 +181,15 @@ with tabs[10]:
     
     col1, col2 = st.columns(2)
     col1.metric("Active Trades", len(active_trades))
-    col2.write(f"**Last Update:** `{datetime.now(timezone.utc).strftime('%H:%M:%S')} UTC`")
+    col2.write(f"**Last Sync:** `{datetime.now(timezone.utc).strftime('%H:%M:%S')} UTC`")
 
     if active_trades:
-        # ✅ FIX: Replaced use_container_width=True with width='stretch'
-        st.dataframe(active_trades, width='stretch', hide_index=True)
+        st.dataframe(active_trades, use_container_width=True, hide_index=True)
     else:
-        st.info("No positions currently open for selected modes.")
+        st.info("No active positions found for selected modes.")
 
 # --------------------------------------------------
-# ⚖️ 11: REPLAY vs DEMO COMPARISON
+# ⚖️ 11: MODE COMPARISON
 # --------------------------------------------------
 with tabs[11]:
     render_mode_comparison()
