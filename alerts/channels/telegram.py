@@ -28,7 +28,11 @@ class TelegramChannel:
         """
         Sends the formatted payload to the configured Telegram chat.
         """
+        # 🔍 STEP 5 — TELEGRAM FINAL CHECK
+        print("📤 TELEGRAM PAYLOAD:", payload)
+
         if not self.api_url:
+            print("❌ TELEGRAM ABORTED: No API URL (Check your .env credentials)")
             return
 
         symbol = payload.get('symbol', 'UNKNOWN')
@@ -37,7 +41,11 @@ class TelegramChannel:
         # 1. FORMAT MESSAGE (STRIP-MODE)
         # --------------------------------------------------
         # Using our hardened formatter to get the raw text string
-        text = format_execution_intent(payload)
+        try:
+            text = format_execution_intent(payload)
+        except Exception as e:
+            print(f"🚨 FORMATTER CRASHED for {symbol}: {e}")
+            return
         
         if not text:
             print(f"⚠️ [DEBUG] TELEGRAM_CHANNEL: Formatter returned None for {symbol}. Suppressing.")

@@ -7,16 +7,23 @@ import logging
 logger = logging.getLogger("MIE")
 
 class ExecutionIntent:
+    """
+    The bridge between Strategy Logic and Execution Reality.
+    
+    ✔ Validates price integrity (Entry/SL/TP).
+    ✔ Checks strategy metadata (Timeframe/RR).
+    ✔ Verifies decision weights (Confidence/Trust).
+    """
     def __init__(
         self,
         *,
         symbol: str,
-        timeframe: str = None,  # ✅ FIX: Explicitly added timeframe to constructor
+        timeframe: str = None,
         side: str,
         entry: float,
         stop: float,
         target: float,
-        rr: float,
+        rr: Optional[float] = None,
         strategy: str,
         regime: str,
         confidence: float,
@@ -26,7 +33,7 @@ class ExecutionIntent:
         leverage: int = 3,
     ):
         self.symbol = symbol
-        self.timeframe = timeframe  # ✅ FIX: Mapping timeframe to instance
+        self.timeframe = timeframe
         self.side = side
         self.entry = entry
         self.stop = stop
@@ -43,6 +50,9 @@ class ExecutionIntent:
         # 🔍 Validation state
         self.is_valid = True
         self.validation_reason = None
+        
+        # 🟢 Approval state (Used by AlertRouter to filter IDLE signals)
+        self.approved = False 
 
         self._validate()
 
@@ -66,24 +76,46 @@ class ExecutionIntent:
 
         # 2. Strategy Metadata
         if not self.timeframe:
-            # ✅ CRITICAL: Flagging missing timeframe as a validation failure
             return self._invalidate("timeframe missing from intent")
 
+        # ----------------------------------------
+        # FIX: Compute RR if missing
+        # ----------------------------------------
+        if self.rr is None and self.entry and self.stop and self.target:
+            try:
+                risk = abs(self.entry - self.stop)
+                reward = abs(self.target - self.entry)
+                if risk > 0:
+                    self.rr = reward / risk
+                    print(f"✅ RR AUTO-COMPUTED: {self.rr:.2f}")
+            except Exception as e:
+                print(f"❌ RR CALC ERROR: {e}")
+
+        # Final validation
         if self.rr is None or self.rr <= 0:
             return self._invalidate("risk/reward ratio is invalid")
 
-        # 3. Decision Weights
-        if self.confidence is None or self.confidence < 0:
-            return self._invalidate("confidence weight missing")
+        # --------------------------------------------------
+        # 🚦 3. DECISION WEIGHTS (CONFIDENCE GATE)
+        # --------------------------------------------------
+        # 🔥 FIX: Added null check and confidence floor check
+        CONFIDENCE_FLOOR = 0.5  # Example threshold: Adjust based on strategy needs
+        
+        if self.confidence is None or self.confidence < CONFIDENCE_FLOOR:
+            return self._invalidate(f"confidence score ({self.confidence}) below floor ({CONFIDENCE_FLOOR})")
+
+        # If we reached here, the intent is technically sound
+        self.approved = True
 
     def _invalidate(self, reason: str):
         """Sets invalid state and logs the failure."""
         self.is_valid = False
+        self.approved = False
         self.validation_reason = reason
         logger.warning(f"⚠️ INTENT INVALID | {self.symbol} | Reason: {reason}")
 
     def to_dict(self):
-        """Standardizes intent for JSON logging/telemetry."""
+        """Standardizes intent for JSON logging/telemetry/AlertRouter."""
         return {
             "symbol": self.symbol,
             "timeframe": self.timeframe,
@@ -94,5 +126,7 @@ class ExecutionIntent:
             "strategy": self.strategy,
             "confidence": self.confidence,
             "mode": self.mode,
-            "is_valid": self.is_valid
+            "is_valid": self.is_valid,
+            "approved": self.approved,  # ✅ CRITICAL: Router uses this to drop signals
+            "reason": self.reason if self.is_valid else self.validation_reason
         }

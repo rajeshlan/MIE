@@ -1,6 +1,0 @@
-{"event": "EXECUTION_GATE", "symbol": "ETHUSDT", "strategy": "SMA_MACD", "regime": "TRENDING", "approved": false, "reason": "CAPITAL_BLOCKED", "ts": "2026-01-26T05:17:36.398346"}
-{"event": "EXECUTION_GATE", "symbol": "BTCUSDT", "strategy": "SMA_MACD", "regime": "RANGING", "approved": false, "reason": "CAPITAL_BLOCKED", "ts": "2026-01-26T06:33:30.186453"}
-{"event": "EXECUTION_GATE", "symbol": "BNBUSDT", "strategy": "SMA_MACD", "regime": "RANGING", "approved": false, "reason": "CAPITAL_BLOCKED", "ts": "2026-01-26T06:33:30.186743"}
-{"event": "EXECUTION_GATE", "symbol": "BTCUSDT", "strategy": "SMA_MACD", "regime": "RANGING", "approved": false, "reason": "CAPITAL_BLOCKED", "ts": "2026-01-26T08:18:10.311921"}
-{"event": "EXECUTION_GATE", "symbol": "XRPUSDT", "strategy": "SMA_MACD", "regime": "RANGING", "approved": false, "reason": "CAPITAL_BLOCKED", "ts": "2026-01-26T08:18:10.312845"}
-{"event": "EXECUTION_GATE", "symbol": "BTCUSDT", "strategy": "SMA_MACD", "regime": "RANGING", "approved": false, "reason": "CAPITAL_BLOCKED", "ts": "2026-01-26T08:49:50.209048"}

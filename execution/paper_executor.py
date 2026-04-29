@@ -10,12 +10,12 @@ from core.engine_logger import setup_engine_logger
 
 from execution.execution_freeze import ExecutionFreeze, ExecutionContext
 from execution.state.paper_trade_store import PaperTradeStore
-from execution.state.capital_store import CapitalStore
 from execution.capital.correlation_filter import CorrelationFilter
 from execution.safety_ledger import SafetyLedger  
-from core.symbol_store import SymbolStore         
+from core.symbol_store import SymbolStore             
 
-# ✅ CORRECT ALERTS IMPORTS
+# ✅ POSITION CONTROL & ALERTS
+from core.context import POSITION_MODE
 from alerts.router import AlertRouter
 from alerts.throttle import AlertThrottle
 from alerts.events import AlertEvent
@@ -25,178 +25,160 @@ engine_logger = setup_engine_logger()
 
 class PaperExecutor:
     """
-    PHASE-103+ — SMART PAPER EXECUTION
+    PHASE-103+ — SMART PAPER EXECUTION (LEVERAGE MODEL)
     
-    ✔ 🛡️ DEDUP: Prevents duplicate trades for the same symbol.
-    ✔ 🛑 HARD CAP: Limits position notional value to 10% of total balance.
-    ✔ 🧪 RISK DEBUG: Prints intended vs actual risk for surgical visibility.
-    ✔ 🔔 ULTIMATE ALERT FIX: Merged Intent + Fill Payload.
+    ✔ 🧠 LEVERAGE MODEL: $2.00 Margin * Leverage sizing.
+    ✔ 🛡️ RISK CAP: Hardcoded $1.00 USD max loss per trade.
+    ✔ 🛑 SPAM BLOCK: Strict symbol deduplication.
+    ✔ ⏱️ TTL ENGINE: 10-minute maximum hold time.
     """
 
     def __init__(self):
         self.safety = SafetyLedger()
         self.symbol_store = SymbolStore()
+        self.MAX_HOLD_MINUTES = 10  # 🔥 TTL Constant
 
     def execute(self, *, intent, execution_ctx: ExecutionContext):
         """
-        Handles the entry logic for a paper trade with a hard deduplication check.
+        Handles entry logic with high-speed spam prevention.
         """
         symbol = intent.symbol
+        
+        # 🎯 STEP 3 DEBUG: Confirm the executor was reached
+        print(f"🔥 ENTERED EXECUTOR: {symbol}")
+
         timeframe = getattr(intent, "timeframe", "5m") 
+        entry_price = intent.entry
         
         engine_logger.info(f"ENTERED PaperExecutor.execute for {symbol} | TF: {timeframe}")
 
         # --------------------------------------------------
-        # 🛡️ 1. CRITICAL DEDUPLICATION CHECK
+        # 🛡️ 1. SPAM & CONCURRENCY FILTERS
         # --------------------------------------------------
         active_trades = PaperTradeStore.get_active(execution_ctx.mode)
         
-        for t in active_trades:
-            if t["symbol"] == symbol and t["status"] == "OPEN":
-                engine_logger.warning(f"SKIP {symbol} | Already active trade exists. Preventing duplicate entry.")
-                self.symbol_store.mark_skipped(symbol, "DUPLICATE_ACTIVE_TRADE")
-                return None
+        # 🧪 FOURTH ISSUE DEBUG: Inspect active portfolio state
+        print(f"DEBUG → ACTIVE TRADES: {[t.get('symbol') for t in active_trades]}")
+
+        # 🔥 DUPLICATE BLOCK: Prevent double-entry on the same symbol
+        existing_symbols = [t["symbol"] for t in active_trades]
+        if symbol in existing_symbols:
+            print(f"⚠️ SKIP {symbol} | Already in active trades.")
+            engine_logger.warning(f"SKIP {symbol} | Spam Block: Trade already active.")
+            self.symbol_store.mark_skipped(symbol, "DUPLICATE_ACTIVE_TRADE")
+            return None
+
+        # GLOBAL CONCURRENCY CAP
+        MAX_CONCURRENT_TRADES = 3
+        if len(active_trades) >= MAX_CONCURRENT_TRADES:
+            print(f"⚠️ SKIP {symbol} | Global cap hit ({MAX_CONCURRENT_TRADES} active).")
+            engine_logger.warning(f"SKIP {symbol} | Global cap hit.")
+            self.symbol_store.mark_skipped(symbol, "MAX_CONCURRENT_REACHED")
+            return None
 
         # --------------------------------------------------
-        # 📊 2. INITIAL SYMBOL UPDATE & SYSTEM SAFETY
+        # 📊 2. SYSTEM SAFETY & STATE
         # --------------------------------------------------
-        self.symbol_store.update(symbol, {
-            "last_seen": datetime.now(timezone.utc).isoformat(),
-            "strategy": intent.strategy,
-            "timeframe": timeframe,
-            "confidence": intent.confidence,
-            "status": "EVALUATING",
-            "reason": None
-        })
-
         ExecutionFreeze.assert_safe(execution_ctx)
 
-        # Hard approval provenance gate
         if getattr(intent, "approved", False) is not True:
-            reason = "APPROVAL_MISSING"
-            engine_logger.warning(f"BLOCK | {symbol} | {reason}")
-            self.symbol_store.mark_skipped(symbol, reason)
-            return None
-
-        # Validation Guard
-        if not getattr(intent, "is_valid", True):
-            reason = getattr(intent, "validation_reason", "INVALID_INTENT")
-            engine_logger.warning(f"BLOCK | {symbol} | {reason}")
-            self.symbol_store.mark_skipped(symbol, reason)
+            print(f"❌ EXECUTION DENIED | {symbol} | Intent not approved.")
+            self.symbol_store.mark_skipped(symbol, "APPROVAL_MISSING")
             return None
 
         # --------------------------------------------------
-        # 📊 3. SIMULATED FILL & ADVANCED POSITION SIZING
+        # 💰 3. LEVERAGE-BASED POSITION SIZING
         # --------------------------------------------------
-        latency_ms = random.randint(50, 200)
-        time.sleep(latency_ms / 1000)
+        # Simulating slight execution latency
+        time.sleep(random.randint(50, 200) / 1000)
 
-        capital = CapitalStore.load()
-        balance = capital.get("balance", 0)
+        MARGIN_PER_TRADE = 2.0
+        DEFAULT_LEVERAGE = getattr(intent, "leverage", 10)
+        MAX_RISK_USD = 1.0 
         
-        # 💸 Base Risk Calculation (Dollar amount to lose if SL hit)
-        risk_per_trade_pct = capital.get("risk_per_trade_pct", 1.0)
-        risk_amount = balance * (risk_per_trade_pct / 100)
-        
-        stop_dist = abs(intent.entry - intent.stop)
-        
-        if stop_dist <= 0: 
+        stop_distance = abs(entry_price - intent.stop)
+        if stop_distance <= 0: 
             self.symbol_store.mark_skipped(symbol, "INVALID_STOP_DISTANCE")
             return None
 
-        # 🎯 TRUE RISK-BASED POSITION SIZING
-        raw_size = risk_amount / stop_dist
+        notional_usd = MARGIN_PER_TRADE * DEFAULT_LEVERAGE
+        raw_size = notional_usd / entry_price
 
-        # 🛡️ HARD EXPOSURE CAP (CRITICAL FIX)
-        max_position_pct = 0.1  # 10% capital cap
-        max_position_value = balance * max_position_pct
-        
-        position_value = raw_size * intent.entry
+        # Hard Risk Cap ($1.00 USD absolute loss limit)
+        actual_risk = raw_size * stop_distance
+        if actual_risk > MAX_RISK_USD:
+            raw_size = MAX_RISK_USD / stop_distance
 
-        # Safety Check: If sizing exceeds 10% of equity, clamp it down
-        if position_value > max_position_value:
-            engine_logger.warning(
-                f"⚠️ CAP HIT | Scaling {symbol} down. "
-                f"Attempted: ${position_value:.2f} | Max: ${max_position_value:.2f}"
-            )
-            raw_size = max_position_value / intent.entry
-
-        # Final position size rounded for exchange compliance
-        pos_size = round(raw_size, 4)
-        
-        # 🧪 DEBUG (VERY IMPORTANT)
-        actual_risk = pos_size * stop_dist
-        print(
-            f"🧪 RISK CHECK | {symbol} | intended=${risk_amount:.2f} | "
-            f"actual=${actual_risk:.2f} | pos_val=${(pos_size * intent.entry):.2f}"
-        )
+        pos_size = max(round(raw_size, 4), 0.0001)
+        final_notional = pos_size * entry_price
 
         # --------------------------------------------------
         # 📝 4. BUILD & PERSIST TRADE
         # --------------------------------------------------
-        leverage = getattr(intent, "leverage", 3)
-        regime = getattr(intent, "regime", "UNKNOWN")
-        position_type = "LONG" if intent.side in ("LONG", "BUY") else "SHORT"
-
         fill = {
             "execution_id": execution_ctx.execution_id,
             "symbol": symbol,
             "timeframe": timeframe,
             "strategy": intent.strategy,
-            "regime": regime,
             "side": intent.side,
-            "position": position_type,
-            "entry": intent.entry,
+            "position": "LONG" if intent.side in ("LONG", "BUY") else "SHORT",
+            "entry": entry_price,
             "stop": intent.stop,
             "target": intent.target,
-            "confidence": intent.confidence,
-            "leverage": leverage,
             "status": "OPEN",
             "opened_at": datetime.now(timezone.utc).isoformat(),
             "position_size": pos_size,
-            "notional_value": round(pos_size * intent.entry, 2)
+            "notional_value": round(final_notional, 2),
+            "applied_leverage": DEFAULT_LEVERAGE
         }
 
-        # Store in persistence layer
         PaperTradeStore.add_persistent(mode=execution_ctx.mode, trade=fill)
         self.symbol_store.mark_active(symbol, fill["execution_id"])
 
-        # --------------------------------------------------
-        # 🔔 5. ALERT EMISSION (MERGED DATA)
-        # --------------------------------------------------
+        # 📢 TELEGRAM / ALERT CONFIRMATION
         try:
-            payload_source = {
-                **intent.__dict__,
-                **fill
-            }
-
-            alert_data = build_alert_payload(
-                payload_source,
-                mode=execution_ctx.mode
-            )
-
-            router = AlertRouter(throttle=AlertThrottle())
-            event = AlertEvent(alert_data)
-            router.emit(event)
-
-            engine_logger.info(f"🔔 ALERT SUCCESS | {symbol}")
-
+            alert_router = AlertRouter(AlertThrottle())
+            alert_router.emit({
+                "symbol": symbol,
+                "signal": getattr(intent, "side", "N/A"),
+                "confidence": getattr(intent, "confidence", 0),
+                "entry": entry_price,
+                "stop": intent.stop,
+                "target": intent.target,
+                "message": f"✅ TRADE PLACED ON {symbol} | Size: {pos_size}",
+                "type": "EXECUTION_CONFIRMATION"
+            })
+            print(f"✅ EXECUTION ALERT SENT: {symbol}")
         except Exception as e:
-            engine_logger.error(f"❌ Alert failed for {symbol}: {e}")
+            print(f"❌ EXECUTION ALERT ERROR: {e}")
 
         return fill
 
+    def manage_ttl(self, mode: str):
+        """
+        TTL ENGINE: Purges 'Zombie' trades held beyond MAX_HOLD_MINUTES.
+        """
+        active_trades = PaperTradeStore.get_active(mode)
+        now = datetime.now(timezone.utc)
+
+        for trade in active_trades:
+            opened_at = datetime.fromisoformat(trade["opened_at"])
+            duration_mins = (now - opened_at).total_seconds() / 60
+
+            if duration_mins > self.MAX_HOLD_MINUTES:
+                engine_logger.info(f"⏱️ TTL EXPIRED | {trade['symbol']} | Held {duration_mins:.1f}m. Closing.")
+                self.settle_trade(trade, pnl=0.0)
+
     def settle_trade(self, trade: dict, pnl: float):
-        """
-        Updates safety metrics and symbols store when a trade closes.
-        """
+        """Finalizes trade records in the safety ledger and symbol store."""
         symbol = trade.get('symbol', 'UNKNOWN')
-        engine_logger.info(f"Settling {symbol} | PnL: {pnl}")
-        
         self.safety.record_trade(pnl)
+        
+        trade["status"] = "SETTLED"
+        trade["closed_at"] = datetime.now(timezone.utc).isoformat()
         
         self.symbol_store.update(symbol, {
             "status": "SETTLED", 
             "last_pnl": pnl,
-            "closed_at": datetime.now(timezone.utc).isoformat()
+            "closed_at": trade["closed_at"]
         })

@@ -4,13 +4,15 @@ def format_execution_intent(payload: dict) -> str:
     """
     Safe formatter — NEVER crashes Telegram.
     
-    ✔ Uses a nested safe() helper to force string conversion and handle None.
-    ✔ Wrapped in a global try/except to prevent total pipeline failure.
-    ✔ Strips leading/trailing whitespace for a clean Telegram bubble.
+    ✔ 🧪 DEBUG: Logs exact input payload for troubleshooting.
+    ✔ Uses a nested safe() helper to force string conversion.
+    ✔ 🛡️ FALLBACK: Returns a basic emergency message if formatting fails.
     """
+    # 🧾 DEBUG: TRACK INPUT
+    print("🧾 FORMATTER INPUT:", payload)
 
     if not payload or not isinstance(payload, dict):
-        return None
+        return "⚠️ Received empty or invalid signal payload."
 
     # Helper to ensure we never join or format a NoneType
     def safe(val, default="-"):
@@ -42,7 +44,7 @@ def format_execution_intent(payload: dict) -> str:
         mode = safe(payload.get("mode"), default="PAPER")
 
         # --------------------------------------------------
-        # 🏗️ 2. MESSAGE CONSTRUCTION
+        # 🏗️ 2. PRIMARY MESSAGE CONSTRUCTION
         # --------------------------------------------------
         # Determine emoji based on side
         emoji = "🟢" if side in ("LONG", "BUY") else "🔴" if side in ("SHORT", "SELL") else "📊"
@@ -64,6 +66,25 @@ def format_execution_intent(payload: dict) -> str:
         return message
 
     except Exception as e:
-        # Log the error but return None so the router knows not to send a broken message
-        print(f"❌ FORMATTER ERROR: {e}")
-        return None
+        print(f"❌ PRIMARY FORMATTER FAILED: {e}")
+        
+        # --------------------------------------------------
+        # 🔥 FALLBACK FORMATTER (NEVER RETURN NONE)
+        # --------------------------------------------------
+        try:
+            fallback_symbol = payload.get("symbol", "UNKNOWN")
+            fallback_side = payload.get("side") or payload.get("signal") or "N/A"
+            fallback_entry = payload.get("entry") or payload.get("price") or "N/A"
+            fallback_conf = payload.get("confidence", 0)
+
+            return f"""
+🚨 EMERGENCY SIGNAL LOG 🚨
+Symbol: {fallback_symbol}
+Side: {fallback_side}
+Entry: {fallback_entry}
+Confidence: {fallback_conf}
+(Full formatting failed, but signal was captured)
+            """.strip()
+        except Exception as fallback_err:
+            print(f"❌ TOTAL FORMATTER COLLAPSE: {fallback_err}")
+            return "⚠️ A signal was detected but formatting completely failed. Check console logs."

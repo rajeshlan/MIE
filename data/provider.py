@@ -1,3 +1,5 @@
+# data/provider.py
+
 import time
 import requests
 import pandas as pd
@@ -158,10 +160,6 @@ class MarketDataProvider:
                 )
                 return None
 
-            # Do NOT gate on ws_feed.is_alive(): _last_message_ts starts at 0 so
-            # is_alive is false until the first WS tick, which blocked the whole
-            # pipeline. CandleRouter.get_safe_df() falls back to REST when WS
-            # buffers are still warming up.
             df = self.router.get_safe_df(
                 provider=self,
                 symbol=symbol,
@@ -215,7 +213,18 @@ class MarketDataProvider:
                 ["open", "high", "low", "close", "volume"]
             ].astype(float)
 
+            # 🔥 CRITICAL FIX: Indexing, Sorting, and Deduplication
             df.set_index("timestamp", inplace=True)
+            df.sort_index(inplace=True)
+            
+            # 🧪 ADD DEBUG (TEMP)
+            print(f"[{symbol}] INDEX TYPE: {type(df.index)}")
+            print(f"[{symbol}] IS SORTED: {df.index.is_monotonic_increasing}")
+            print(f"[{symbol}] DUPLICATES: {df.index.duplicated().sum()}")
+            
+            # 🛡️ SAFETY: Remove duplicates and NaNs
+            df = df[~df.index.duplicated(keep="last")]
+            df.dropna(inplace=True)
 
             self._fetch_cache[cache_key] = {"ts": now, "df": df}
             return df

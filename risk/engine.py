@@ -93,21 +93,23 @@ class RiskEngine:
 
         allowed, reason = self.safety_check()
         if not allowed:
-            decision.update({
+            decision = {
+                **decision,
                 "approved": False,
                 "verdict": Verdict.BLOCK,
                 "notes": [f"SAFETY: {reason}"],
                 "safety": self.safety_snapshot(),
-            })
+            }
             return decision
 
         if decision.get("signal") is None:
-            decision.update({
+            decision = {
+                **decision,
                 "approved": False,
                 "verdict": Verdict.SKIP,
                 "notes": ["No signal generated"],
                 "safety": self.safety_snapshot(),
-            })
+            }
             return decision
 
         decision["setup_grade"] = grade_setup(decision)
@@ -154,20 +156,22 @@ class RiskEngine:
             base_floor * MIN_FLOOR_FACTOR,
         )
 
-        if confidence < required_conf:
-            decision.update({
+        if confidence in None or confidence < required_conf:
+            decision = {
+                **decision,
                 "approved": False,
                 "verdict": Verdict.BLOCK,
                 "notes": [f"Grade {grade} requires ≥ {required_conf:.2f}"],
                 "safety": self.safety_snapshot(),
-            })
+            }
             return decision
 
-        decision.update({
+        decision = {
+            **decision,
             "approved": True,
             "verdict": Verdict.APPROVE,
             "safety": self.safety_snapshot(),
-        })
+        }
 
         # ✅ TRADE CONSTRUCTION
         decision = self._construct_trade(decision)
@@ -226,7 +230,7 @@ class RiskEngine:
             risk_multiplier = 1.00
 
         # ----------------------------------------
-        # 2. Portfolio Volatility Governor (🔥)
+        # 2. Portfolio Volatility Governor
         # ----------------------------------------
         market_volatility = getattr(self.risk_profile, "market_volatility", 0.02)
 
@@ -242,11 +246,6 @@ class RiskEngine:
         # Apply both multipliers to the base risk
         current_risk_pct = base_risk * risk_multiplier * volatility_multiplier
         risk_amount = equity * current_risk_pct
-
-        # ----------------------------------------
-        # 📊 LOG VOLATILITY GOVERNANCE
-        # ----------------------------------------
-        print(f"📊 VOL GOV | vol={market_volatility:.4f} | risk_multiplier={risk_multiplier:.2f} | final_risk_pct={current_risk_pct*100:.2f}%")
 
         # ----------------------------------------
         # 3. Final Trade Sizing
@@ -269,7 +268,8 @@ class RiskEngine:
         position_size_units = risk_amount / risk_per_unit
         position_size_usd = position_size_units * entry
 
-        decision.update({
+        decision = {
+            **decision,
             "entry_price": round(entry, 6),
             "stop_loss": round(stop_loss, 6),
             "take_profit": round(take_profit, 6),
@@ -279,6 +279,6 @@ class RiskEngine:
             "applied_risk_pct": round(current_risk_pct * 100, 2),
             "drawdown_multiplier": risk_multiplier,
             "volatility_multiplier": volatility_multiplier,
-        })
+        }
 
         return decision

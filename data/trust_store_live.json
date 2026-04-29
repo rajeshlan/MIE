@@ -14,14 +14,21 @@
         "trust": 0.5957
       },
       "TRENDING": {
-        "samples": 389,
-        "wins": 196,
+        "samples": 393,
+        "wins": 198,
         "trust": 0.7519
       },
       "RANGING": {
         "samples": 20,
         "wins": 8,
         "trust": 0.7
+      }
+    },
+    "ICT_CORE": {
+      "UNKNOWN": {
+        "samples": 2,
+        "wins": 0,
+        "trust": 0.5
       }
     }
   },

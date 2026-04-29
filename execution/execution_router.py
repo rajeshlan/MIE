@@ -17,11 +17,13 @@ class ExecutionRouter:
         self,
         *,
         paper_executor,
+        active_trade_store,  # ✅ Required for Fix 1
         shadow_executor=None,
         live_executor=None,
         allow_live_orders: bool = False,
     ):
         self.paper_executor = paper_executor
+        self.active_trade_store = active_trade_store
         self.shadow_executor = shadow_executor
         self.live_executor = live_executor
         self.allow_live_orders = allow_live_orders
@@ -34,10 +36,48 @@ class ExecutionRouter:
         if intent is None:
             return None
 
-        mode = intent.mode
+        # Determine mode/metadata from intent object
+        mode = getattr(intent, "mode", "PAPER")
+        symbol = getattr(intent, "symbol", "UNKNOWN")
+        confidence = getattr(intent, "confidence", 0)
 
         # --------------------------------------------------
-        # 🟢 LIVE EXECUTION (REAL MONEY)
+        # 🚫 1. GLOBAL VALIDATION GATE (BLOCK INVALID EXECUTION)
+        # --------------------------------------------------
+        entry = getattr(intent, "entry", None)
+        stop = getattr(intent, "stop", None)
+        
+        if entry is None or stop is None:
+            print(f"❌ EXECUTION BLOCKED | {symbol} | Missing Entry ({entry}) or SL ({stop})")
+            engine_logger.error(f"Execution blocked for {symbol}: Missing critical price levels.")
+            return None
+
+        # --------------------------------------------------
+        # 🚦 2. ROUTER-LEVEL CONFIDENCE GATE (FIX 2)
+        # --------------------------------------------------
+        MIN_CONFIDENCE = 0.5
+        
+        if confidence is None or confidence < MIN_CONFIDENCE:
+            print(f"❌ EXECUTION BLOCKED | {symbol} | Low Confidence: {confidence:.4f}")
+            return None
+
+        # --------------------------------------------------
+        # 🚫 3. DUPLICATE TRADE PREVENTION (FIX 1)
+        # --------------------------------------------------
+        # Check against the trade store before calling executors
+        if hasattr(self.active_trade_store, "is_active"):
+            if self.active_trade_store.is_active(symbol):
+                print(f"⚠️ BLOCKED: {symbol} already has active trade")
+                return None
+        elif hasattr(self.active_trade_store, "get_active"):
+            # Fallback if the store uses a list-based check
+            active_symbols = [t.get("symbol") for t in self.active_trade_store.get_active(mode)]
+            if symbol in active_symbols:
+                print(f"⚠️ BLOCKED: {symbol} already has active trade (via list check)")
+                return None
+
+        # --------------------------------------------------
+        # 🟢 4. LIVE EXECUTION (REAL MONEY)
         # --------------------------------------------------
         if mode == "LIVE":
             if not self.allow_live_orders:
@@ -53,21 +93,24 @@ class ExecutionRouter:
             )
 
         # --------------------------------------------------
-        # 🟡 PAPER / DRY RUN / REPLAY
+        # 🟡 5. PAPER / DRY RUN / REPLAY
         # --------------------------------------------------
         elif mode in ("LIVE_DRY_RUN", "REPLAY", "PAPER"):
             if not self.paper_executor:
                 engine_logger.error("PAPER EXECUTOR NOT WIRED")
                 return None
 
-            # CRITICAL: Returning the executor result to caller (main.py)
+            # 🎯 DEBUG CALL: Verify the handoff is happening
+            print(f"🔥 ROUTING TO PAPER EXECUTOR: {symbol} | approved={getattr(intent, 'approved', False)} | mode={mode}")
+
+            # CRITICAL: Returning the executor result to caller
             return self.paper_executor.execute(
                 intent=intent,
                 execution_ctx=execution_ctx,
             )
 
         # --------------------------------------------------
-        # 🟣 SHADOW EXECUTION (PARALLEL TESTING)
+        # 🟣 6. SHADOW EXECUTION (PARALLEL TESTING)
         # --------------------------------------------------
         elif mode == "SHADOW":
             if not self.shadow_executor:
@@ -80,7 +123,7 @@ class ExecutionRouter:
             )
 
         # --------------------------------------------------
-        # 🔴 ERROR CASE
+        # 🔴 7. ERROR CASE
         # --------------------------------------------------
         else:
             engine_logger.error(f"UNKNOWN EXECUTION MODE: {mode}")

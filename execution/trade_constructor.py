@@ -1,5 +1,3 @@
-# execution/trade_constructor.py
-
 import logging
 from typing import Optional, Dict, Any
 # ✅ IMPORT CENTRALIZED PRECISION TOOL
@@ -13,16 +11,16 @@ def build_futures_trade_from_atr(
     entry_price: float,
     atr: Optional[float] = None,
     regime: str = "RANGE",
-    rr: Optional[float] = 1.5,
+    rr: Optional[float] = 2.0,  # 🔥 FIXED: Defaulting to 2.0
     **kwargs,
 ) -> Optional[Dict[str, Any]]:
     """
     Builds a robust futures trade with dynamic precision and ATR-based protection.
     
+    ✔ 🧠 1:2 MINIMUM R:R: Forced 2.0 ratio to ensure positive expectancy.
     ✔ ATR GUARD: Rejects trades with < 0.1% volatility.
-    ✔ FALLBACK FIX: Uses 0.5% volatility (FIX 3) if ATR data is missing.
-    ✔ STOP GUARD: Prevents "Stop Explosions" by requiring a 0.1% min distance (FIX 2).
-    ✔ VISIBILITY: Risk Debug Print for instant terminal feedback.
+    ✔ FALLBACK FIX: Uses 0.5% volatility if ATR data is missing.
+    ✔ STOP GUARD: Prevents "Stop Explosions" by requiring a 0.1% min distance.
     """
 
     # --------------------------------------------------
@@ -52,17 +50,20 @@ def build_futures_trade_from_atr(
         return None
 
     # --------------------------------------------------
-    # 🛡️ 3. RISK PARAMETERS
+    # 🛡️ 3. RISK PARAMETERS (FORCED 1:2 R:R)
     # --------------------------------------------------
     atr_multiplier = 1.2
     
+    # 🔥 STEP 4: FORCE 1:2 MINIMUM
+    RR_RATIO = 2.0
+    
     try:
-        safe_rr = float(rr) if rr is not None else 1.5
+        # Use the higher value between strategy input and our hard 2.0 floor
+        input_rr = float(rr) if rr is not None else RR_RATIO
+        final_rr = max(input_rr, RR_RATIO) 
     except (ValueError, TypeError):
-        logger.error(f"Invalid RR value '{rr}' for {symbol}. Defaulting to 1.5")
-        safe_rr = 1.5
+        final_rr = RR_RATIO
         
-    final_rr = max(safe_rr, 1.5) 
     stop_distance = atr * atr_multiplier
 
     # --------------------------------------------------
@@ -71,9 +72,11 @@ def build_futures_trade_from_atr(
     side_upper = side.upper()
     if side_upper in ["BUY", "LONG", "UP"]:
         stop_loss = entry_price - stop_distance
+        # 🔥 Forced Calculation
         take_profit = entry_price + (stop_distance * final_rr)
     else:
         stop_loss = entry_price + stop_distance
+        # 🔥 Forced Calculation
         take_profit = entry_price - (stop_distance * final_rr)
 
     # --------------------------------------------------
@@ -82,23 +85,24 @@ def build_futures_trade_from_atr(
     risk = abs(entry_price - stop_loss)
     reward = abs(take_profit - entry_price)
 
-    # ✅ FIX 2: MIN STOP DISTANCE (POST-CALCULATION GUARD)
-    min_stop_pct = 0.001  # 0.1% floor
+    # ✅ FIX 2: MIN STOP DISTANCE (0.1% floor)
+    min_stop_pct = 0.001 
     if (risk / entry_price) < min_stop_pct:
-        logger.warning(
-            f"🚫 STOP TOO TIGHT | {symbol} | Calculated Risk: {risk:.6f} "
-            f"({(risk/entry_price)*100:.3f}%) is < 0.1% floor. Skipping."
-        )
+        logger.warning(f"🚫 STOP TOO TIGHT | {symbol} | Risk: {(risk/entry_price)*100:.3f}% < 0.1% floor.")
         return None
 
     if risk <= 0:
-        logger.warning(f"⚠️ ZERO RISK DISTANCE — skipping {symbol}")
         return None
 
     # --------------------------------------------------
     # ⏱️ 6. DYNAMIC TTL (TIME-TO-LIVE)
     # --------------------------------------------------
-    max_hold = 15 if regime == "TRENDING" else 5
+    if regime == "TRENDING":
+        max_hold = 30
+    elif regime == "RANGING":
+        max_hold = 15
+    else:
+        max_hold = 10 
 
     # --------------------------------------------------
     # 📝 7. BUILD CANONICAL TRADE OBJECT
@@ -113,17 +117,12 @@ def build_futures_trade_from_atr(
         "max_hold_minutes": max_hold,
     }
 
-    # 🔥 FIX 4: RISK DEBUG PRINT (Instant Visibility)
+    # 🔥 FIX 4: RISK DEBUG PRINT
     print(
         f"🔍 RISK DEBUG | {symbol} | stop_dist={risk:.4f} ({(risk/entry_price)*100:.2f}%) | "
-        f"RR={trade['rr']} | side={trade['side']}"
+        f"RR={trade['rr']} | side={trade['side']} | TTL={max_hold}m"
     )
 
-    # 🧠 VISIBILITY: LOGGING
-    logger.info(
-        f"🚀 TRADE BUILT | {symbol} | {trade['side']} | Entry: {trade['entry']} | "
-        f"SL: {trade['stop']} | TP: {trade['target']} | "
-        f"RR: {trade['rr']} | TTL: {max_hold}m"
-    )
+    logger.info(f"🚀 TRADE BUILT | {symbol} | {trade['side']} | RR: {trade['rr']}")
 
     return trade

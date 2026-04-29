@@ -22,11 +22,9 @@ class AlertRouter:
     def emit(self, event):
         """
         Routes AlertEvents through safety gates to Telegram.
+        Unified method: emit()
         """
-        # 🧪 DEBUG: ENTRY POINT
-        print("\n🧪 [ROUTER] --- NEW SIGNAL DETECTED ---")
-
-        # Handle both raw dicts and AlertEvent objects
+        # 📥 STEP 1: EXTRACT PAYLOAD
         if hasattr(event, "to_dict"):
             payload = event.to_dict()
         elif isinstance(event, dict):
@@ -34,10 +32,22 @@ class AlertRouter:
         else:
             payload = getattr(event, "payload", {})
 
+        # --------------------------------------------------
+        # 🚫 1. IDLE SIGNAL GATE (BLOCK UNAPPROVED)
+        # --------------------------------------------------
+        is_execution = payload.get("type") == "EXECUTION_CONFIRMATION"
+        
+        # 🔥 FINAL FIX: Drop any signal that isn't approved unless it's an execution receipt
+        if not payload.get("approved") and not is_execution:
+            return 
+
         symbol = payload.get("symbol") or "UNKNOWN"
+        
+        # 🧪 DEBUG: ENTRY POINT
+        print(f"\n🧪 [ROUTER] --- NEW SIGNAL DETECTED: {symbol} ---")
 
         # --------------------------------------------------
-        # 🧠 GATE 1: CONTEXTUAL RE-ALERT (DEDUPLICATION)
+        # 🧠 2. CONTEXTUAL RE-ALERT (DEDUPLICATION)
         # --------------------------------------------------
         if not self.context.should_realert(payload):
             print(f"❌ [ROUTER] BLOCKED BY CONTEXT: {symbol} (Price/Metrics haven't changed enough)")
@@ -46,21 +56,30 @@ class AlertRouter:
         print(f"✅ [ROUTER] PASSED CONTEXT GATE: {symbol}")
 
         # --------------------------------------------------
-        # 🚦 GATE 2: THROTTLE (RATE LIMITING)
+        # 🚦 3. THROTTLE (RATE LIMITING)
         # --------------------------------------------------
+        print(f"⛔ THROTTLE CHECK: {symbol}")
+        
         if not self.throttle.should_emit(payload):
-            print(f"❌ [ROUTER] BLOCKED BY THROTTLE: {symbol} (Rate limit reached)")
-            return
-
-        print(f"✅ [ROUTER] PASSED THROTTLE GATE: {symbol}")
+            # Bypass throttle only for critical execution confirmations
+            if is_execution:
+                print(f"⚠️ [ROUTER] THROTTLE HIT ON EXECUTION ALERT - BYPASSING TO ENSURE DELIVERY")
+            else:
+                print(f"⚠️ [ROUTER] THROTTLE BLOCKED: {symbol}")
+                return 
+        else:
+            print(f"✅ [ROUTER] PASSED THROTTLE GATE: {symbol}")
 
         # --------------------------------------------------
-        # 📣 GATE 3: SEND & RECORD
+        # 📣 4. SEND & RECORD
         # --------------------------------------------------
         print(f"🚀 [ROUTER] ALL GATES PASSED → DISPATCHING TO TELEGRAM: {symbol}")
 
-        # Dispatch to the bot
-        self.telegram.send(payload)
+        # Dispatch to the bot (Telegram)
+        try:
+            self.telegram.send(payload)
+        except Exception as e:
+            print(f"🚨 [ROUTER] TELEGRAM SEND CRASHED: {e}")
 
         # Sync with Live Event Stream for Dashboard tracking
         try:
@@ -70,6 +89,7 @@ class AlertRouter:
                     "symbol": symbol,
                     "severity": payload.get("severity") or "INFO",
                     "mode": payload.get("mode") or "PAPER",
+                    "type": payload.get("type") or "SIGNAL"
                 },
             )
         except Exception as e:

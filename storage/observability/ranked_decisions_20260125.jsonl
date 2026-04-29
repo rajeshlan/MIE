@@ -1,4 +1,0 @@
-{"ts": "2026-01-25T13:39:38.298446", "data": []}
-{"ts": "2026-01-25T13:49:07.680695", "data": [{"timestamp": "2026-01-25T13:49:07.440066", "symbol": "XRPUSDT", "timeframe": "5m", "mode": "REPLAY", "verdict": "APPROVE", "approved": true, "signal": "BUY", "strategy": "SMA_MACD", "confidence": 0.6, "setup_grade": null, "reason": null, "price": 1.8997, "wait_reason": null, "wait_age": null, "shadow": null, "entry": null, "stop": null, "target": null, "rr": null, "regime": "RANGING", "trust_score": null, "trust_action": "NONE", "trust_reason": null, "allocation": 0.0015, "rank_score": 0.25}]}
-{"ts": "2026-01-25T13:58:33.448233", "data": []}
-{"ts": "2026-01-25T14:02:40.090029", "data": []}

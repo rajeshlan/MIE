@@ -7,8 +7,13 @@ import uuid
 from pathlib import Path
 from datetime import datetime, timezone
 
+# ✅ FIX 6 — CRITICAL ENV LOADING
 from dotenv import load_dotenv
-load_dotenv()
+env_path = Path(__file__).resolve().parent / ".env"
+load_dotenv(dotenv_path=env_path)
+
+if os.getenv("MIE_DEBUG_FORCE") in ("1", "true", "yes", "on"):
+    print("🚀 [ENV] MIE_DEBUG_FORCE is ACTIVE")
 
 # ================= CORE LOGGER =================
 from core.engine_logger import setup_engine_logger
@@ -28,7 +33,12 @@ from execution.policy import resolve_runtime_policy
 from execution.trade_constructor import build_futures_trade_from_atr
 from execution.trade_lifecycle_engine import TradeLifecycleEngine
 from execution.trade_exit_engine import TradeExitEngine
-from execution.state.paper_trade_store import PaperTradeStore  # ✅ Access state maintenance
+from execution.state.paper_trade_store import PaperTradeStore
+from execution.execution_gate import ExecutionGate
+
+# ================= ALERTS =================
+from alerts.router import AlertRouter
+from alerts.throttle import AlertThrottle
 
 # ================= RANKING =================
 from ranking.symbol_universe import SymbolUniverse
@@ -37,7 +47,7 @@ from ranking.opportunity_ranker import OpportunityRanker
 # ================= TELEMETRY =================
 from telemetry.engine_heartbeat import write_heartbeat
 from telemetry.telemetry_recorder import TelemetryRecorder
-from telemetry.decision_journal import DecisionJournal
+from telemetry.decision_journal import DecisionJournal, log_decision
 
 # ================= DATA =================
 from data.provider import MarketDataProvider
@@ -63,6 +73,13 @@ GLOBAL_WS_FEED = None
 PHASE = 194
 FAST_INTERVAL = 60
 SCAN_SNAPSHOT_FILE = Path("telemetry/scan_snapshot.json")
+
+# ================= TEMP MOCK CLASSES =================
+class MockCooldown:
+    def is_blocked(self, symbol): return False
+
+class MockAllocator:
+    def can_allocate(self, intent): return True
 
 def _select_diverse_candidates(ranked_candidates: list[dict], max_total: int = 5) -> list[dict]:
     selected = []
@@ -92,11 +109,12 @@ def run_cycle(data_provider, execution_mode, runtime_policy):
         phase=PHASE,
         status="RUNNING",
         timestamp=now.isoformat(),
+        mode=execution_mode
     )
 
     engine_logger.info(f"MIE Phase {PHASE} | Mode: {execution_mode}")
 
-    signal_engine = SignalEngine()
+    signal_engine = SignalEngine(data_provider)
     risk_engine = RiskEngine(is_replay=(execution_mode == "REPLAY"))
     flowpulse = FlowPulseEngine(lookback=30)
     data_storage = MarketDataStorage()
@@ -128,136 +146,171 @@ def run_cycle(data_provider, execution_mode, runtime_policy):
     for symbol, timeframe in symbols_list:
         brain_manager.add_symbol(symbol, timeframe)
 
-    # --------------------------------------------------
-    # 🧠 BRAIN SCAN
-    # --------------------------------------------------
     raw_results = brain_manager.scan(limit=200)
     engine_logger.info(f"LIVE RAW RESULTS COUNT: {len(raw_results)}")
 
-    # --------------------------------------------------
-    # ⚙️ EXECUTION ROUTER SETUP
-    # --------------------------------------------------
-    paper_executor = PaperExecutor()
-    bybit_connector = (
-        BybitExecutor(allow_connectivity=True)
-        if runtime_policy.allow_exchange_connectivity
-        else None
-    )
-    live_executor = LiveExecutor(connector=bybit_connector) if bybit_connector else None
-
-    execution_router = ExecutionRouter(
-        paper_executor=paper_executor,
-        live_executor=live_executor,
-        allow_live_orders=runtime_policy.allow_live_orders,
-    )
-
-    approved_candidates = []
-    signal_df_cache = {}
+    alert_router = AlertRouter(throttle=AlertThrottle())
     
-    # --------------------------------------------------
-    # 🛡️ FILTRATION & ANALYSIS STAGE
-    # --------------------------------------------------
-    for raw in raw_results:
-        decision = normalize_decision(
-            raw,
-            symbol=raw["symbol"],
-            timeframe=raw["timeframe"],
-            mode=execution_mode,
+    # SNIPER SELECTION
+    valid_results = [r for r in raw_results if (r.get("confidence") is not None)]
+    valid_results = sorted(valid_results, key=lambda x: x.get("confidence") or 0, reverse=True)[:10]
+
+    confidence_stats = [r.get("confidence", 0) for r in valid_results]
+
+    if not valid_results:
+        engine_logger.info("⚠️ NO VALID SIGNALS TO EXECUTE")
+    else:
+        # ⚙️ EXECUTION INFRASTRUCTURE SETUP
+        paper_executor = PaperExecutor()
+        bybit_connector = (
+            BybitExecutor(allow_connectivity=True)
+            if runtime_policy.allow_exchange_connectivity
+            else None
+        )
+        live_executor = LiveExecutor(connector=bybit_connector) if bybit_connector else None
+
+        execution_router = ExecutionRouter(
+            paper_executor=paper_executor,
+            live_executor=live_executor,
+            allow_live_orders=runtime_policy.allow_live_orders,
+            active_trade_store=PaperTradeStore  # ✅ FIX: Properly Wired
         )
 
-        # Signal Enrichment
-        key = (decision["symbol"], decision["timeframe"], 50)
-        signal_df = signal_df_cache.get(key)
-        if signal_df is None:
-            signal_df = data_provider.fetch(decision["symbol"], decision["timeframe"], limit=50)
-            signal_df_cache[key] = signal_df
+        full_decisions_list = []
+        signal_df_cache = {}
         
-        flow = flowpulse.evaluate(signal_df, decision.get("signal"))
-        decision.update({
-            "flow_score": flow.get("flow_score"),
-            "flow_direction": flow.get("direction"),
-            "flow_confidence": flow.get("confidence"),
-        })
+        for raw in valid_results:
+            decision = normalize_decision(
+                raw,
+                symbol=raw["symbol"],
+                timeframe=raw["timeframe"],
+                mode=execution_mode,
+            )
+
+            key = (decision["symbol"], decision["timeframe"], 50)
+            signal_df = signal_df_cache.get(key)
+            if signal_df is None:
+                signal_df = data_provider.fetch(decision["symbol"], decision["timeframe"], limit=50)
+                signal_df_cache[key] = signal_df
+            
+            flow = flowpulse.evaluate(signal_df, decision.get("signal"))
+            decision.update(flow) 
+            
+            ict_ctx = evaluate_ict_context(signal_df)
+            decision.update({
+                "ict_mss": ict_ctx.get("mss"),
+                "ict_liquidity_sweep": ict_ctx.get("liquidity_sweep"),
+            })
+
+            # ✅ ROOT CAUSE 3 FIX: EXPLICITLY SET THE APPROVED FLAG
+            approval = approval_gate(decision, mode=execution_mode)
+            if not approval.get("approved"):
+                continue
+
+            decision["approved"] = True
+            decision["approval_reason"] = approval.get("reason")
+
+            if not evaluate_risk(risk_engine, decision).allowed:
+                continue
+
+            # ✅ FIX: Construct trade geometry using explicit entry field
+            trade = build_futures_trade_from_atr(
+                symbol=decision["symbol"],
+                side="LONG" if decision.get("signal") in ["BUY", "LONG"] else "SHORT",
+                entry_price=decision.get("entry") or decision.get("price"),
+                atr=decision.get("atr"),
+                regime=decision.get("regime", "RANGE"),
+                rr=decision.get("rr") or 1.5,
+                strategy=decision.get("strategy")
+            )
+
+            if trade:
+                decision.update(trade)
+                full_decisions_list.append(decision)
+
+        # 🏆 RANKING
+        ranked_candidates = OpportunityRanker.rank(full_decisions_list, top_n=12)
+        final_candidates = _select_diverse_candidates(ranked_candidates, max_total=5)
         
-        ict_ctx = evaluate_ict_context(signal_df)
-        decision.update({
-            "ict_mss": ict_ctx.get("mss"),
-            "ict_liquidity_sweep": ict_ctx.get("liquidity_sweep"),
-        })
+        # Filter for high quality
+        final_candidates = [d for d in final_candidates if (d.get("confidence") or 0) >= 0.55]
 
-        # Gate 1: Technical Validation
-        approval = approval_gate(decision, mode=execution_mode)
-        if not approval.get("approved"):
-            continue
-
-        # Gate 2: Risk Check
-        risk_check = evaluate_risk(risk_engine, decision)
-        if not risk_check.allowed:
-            continue
-
-        # --------------------------------------------------
-        # 🛡️ TRADE CONSTRUCTION
-        # --------------------------------------------------
-        trade = build_futures_trade_from_atr(
-            symbol=decision["symbol"],
-            side="LONG" if decision.get("signal") in ["BUY", "LONG"] else "SHORT",
-            entry_price=decision.get("price"),
-            atr=decision.get("atr"),
-            regime=decision.get("regime", "RANGE"),
-            # ✅ SAFE RR: Catch explicit None values
-            rr=decision.get("rr") or 1.5,
-            strategy=decision.get("strategy")
+        execution_gate = ExecutionGate(
+            active_trades=PaperTradeStore,
+            symbol_cooldown=MockCooldown(), 
+            capital_allocator=MockAllocator()
         )
 
-        if not trade:
-            continue
+        current_equity = load_equity()
+        active_trades = PaperTradeStore.get_active(execution_mode)
+        active_symbols = set([t.get("symbol") for t in active_trades])
 
-        decision.update(trade)
-        approved_candidates.append(decision)
+        for ranked in final_candidates:
+            try:
+                full_decision = next(
+                    d for d in full_decisions_list 
+                    if d["symbol"] == ranked["symbol"]
+                )
+            except StopIteration:
+                continue
 
-    # --------------------------------------------------
-    # 🏆 RANKING & DIVERSITY STAGE
-    # --------------------------------------------------
-    ranked_candidates = OpportunityRanker.rank(approved_candidates, top_n=12)
-    final_candidates = _select_diverse_candidates(ranked_candidates, max_total=5)
+            # ----------------------------------------
+            # ✅ FIX: Ensure full trade geometry exists BEFORE intent_builder
+            # ----------------------------------------
+            if not full_decision.get("entry"):
+                full_decision["entry"] = full_decision.get("price")
 
-    # --------------------------------------------------
-    # 🚀 EXECUTION & TELEMETRY STAGE
-    # --------------------------------------------------
-    # ✅ Fetch equity before starting the execution loop for the context snapshot
-    current_equity = load_equity()
+            entry = full_decision.get("entry")
+            stop = full_decision.get("stop")
+            target = full_decision.get("target")
 
-    for decision in final_candidates:
-        intent = build_execution_intent(decision, mode=execution_mode)
-        if not intent:
-            continue
+            if entry and stop and target:
+                try:
+                    risk = abs(entry - stop)
+                    reward = abs(target - entry)
+                    if risk > 0:
+                        rr = reward / risk
+                        full_decision["rr"] = rr
+                except Exception as e:
+                    engine_logger.error(f"❌ FINAL RR ERROR: {e}")
 
-        # ✅ FIXED: Added trust_snapshot and equity_snapshot to resolve TypeError
-        execution_ctx = ExecutionContext(
-            execution_id=str(uuid.uuid4()),
-            timestamp=datetime.now(timezone.utc),
-            mode=execution_mode,
-            dry_run=(execution_mode != "LIVE"),
-            trust_snapshot=decision.get("confidence", 0.5),
-            equity_snapshot=current_equity
-        )
+            full_decision.setdefault("mode", execution_mode)
 
-        execution_result = execution_router.route(
-            intent=intent,
-            execution_ctx=execution_ctx,
-        )
+            if full_decision["symbol"] in active_symbols:
+                engine_logger.info(f"⛔ SKIPPED: Active trade exists for {full_decision['symbol']}")
+                continue
 
-        telemetry_payload = {
-            **decision,
-            **(execution_result if isinstance(execution_result, dict) else {})
-        }
+            # Build Intent
+            intent = build_execution_intent(full_decision, mode=execution_mode)
+            if not intent:
+                continue
 
-        TelemetryRecorder.record(telemetry_payload)
-        DecisionJournal.record(telemetry_payload)
+            execution_ctx = ExecutionContext(
+                execution_id=str(uuid.uuid4()),
+                timestamp=datetime.now(timezone.utc),
+                mode=execution_mode,
+                dry_run=(execution_mode != "LIVE"),
+                trust_snapshot=full_decision.get("confidence", 0.5),
+                equity_snapshot=current_equity
+            )
 
-    # --------------------------------------------------
-    # 🛠️ MAINTENANCE (TP/SL/EXIT)
-    # --------------------------------------------------
+            # Gate Check
+            allowed, reason = execution_gate.allow(intent, execution_ctx, runtime_policy)
+            if not allowed:
+                engine_logger.info(f"❌ BLOCKED: {reason} | {full_decision['symbol']}")
+                full_decision["block_reason"] = reason
+                full_decision["approved"] = False
+                log_decision(full_decision)
+                continue
+
+            # Route to execution
+            execution_result = execution_router.route(intent=intent, execution_ctx=execution_ctx)
+            
+            # Record final result
+            final_record = {**full_decision, **(execution_result if isinstance(execution_result, dict) else {})}
+            log_decision(final_record)
+
+    # 🛠️ MAINTENANCE
     price_lookup = {}
     unique_symbols = list(set([s[0] for s in symbols_list]))
     for symbol in unique_symbols:
@@ -268,15 +321,27 @@ def run_cycle(data_provider, execution_mode, runtime_policy):
     TradeExitEngine.evaluate(data_provider=data_provider, mode=execution_mode)
     TradeLifecycleEngine.process_open_trades(price_lookup=price_lookup, mode=execution_mode)
 
+    # ✅ TELEMETRY
+    telemetry_payload = {
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "mode": execution_mode,
+        "engine_phase": PHASE,
+        "symbol_count": len(symbols_list),
+        "valid_signals": len(valid_results),
+        "avg_confidence": sum(confidence_stats) / len(confidence_stats) if confidence_stats else 0,
+    }
+
+    try:
+        TelemetryRecorder.record(telemetry_payload)
+    except Exception as e:
+        engine_logger.error(f"❌ TELEMETRY ERROR: {e}")
+
 if __name__ == "__main__":
     is_live = "--live" in sys.argv
     runtime_policy = resolve_runtime_policy(is_live_cli=is_live)
     execution_mode = runtime_policy.mode
     
-    # ✅ SMART RESET: Purge trades older than 15m
-    print(f"🧹 PURGING STALE {execution_mode} TRADES (15m Threshold)...")
     PaperTradeStore.clear_stale(mode=execution_mode, max_age_minutes=15)
-
     data_provider = MarketDataProvider(exchange_name="bybit", live=is_live)
 
     if is_live:

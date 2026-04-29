@@ -5,7 +5,7 @@ class DecisionGuard:
     def approve(self, decision: dict) -> dict:
         confidence = decision.get("confidence", 0)
 
-        if confidence < self.min_confidence:
+        if confidence is None or confidence < self.min_confidence:
             decision["approved"] = False
             decision["guard_reason"] = f"Confidence {confidence:.2f} < {self.min_confidence}"
         else:

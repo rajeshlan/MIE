@@ -1,158 +1,127 @@
+# signals/scoring/signal_quality.py
+
 from dataclasses import dataclass
+import logging
 
 # 🔌 PHASE-116 — MULTI-TF CONFLUENCE
 from analytics.multi_tf_confluence import MultiTFConfluenceEngine
 
+logger = logging.getLogger("MIE")
 
 @dataclass
 class SignalQualityBreakdown:
-    structure: float
-    momentum: float
-    volatility: float
-    regime: float
+    """
+    Standardized return object for the Scoring Pipeline.
+    Initializes to 0.0 to ensure safety during data gaps.
+    """
+    structure: float = 0.0
+    momentum: float = 0.0
+    volatility: float = 0.0
+    regime: float = 0.0
     multi_tf: float = 0.0
     metadata: dict | None = None
 
-    @property
     def total(self) -> float:
-        return round(
-            self.structure
-            + self.momentum
-            + self.volatility
-            + self.regime
-            + self.multi_tf,
-            2
+        """
+        Calculates final score. 
+        Normalization: Converts the internal additive scores into a 0–1 decimal.
+        Note: The score is capped at 1.0 per instructions.
+        """
+        raw = (
+            self.structure +
+            self.momentum +
+            self.volatility +
+            self.regime +
+            self.multi_tf
         )
-
+        return min(round(raw, 4), 1.0)
 
 class SignalQualityScorer:
     """
-    PHASE-116 — SIGNAL QUALITY SCORING (EXTENDED)
-
-    Produces a 0–100 quality score.
-    NO gating.
-    NO rejection.
+    PHASE-116 — SIGNAL QUALITY SCORING (STRICT GATEWAY)
+    
+    Architecture:
+    - 🛡️ DATA SAFETY: Uses getattr() to prevent crashes.
+    - ✅ FIX 3: Implements robust scoring logic to prevent 0.0 returns.
     """
 
-    # -------------------------------
-    # BASE WEIGHTS (sum = 100)
-    # -------------------------------
-    STRUCTURE_WEIGHT = 35.0
-    MOMENTUM_WEIGHT = 25.0
-    VOLATILITY_WEIGHT = 20.0
-    REGIME_WEIGHT = 20.0
-
-    # -------------------------------
-    # MULTI-TF CONTRIBUTION
-    # -------------------------------
-    MULTI_TF_MAX = 15.0  # soft additive bonus
-
     def __init__(self, provider):
-        # Initialized ONCE per engine lifecycle
         self.multi_tf_engine = MultiTFConfluenceEngine(provider)
 
-    # --------------------------------------------------
-    # MAIN SCORER
-    # --------------------------------------------------
     def score(self, intent, market_ctx) -> SignalQualityBreakdown:
         """
-        intent      → trade intent (entry, stop, target, rr, confidence)
-        market_ctx  → market snapshot (atr, regime, volatility_state)
+        Main entry point. Uses additive logic to build the signal score.
         """
+        # ✅ FIX 3 — MINIMUM WORKING LOGIC (PREVENTS 0.0 RETURNS)
+        structure_score = 0.0
+        momentum_score = 0.0
+        volatility_score = 0.0
+        regime_score = 0.0
 
-        structure = self._score_structure(intent)
-        momentum = self._score_momentum(intent)
-        volatility = self._score_volatility(intent, market_ctx)
-        regime = self._score_regime(intent, market_ctx)
+        # 1. Flow Score Contribution
+        if getattr(intent, "flow_score", 0) > 20:
+            momentum_score += 0.2
 
-        # --------------------------------------------------
-        # 🔗 MULTI-TF CONFLUENCE
-        # --------------------------------------------------
-        tf_result = self.multi_tf_engine.evaluate(
-            symbol=intent.symbol,
-            direction=intent.side,
-        )
+        # 2. Setup Grade Presence
+        if getattr(intent, "setup_grade", None) in ["A", "B"]:
+            structure_score += 0.3
 
-        tf_score = min(
-            max(tf_result.get("confluence_score", 0.0), 0.0),
-            self.MULTI_TF_MAX,
-        )
+        # 3. ICT Market Structure Shift (MSS)
+        if getattr(intent, "ict_mss", None):
+            regime_score += 0.2
 
-        return SignalQualityBreakdown(
-            structure=structure,
-            momentum=momentum,
-            volatility=volatility,
-            regime=regime,
-            multi_tf=tf_score,
+        # 4. ICT Liquidity Targets
+        if getattr(intent, "ict_liquidity_pool", None):
+            volatility_score += 0.2
+
+        # 🔗 5. MULTI-TF CONFLUENCE (Additive Bonus)
+        symbol = getattr(intent, "symbol", None)
+        side = getattr(intent, "side", None)
+        
+        tf_bonus = 0.0
+        tf_result = {}
+
+        if symbol and side:
+            tf_result = self.multi_tf_engine.evaluate(symbol=symbol, direction=side)
+            # Normalize internal multi_tf_engine score to small additive bonus if applicable
+            raw_tf = tf_result.get("confluence_score", 0.0)
+            if raw_tf > 10:
+                tf_bonus = 0.1
+
+        breakdown = SignalQualityBreakdown(
+            structure=structure_score,
+            momentum=momentum_score,
+            volatility=volatility_score,
+            regime=regime_score,
+            multi_tf=tf_bonus,
             metadata={
                 "multi_tf": tf_result,
+                "flow_score": getattr(intent, "flow_score", 0),
+                "setup_grade": getattr(intent, "setup_grade", None)
             },
         )
 
-    # --------------------------------------------------
-    # COMPONENT SCORERS
-    # --------------------------------------------------
+        # Final logging for visibility
+        final_score = breakdown.total()
+        if final_score < 0.4:
+            logger.warning(f"⚠️ LOW QUALITY | {getattr(intent, 'symbol', 'N/A')} | Score: {final_score}")
+        
+        return breakdown
 
     @staticmethod
-    def _score_structure(intent) -> float:
-        """
-        Based on RR quality.
-        """
-        rr = max(intent.rr or 0.0, 0.0)
+    def compute_signal_quality(intent) -> float:
+        score = 0.0
 
-        if rr >= 3.0:
-            return SignalQualityScorer.STRUCTURE_WEIGHT
-        if rr >= 2.0:
-            return SignalQualityScorer.STRUCTURE_WEIGHT * 0.8
-        if rr >= 1.5:
-            return SignalQualityScorer.STRUCTURE_WEIGHT * 0.6
-        if rr >= 1.2:
-            return SignalQualityScorer.STRUCTURE_WEIGHT * 0.4
+        if getattr(intent, "flow_score", 0) > 20:
+            score += 0.2
 
-        return SignalQualityScorer.STRUCTURE_WEIGHT * 0.2
+        if getattr(intent, "setup_grade", None) in ["A", "B"]:
+            score += 0.3
 
-    @staticmethod
-    def _score_momentum(intent) -> float:
-        """
-        Uses signal confidence (0–1 expected).
-        """
-        confidence = max(min(intent.confidence or 0.0, 1.0), 0.0)
-        return round(confidence * SignalQualityScorer.MOMENTUM_WEIGHT, 2)
+        if getattr(intent, "ict_mss", None):
+            score += 0.2
 
-    @staticmethod
-    def _score_volatility(intent, market_ctx) -> float:
-        """
-        Penalize trades where ATR is too small or too large
-        relative to stop distance.
-        """
-        atr = getattr(market_ctx, "atr", None)
-        if not atr or atr <= 0:
-            return SignalQualityScorer.VOLATILITY_WEIGHT * 0.5
+        if getattr(intent, "ict_liquidity_pool", None):
+            score += 0.2
 
-        stop_dist = abs(intent.entry - intent.stop)
-        if stop_dist <= 0:
-            return 0.0
-
-        ratio = atr / stop_dist
-
-        if 0.5 <= ratio <= 2.0:
-            return SignalQualityScorer.VOLATILITY_WEIGHT
-        if 0.3 <= ratio <= 3.0:
-            return SignalQualityScorer.VOLATILITY_WEIGHT * 0.7
-
-        return SignalQualityScorer.VOLATILITY_WEIGHT * 0.4
-
-    @staticmethod
-    def _score_regime(intent, market_ctx) -> float:
-        """
-        Reward trend-following setups in trending regimes.
-        """
-        regime = getattr(market_ctx, "regime", None)
-
-        if regime in ("TRENDING", "BREAKOUT"):
-            return SignalQualityScorer.REGIME_WEIGHT
-
-        if regime == "RANGING":
-            return SignalQualityScorer.REGIME_WEIGHT * 0.6
-
-        return SignalQualityScorer.REGIME_WEIGHT * 0.4
+        return min(score, 1.0)

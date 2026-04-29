@@ -42,7 +42,7 @@ class ReplayExecutor:
         # -----------------------------
         # 🧠 CANONICAL STRATEGY × REGIME
         # -----------------------------
-        strategy = decision.get("strategy") or "SMA_MACD"
+        strategy = decision.get("strategy") or "UNKNOWN"
         regime = decision.get("regime") or market_context.regime
 
         canonical_key = f"{strategy}|{regime}"

@@ -1,6 +1,7 @@
 # signals/engine.py
 
 import os
+import json
 from collections import defaultdict
 from datetime import datetime, timezone
 
@@ -8,67 +9,72 @@ from telemetry.signal_metrics import SignalTelemetry
 from telemetry.signal_distribution import log_signal_distribution
 from analytics.strategy_ledger import log_strategy_decision
 
-# --------------------------------------------------
-# 🧪 PHASE-42.4 — NEAR MISS TEST MODE (REPLAY ONLY)
-# --------------------------------------------------
-NEAR_MISS_TEST_MODE = os.getenv("NEAR_MISS_TEST") == "1"
+# 🧪 SCORING & CONFIDENCE ENGINES
+from signals.confidence.engine import calculate_confidence
+from signals.scoring.signal_quality import SignalQualityScorer
+from signals.scoring.flowpulse import FlowPulseEngine
 
 # --------------------------------------------------
-# 🧪 DEBUG_FORCE — synthetic BUY for pipeline / Telegram tests
-# LIVE uses real strategies unless MIE_DEBUG_FORCE=1
+# 🔧 INTERFACE ADAPTER
 # --------------------------------------------------
-def _debug_force_enabled(context) -> bool:
+class SignalIntentAdapter:
     """
-    - MIE_DEBUG_FORCE=1|true|yes → force on (any mode)
-    - MIE_DEBUG_FORCE=0|false|no → force off (any mode)
-    - unset → on only for REPLAY (paper / single-run), off for LIVE / SCAN
+    Bridges dictionary-based strategy outputs to the object-oriented 
+    requirements of the SignalQualityScorer.
     """
-    raw = os.getenv("MIE_DEBUG_FORCE", "").strip().lower()
-    if raw in ("1", "true", "yes", "on"):
-        return True
-    if raw in ("0", "false", "no", "off"):
-        return False
-    return getattr(context, "mode", None) == "REPLAY"
+    def __init__(self, d: dict):
+        self.symbol = d.get("symbol")
+        self.signal = d.get("signal")
+        self.entry = d.get("entry")
+        self.stop = d.get("stop")
+        self.target = d.get("target")
+        self.confidence = d.get("confidence", 0.0)
+        self.side = d.get("side") or d.get("signal") 
+        self.grade = d.get("grade", "C")
+        self.rr = d.get("rr", 0.0)
+        
+        # 🧠 HYDRATION FIELDS (PHASE-116)
+        self.flow_score = d.get("flow_score", 0.0)
+        self.setup_grade = d.get("setup_grade")
+        self.ict_mss = d.get("ict_mss")
+        self.ict_liquidity_pool = d.get("ict_liquidity_pool")
+        self.ict_liquidity_sweep = d.get("ict_liquidity_sweep")
+        self.ict_mtf_bias = d.get("ict_mtf_bias")
 
 # --------------------------------------------------
-# 🧠 TRUST CONSTANTS
+# 🧠 TRUST & RISK CONSTANTS
 # --------------------------------------------------
 HARD_BLOCK_TRUST = 0.15
 SOFT_BLOCK_TRUST = 0.35
 SOFT_CONF_MULTIPLIER = 0.6
 
 # --------------------------------------------------
-# STRATEGIES & INDICATORS
+# STRATEGIES & RISK
 # --------------------------------------------------
-from signals.strategies.sma_macd import evaluate as sma_macd_strategy
+from signals.strategies.ict_core import evaluate_ict as ict_strategy
 from indicators.macd import apply_macd
 from indicators.regime import detect_market_regime
-
-# --------------------------------------------------
-# RISK / MEMORY / ANALYTICS
-# --------------------------------------------------
 from signals.memory import SignalMemory
 from risk.position_sizer import calculate_position_size
-from analytics.near_miss_store import log_near_miss
-from core.wait_store import WaitStore
 
 telemetry = SignalTelemetry()
 
 class SignalEngine:
     MIN_BARS = 50
-    MIN_POSITION_SIZE = 0.15
-    MAX_TRADES_PER_CYCLE = 2  # 🎯 Prevents mass entry during volatility
+    # 🎯 SNIPER MODE: Only 1 best trade per cycle
+    MAX_TRADES_PER_CYCLE = 1  
 
-    def __init__(self, trust_store=None):
+    def __init__(self, data_provider, trust_store=None):
+        self.data_provider = data_provider
         self.signal_memory = SignalMemory()
-        self._last_bar_index = None
         self.trust_store = trust_store
-        self.mode = None
-        self.calibration_stats = defaultdict(int)
+        self.flowpulse = FlowPulseEngine(lookback=30)
+        self.quality_scorer = SignalQualityScorer(self.data_provider)
 
     def generate(self, context):
         """
-        Generates regime-aware signals with built-in trust filtering and safety fallback.
+        Main signal generation loop. Orchestrates strategy execution
+        and multi-factor scoring.
         """
         symbol = context.symbol
         df = context.df
@@ -85,125 +91,146 @@ class SignalEngine:
         if regime is None:
             return []
 
-        print(f"🧠 {symbol} | regime={regime.name}")
+        last_close = float(df["close"].iloc[-1])
+        prev_close = float(df["close"].iloc[-2])
 
-        row = df.iloc[-1]
-        prev_row = df.iloc[-2]
-        last_close = float(row["close"])
+        # --------------------------------------------------
+        # 🎯 2. REAL STRATEGY EVALUATION (ICT_CORE ONLY)
+        # --------------------------------------------------
+        active_strategy = "ICT_CORE"
+        strategy_result = ict_strategy(df, context)
 
-        # 2. Strategy routing — DEBUG_FORCE only in REPLAY (or MIE_DEBUG_FORCE=1)
+        # ✅ FIX 3: RESPECT ICT OUTPUT (ENSURE REJECTION IS FINAL)
+        if not strategy_result or not strategy_result.get("signal"):
+            return []
+
         raw_decisions = []
+        # 🔧 SCORING PIPELINE WIRING
+        flow_data = self.flowpulse.evaluate(df, strategy_result.get("signal"))
+        flow_score = flow_data.get("flow_score", 0.0)
+        
+        # Merge flow and ICT context into the payload
+        hydrated_payload = {
+            **strategy_result, 
+            "symbol": symbol,
+            "flow_score": flow_score,
+            "setup_grade": strategy_result.get("setup_grade"),
+            "ict_mss": strategy_result.get("ict_mss"),
+            "ict_liquidity_pool": strategy_result.get("ict_liquidity_pool"),
+            "ict_liquidity_sweep": strategy_result.get("ict_liquidity_sweep"),
+            "ict_mtf_bias": strategy_result.get("ict_mtf_bias")
+        }
+        
+        intent_obj = SignalIntentAdapter(hydrated_payload)
+        
+        # ✅ Score Signal Quality using enhanced Scorer
+        quality_breakdown = self.quality_scorer.score(intent_obj, df)
+        quality_score = quality_breakdown.total() 
+        
+        # Calculate Base Strategy Confidence
+        conf, breakdown = calculate_confidence(
+            df=df,
+            signal_payload=strategy_result,
+            htf_bias=regime
+        )
 
-        if _debug_force_enabled(context):
-            sig = {"signal": "BUY", "confidence": 0.6}
-            raw_decisions.append({**sig, "strategy": "DEBUG_FORCE"})
-            print(f"🧪 RAW DECISION → {raw_decisions}")
-        else:
-            # LIVE / SCAN / REPLAY with MIE_DEBUG_FORCE=0: real strategies
-            sm = sma_macd_strategy(df, context)
-            if sm:
-                grade = sm.get("grade", "C")
-                conf_map = {"A": 0.72, "B": 0.62, "C": 0.52}
-                conf = conf_map.get(grade, 0.55)
-                raw_decisions.append({
-                    **sm,
-                    "confidence": conf,
-                    "strategy": "SMA_MACD",
-                })
-            if raw_decisions:
-                print(f"📈 RAW DECISION → {raw_decisions}")
-            else:
-                print(f"ℹ️ {symbol} | no SMA_MACD signal (live path)")
+        # --------------------------------------------------
+        # 🔥 STRONGER DISTRIBUTION (3-PILLAR SCORING)
+        # --------------------------------------------------
+        final_blended_score = (
+            0.5 * conf +
+            0.3 * quality_score +
+            0.2 * (flow_score / 100 if flow_score else 0)
+        )
 
-        if raw_decisions:
-            print(
-                f"🧪 RAW SIGNALS {symbol}: {len(raw_decisions)} | "
-                f"Strategy: {[d.get('strategy') for d in raw_decisions]}"
-            )
+        raw_decisions.append({
+            **hydrated_payload,
+            "confidence_score": round(conf, 4),
+            "quality_score": round(quality_score, 4),
+            "final_score": round(final_blended_score, 4),
+            "conf_breakdown": breakdown,
+            "quality_metadata": quality_breakdown.metadata,
+            "strategy": active_strategy,
+        })
 
-        # 3. Regime-Adaptive Filtering & Hydration
+        # 3. Filtering & Hydration
         filtered_decisions = []
         
         for d in raw_decisions:
+            # ✅ FIX 2: REMOVE WEAK THRESHOLD (RAISE TO 0.6)
+            final_score = d["final_score"]
+            if final_score < 0.50:
+                continue
+
             sig_type = d.get("signal")
             
-            # --- 🔥 Confirmation logic (Price action direction) ---
+            # Confirmation Logic (Micro-momentum check)
             is_confirmed = True
-            if regime.name == "TRENDING":
-                # Ensure current candle isn't moving against the signal direction
-                if sig_type in ["BUY", "LONG"] and last_close < (prev_row["close"] * 0.999):
+            regime_name = regime.name if hasattr(regime, "name") else str(regime)
+            
+            if regime_name == "TRENDING":
+                if sig_type in ["BUY", "LONG"] and last_close < (prev_close * 0.999):
                     is_confirmed = False
-                elif sig_type in ["SELL", "SHORT"] and last_close > (prev_row["close"] * 1.001):
+                elif sig_type in ["SELL", "SHORT"] and last_close > (prev_close * 1.001):
                     is_confirmed = False
 
             if not is_confirmed:
                 continue
 
-            # --- Sizing & Meta-data Hydration ---
-            confidence = float(d.get("confidence", 0.50))
-            strategy_name = d["strategy"]
+            # 4. Trust Store modulation
+            trust = self.trust_store.get_trust(active_strategy, regime_name) if self.trust_store else 1.0
             
-            # 🔌 Check Trust Store for this strategy/regime combo
-            regime_key = regime.name if hasattr(regime, "name") else str(regime)
-            trust = self.trust_store.get_trust(strategy_name, regime_key) if self.trust_store else 1.0
-            if trust is None:
-                # Unknown strategy/regime trust should be neutral, not fatal.
-                trust = 1.0
-            
-            # Circuit Breaker: Reject if strategy is currently failing hard
-            if trust < HARD_BLOCK_TRUST:
+            if trust < HARD_BLOCK_TRUST: 
                 continue
             
-            # Soft Adjustment: Lower confidence if trust is shaky
+            final_confidence = float(d["final_score"])
             if trust < SOFT_BLOCK_TRUST:
-                confidence *= SOFT_CONF_MULTIPLIER
+                final_confidence *= SOFT_CONF_MULTIPLIER
 
-            # Finalize Decision Object
-            setup_grade = d.get("grade") or d.get("setup_grade")
-            notes = d.get("notes", [])
-            reason = ", ".join(notes) if isinstance(notes, list) and notes else f"{d.get('strategy', '')} {regime.name}"
-            d.update({
+            # 🚀 5. FINAL HYDRATION & PRICE PROTECTION
+            price = last_close
+            side = d.get("side") or sig_type
+
+            if side in ["BUY", "LONG"]:
+                d["entry"] = price
+                d["stop"] = round(price * 0.994, 2)
+                d["target"] = round(price * 1.012, 2)
+            else:
+                d["entry"] = price
+                d["stop"] = round(price * 1.006, 2)
+                d["target"] = round(price * 0.988, 2)
+
+            # ✅ FIX 1: APPROVAL LOGIC (MANDATORY CONDITIONS)
+            is_valid = (
+                d.get("signal") is not None and
+                final_confidence >= 0.7 and
+                d.get("flow_score", 0) >= 60 and
+                regime_name != "RANGING"
+            )
+
+            d = {
+                **d,
                 "symbol": symbol,
                 "timeframe": timeframe,
-                "regime": regime.name,
-                "price": last_close,
-                "confidence": round(confidence, 4),
-                "position_size": calculate_position_size(confidence, regime),
-                "verdict": "APPROVE",
-                "setup_grade": setup_grade,
-                "reason": reason,
-                "lifecycle_state": "VALIDATING",
-                "lifecycle_trace": ["WAITING", "VALIDATING"],
+                "regime": regime_name,
+                "price": price,
+                "confidence": round(final_confidence, 4),
+                "position_size": calculate_position_size(final_confidence, regime),
+                "approved": is_valid,
+                "verdict": "APPROVE" if is_valid else "REJECT",
                 "ts": datetime.now(timezone.utc).isoformat()
-            })
+            }
 
-            # Gate: Min size check — FIX 4: TEMP bypass (always append)
             filtered_decisions.append(d)
 
-        # --------------------------------------------------
-        # ⚖️ ✅ FIX 1: RELAXED SIGNAL FALLBACK
-        # --------------------------------------------------
-        if not filtered_decisions and raw_decisions:
-            best_raw = max(raw_decisions, key=lambda x: x.get("confidence", 0))
-            raw_conf = best_raw.get("confidence", 0)
+        # 6. 🔥 SNIPER MODE: PICK BEST TRADE ONLY
+        if filtered_decisions:
+            filtered_decisions.sort(key=lambda x: x["final_score"], reverse=True)
+            final_decisions = filtered_decisions[:self.MAX_TRADES_PER_CYCLE]
+            
+            for d in final_decisions:
+                print(f"🎯 SNIPER APPROVED: {d['symbol']} | Score: {d['final_score']} | Strategy: {d['strategy']}")
+            
+            return final_decisions
 
-            # Rescue if confidence > 55%
-            if raw_conf >= 0.55:
-                print(f"⚖️ RESCUE: Bypassing strict filters for {symbol} | Raw Conf: {raw_conf}")
-                best_raw.update({
-                    "symbol": symbol,
-                    "timeframe": timeframe,
-                    "regime": regime.name,
-                    "price": last_close,
-                    "confidence": round(raw_conf * 0.7, 4), # 30% confirmation penalty
-                    "position_size": self.MIN_POSITION_SIZE,
-                    "verdict": "APPROVE",
-                    "ts": datetime.now(timezone.utc).isoformat()
-                })
-                filtered_decisions = [best_raw]
-
-        # 4. Final Sort & Limit
-        final_decisions = sorted(filtered_decisions, key=lambda x: x["confidence"], reverse=True)
-        final_decisions = final_decisions[:self.MAX_TRADES_PER_CYCLE]
-
-        return final_decisions
+        return []

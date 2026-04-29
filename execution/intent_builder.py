@@ -10,16 +10,18 @@ def build_execution_intent(decision: dict, mode: str):
     Canonical ExecutionIntent builder.
     This is the ONLY allowed way to construct an intent.
     
-    Ensures that technical signals are transformed into actionable 
-    execution instructions with full metadata preservation.
+    ✔ 🧠 DYNAMIC LEVERAGE: 10x for Majors, 15x for Alts.
+    ✔ 🛑 HARD APPROVAL: Only moves forward if decision['approved'] is True.
+    ✔ 🛠️ FIX: Force-synced intent.approved with decision.approved.
     """
 
     # --------------------------------------------------
     # 🛑 1. HARD APPROVAL GATE
     # --------------------------------------------------
-    # Check if the signal has passed the technical and risk filters.
     # Strict execution policy: ONLY explicit approval can reach execution.
-    if decision.get("approved") is not True:
+    is_decision_approved = decision.get("approved") is True
+    
+    if not is_decision_approved:
         logger.debug(
             "INTENT SKIPPED | %s | approved=%s verdict=%s",
             decision.get("symbol"),
@@ -32,22 +34,32 @@ def build_execution_intent(decision: dict, mode: str):
     # 📝 2. FIELD MAPPING & VALIDATION
     # --------------------------------------------------
     try:
+        symbol = decision.get("symbol")
+        
         # Normalize the trade side (Handle BUY/SELL vs LONG/SHORT)
         raw_side = decision.get("side") or decision.get("signal")
         side = "LONG" if raw_side in ["BUY", "LONG"] else "SHORT"
 
         # --------------------------------------------------
-        # 🏗️ 3. CONSTRUCT INTENT OBJECT (STRICT SCHEMA)
+        # 🧠 3. SMART DYNAMIC LEVERAGE
         # --------------------------------------------------
-        # ✅ REMOVED: is_valid=True (Not supported by ExecutionIntent)
-        # ✅ ENSURED: Explicit field mapping from decision dict
+        if "leverage" in decision:
+            leverage = int(decision["leverage"])
+        elif symbol in ["BTCUSDT", "ETHUSDT"]:
+            leverage = 10
+        else:
+            leverage = 15
+
+        # --------------------------------------------------
+        # 🏗️ 4. CONSTRUCT INTENT OBJECT (STRICT SCHEMA)
+        # --------------------------------------------------
         intent = ExecutionIntent(
-            symbol=decision.get("symbol"),
+            symbol=symbol,
             side=side,
             entry=decision.get("entry"),
             stop=decision.get("stop"),
             target=decision.get("target"),
-            timeframe=decision.get("timeframe"),  # Crucial for lifecycle monitoring
+            timeframe=decision.get("timeframe"),
             confidence=float(decision.get("confidence", 0.0)),
             rr=decision.get("rr", 1.5),
             strategy=decision.get("strategy", "UNKNOWN"),
@@ -55,13 +67,34 @@ def build_execution_intent(decision: dict, mode: str):
             trust_score=decision.get("trust_score", 1.0),
             reason=decision.get("reason", "Technical Signal"),
             mode=mode,
-            leverage=int(decision.get("leverage", 3)),
+            leverage=leverage,
         )
-        # Explicit approval provenance marker for downstream execution guards.
-        intent.approved = True
+        
+        # --------------------------------------------------
+        # ✅ DATA HYDRATION (PHASE-116)
+        # --------------------------------------------------
+        intent.setup_grade = decision.get("setup_grade")
+        intent.flow_score = decision.get("flow_score")
+
+        intent.ict_mss = decision.get("ict_mss")
+        intent.ict_liquidity_pool = decision.get("ict_liquidity_pool")
+        intent.ict_liquidity_sweep = decision.get("ict_liquidity_sweep")
+        intent.ict_mtf_bias = decision.get("ict_mtf_bias")
+
+        # --------------------------------------------------
+        # 🔥 5. CRITICAL FIX — FORCE CONSISTENCY
+        # --------------------------------------------------
+        # Explicitly syncing intent approval with original decision
+        intent.approved = is_decision_approved
         intent.approval_source = "decision.approved"
 
-        logger.info(f"✅ INTENT GENERATED | {intent.symbol} | {intent.strategy} | {intent.mode}")
+        # 🧪 MANDATORY DEBUG
+        print(f"DEBUG → INTENT BUILT: {intent.symbol} | approved={intent.approved} | strategy={intent.strategy}")
+
+        logger.info(
+            "✅ INTENT GENERATED | %s | Side: %s | Lev: %sx | Grade: %s | Mode: %s", 
+            intent.symbol, intent.side, intent.leverage, intent.setup_grade, intent.mode
+        )
         return intent
 
     except KeyError as e:

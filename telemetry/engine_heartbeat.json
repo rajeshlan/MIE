@@ -1,5 +1,6 @@
 {
-  "timestamp": "2026-03-25T06:50:40.403792+00:00",
+  "timestamp": "2026-04-28T08:26:17.906420+00:00",
   "phase": 194,
-  "status": "RUNNING"
+  "status": "RUNNING",
+  "mode": "LIVE_DRY_RUN"
 }

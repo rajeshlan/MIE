@@ -1,16 +1,17 @@
 # signals/strategies/sma_macd.py
 
 from indicators.regime import MarketRegime
+import logging
+
+logger = logging.getLogger("MIE")
 
 def evaluate(df, context=None):
     """
     SMA + MACD strategy - PHASE-196 Updated Logic
     
-    PULLBACK LOGIC: Enters when price is near EMA50 and MACD is in the 
-    'counter-trend' phase (Positive in Downtrend / Negative in Uptrend).
-    
-    MOMENTUM LOGIC: Enters when price is above/below EMA50 and 
-    momentum is expanding in the trend direction.
+    ✔ 🧠 1% VALUE ZONE: Rejects any entry > 1% away from EMA50 (No Chasing).
+    ✔ RSI ENTRY FIX: Strict 70/30 caps on Momentum/Continuation.
+    ✔ PULLBACK LOGIC: Enters near EMA50 when MACD is in 'counter-trend' phase.
     """
 
     regime = getattr(context, "regime", None)
@@ -49,18 +50,22 @@ def evaluate(df, context=None):
     trend_up = ema50 > ema200
     trend_down = ema50 < ema200
 
-    # Adaptive Pullback Logic (1.5% distance threshold)
-    distance = abs(price - ema50) / ema50 if ema50 else 0
-    near_ema50 = distance < 0.015
+    # --------------------------------------------------
+    # 🧠 5. ENTRY QUALITY FIX (VALUE ZONE)
+    # --------------------------------------------------
+    # Calculated distance from EMA50
+    ema_dist_pct = abs(price - ema50) / price
+    
+    # If price is > 1% away from EMA, it's a "Late Entry"
+    is_late_entry = ema_dist_pct > 0.01 
 
-    # -----------------------------
-    # 📉 FULL DEBUG VISIBILITY
-    # -----------------------------
+    # Adaptive Pullback Logic (1.5% distance threshold for pullbacks)
+    near_ema50 = ema_dist_pct < 0.015
+
+    # 📉 DEBUG VISIBILITY
     print(
-        f"TREND CHECK | {symbol} | "
-        f"regime={regime.name if regime else 'NONE'} | "
-        f"trend_up={trend_up} | near_ema={near_ema50} | "
-        f"hist={macd_hist:.4f} | rsi={rsi:.1f}"
+        f"STRAT CHECK | {symbol} | Dist: {ema_dist_pct:.2%} | "
+        f"Late: {is_late_entry} | RSI: {rsi:.1f}"
     )
 
     # ==================================================
@@ -68,126 +73,80 @@ def evaluate(df, context=None):
     # ==================================================
     if regime == MarketRegime.RANGING:
         if rsi < 28:
-            print(f"📈 RSI LONG | {symbol}")
             return {
                 "signal": "BUY",
                 "strength": "moderate",
                 "grade": "B",
-                "notes": ["RSI Oversold (Sub-28) in Ranging Market"],
+                "notes": ["RSI Oversold in Range"],
             }
         elif rsi > 72:
-            print(f"📉 RSI SHORT | {symbol}")
             return {
                 "signal": "SELL",
                 "strength": "moderate",
                 "grade": "B",
-                "notes": ["RSI Overbought (Post-72) in Ranging Market"],
+                "notes": ["RSI Overbought in Range"],
             }
-        return None
-
-    # ==================================================
-    # 💀 REGIME: DEAD — MACD CROSS ONLY
-    # ==================================================
-    if regime == MarketRegime.DEAD:
-        if macd_cross_up:
-            return {"signal": "BUY", "strength": "weak", "grade": "C", "notes": ["MACD Cross (DEAD)"]}
-        if macd_cross_down:
-            return {"signal": "SELL", "strength": "weak", "grade": "C", "notes": ["MACD Cross (DEAD)"]}
         return None
 
     # ==================================================
     # 🎯 TREND PULLBACK LOGIC
     # ==================================================
+    # Pullbacks are inherently "In Value," so we use the near_ema50 filter
     
-    # LONG PULLBACK: Price near EMA, MACD relaxed (was: trend_up and hist < 0)
-    if near_ema50 and macd_hist > -0.5:
-        # 🧠 RELAXED OVEREXTENSION FILTER
-        if rsi < 25:
-            print(f"⛔ SKIP | {symbol} | Long pullback RSI extremely low (<25)")
-            return None
-
-        print(f"🧪 [SignalDiagnostics] {symbol} | TREND PULLBACK LONG")
+    if trend_up and near_ema50 and macd_hist > -0.5:
+        if rsi < 25: return None # Exhaustion check
         return {
             "signal": "BUY",
             "strength": "strong",
             "grade": "A",
-            "notes": ["Uptrend Pullback Phase Entry"],
+            "notes": ["Uptrend Pullback"],
         }
 
-    # SHORT PULLBACK: Price near EMA, MACD relaxed (was: trend_down and hist > 0)
-    if near_ema50 and macd_hist < 0.5:
-        # 🧠 RELAXED OVEREXTENSION FILTER
-        if rsi > 75:
-            print(f"⛔ SKIP | {symbol} | Short pullback RSI extremely high (>75)")
-            return None
-
-        print(f"🧪 [SignalDiagnostics] {symbol} | TREND PULLBACK SHORT")
+    if trend_down and near_ema50 and macd_hist < 0.5:
+        if rsi > 75: return None # Exhaustion check
         return {
             "signal": "SELL",
             "strength": "strong",
             "grade": "A",
-            "notes": ["Downtrend Pullback Phase Entry"],
+            "notes": ["Downtrend Pullback"],
         }
 
     # ==================================================
-    # 🚀 MOMENTUM ENTRY
+    # 🚀 MOMENTUM & CONTINUATION (STRICT ENTRY)
     # ==================================================
     
-    # LONG: Histogram expansion + Price above EMA
+    # 🔥 Apply the "Late Entry" filter to Momentum and Continuation
+    if is_late_entry:
+        # We don't log an error, just silently skip to prevent FOMO trades
+        return None
+
+    # LONG MOMENTUM
     if trend_up and macd_hist > macd_hist_prev and macd_hist > 0 and price > ema50:
-        # 🛡️ RELAXED OVEREXTENSION (FIX: 80)
-        if rsi > 80:
-            print(f"⛔ SKIP | {symbol} | Momentum LONG RSI extremely overextended (>80)")
-            return None
-            
-        print(f"🚀 MOMENTUM LONG | {symbol}")
+        if rsi > 70: return None # Top filter
         return {
             "signal": "BUY",
             "strength": "strong",
             "grade": "A",
-            "notes": ["MACD Momentum Expansion (Long)"],
+            "notes": ["MACD Momentum Expansion"],
         }
 
-    # SHORT: Histogram expansion + Price below EMA
+    # SHORT MOMENTUM
     if trend_down and macd_hist < macd_hist_prev and macd_hist < 0 and price < ema50:
-        # 🛡️ RELAXED OVEREXTENSION (FIX: 20)
-        if rsi < 20:
-            print(f"⛔ SKIP | {symbol} | Momentum SHORT RSI extremely overextended (<20)")
-            return None
-
-        print(f"🚀 MOMENTUM SHORT | {symbol}")
+        if rsi < 30: return None # Bottom filter
         return {
             "signal": "SELL",
             "strength": "strong",
             "grade": "A",
-            "notes": ["MACD Momentum Expansion (Short)"],
+            "notes": ["MACD Momentum Expansion"],
         }
 
-    # ==================================================
-    # 🏗️ CONTINUATION LOGIC (STRUCTURE BREAK)
-    # ==================================================
+    # STRUCTURE BREAK CONTINUATION
     if trend_up and price > prev_high and macd_hist > macd_hist_prev:
-        # Apply the new 80 cap here as well
-        if rsi > 80: 
-            print(f"⛔ SKIP | {symbol} | Continuation RSI overextended (>80)")
-            return None
-        return {
-            "signal": "BUY", 
-            "strength": "moderate", 
-            "grade": "B", 
-            "notes": ["Structure break + momentum"]
-        }
+        if rsi > 70: return None
+        return {"signal": "BUY", "strength": "moderate", "grade": "B", "notes": ["Structure Break"]}
 
     if trend_down and price < prev_low and macd_hist < macd_hist_prev:
-        # Apply the new 20 cap here as well
-        if rsi < 20: 
-            print(f"⛔ SKIP | {symbol} | Continuation RSI overextended (<20)")
-            return None
-        return {
-            "signal": "SELL", 
-            "strength": "moderate", 
-            "grade": "B", 
-            "notes": ["Structure break + momentum"]
-        }
+        if rsi < 30: return None
+        return {"signal": "SELL", "strength": "moderate", "grade": "B", "notes": ["Structure Break"]}
 
     return None

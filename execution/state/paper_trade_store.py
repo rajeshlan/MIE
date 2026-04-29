@@ -11,7 +11,9 @@ DATA_DIR.mkdir(exist_ok=True)
 
 
 def _file_for_mode(mode: str) -> Path:
-    return DATA_DIR / f"paper_active_trades.{mode.lower()}.json"
+    # Defaults to 'paper' if mode is None to prevent path errors
+    safe_mode = (mode or "paper").lower()
+    return DATA_DIR / f"paper_active_trades.{safe_mode}.json"
 
 
 class PaperTradeStore:
@@ -88,7 +90,7 @@ class PaperTradeStore:
     @classmethod
     def recently_traded(cls, symbol: str, cooldown_sec: int = 300) -> bool:
         """
-        Checks if a symbol has been traded too recently.
+        Checks if a symbol has been traded too recently in the current session.
         """
         now = time.time()
         last = cls._LAST_TRADE_TS.get(symbol)
@@ -122,6 +124,14 @@ class PaperTradeStore:
     # 📈 PUBLIC API
     # --------------------------------------------------
 
+    @classmethod
+    def is_active(cls, symbol: str, mode: str = "PAPER") -> bool:
+        """
+        ✅ WRAPPER FOR ROUTER: Checks if a symbol has an currently open trade.
+        """
+        active_trades = cls.get_active(mode)
+        return any(t.get("symbol") == symbol for t in active_trades)
+
     @staticmethod
     def load_all(mode: str) -> List[Dict]:
         return PaperTradeStore._load_all(mode)
@@ -151,6 +161,7 @@ class PaperTradeStore:
 
     @staticmethod
     def has_active(symbol: str, mode: str) -> bool:
+        """Duplicate logic of is_active for legacy compatibility."""
         return any(
             t.get("symbol") == symbol
             and t.get("status") == "OPEN"
